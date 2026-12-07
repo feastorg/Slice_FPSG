@@ -59,7 +59,7 @@ GNDPWR at NT1.
 | Pin | Net | Use |
 |---|---|---|
 | A4, A5 (PA5, PA6) | I2C_DAT, I2C_CLK | Bus I²C. SB18/SB16 (on by default) join them to PB7/PB6, the STM32's I2C1 pins; keep PA5/PA6 floating inputs |
-| PA12 (D2) | ESTOP_MCU | Bus e-stop through R31 (1 kΩ) |
+| PA12 (D2) | ESTOP_MCU | Bus e-stop, LOW = stop. R31 (33 kΩ) and R34 (68 kΩ) divide the line: 2.90 V at 4.3 V, 3.37 V at 5 V |
 | PB0 (D3) | INT | Bus interrupt |
 | PA4 (A3) | SYNC | Bus sync |
 | PA7 (A6) | LED | WS2812B data |

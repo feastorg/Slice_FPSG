@@ -2479,7 +2479,7 @@
 			(uuid "534e9142-1cf2-4610-9ec1-383e735a48df")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/NUCLEO-L432KC.step"
+		(model "${KMLIB_LOCAL}/3dmodels/Boards_Modules.3dshapes/NUCLEO-L432KC.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7213,7 +7213,7 @@
 			(uuid "6d365dbf-b015-46d2-9c15-18f369462eed")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/DGN0008G.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/DGN0008G.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8540,7 +8540,7 @@
 			(uuid "3abd98a0-cc9c-422c-a76c-b10cefc3f61e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -9813,7 +9813,7 @@
 			(uuid "c799d735-e102-4d2b-8f93-99e3e2d4c353")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/CP_16_19_ADI.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/CP_16_19_ADI.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10444,7 +10444,7 @@
 			(uuid "8fd76779-dc0f-4e31-bae9-493701b870c7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -12396,7 +12396,7 @@
 			(uuid "4f8f976a-0c7f-4750-9cff-c91927b7384d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -13670,7 +13670,7 @@
 			(uuid "159ab94d-07ef-4825-9d24-0242537000b6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/CP_16_19_ADI.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/CP_16_19_ADI.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14850,7 +14850,7 @@
 			(uuid "4721f9ca-a5d7-4a59-b1f7-cf8dd64ac1ed")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -16994,7 +16994,7 @@
 			(uuid "27852b33-fae9-4221-991a-876ee57e973d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/ADS131M08IPBS.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/ADS131M08IPBS.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20225,7 +20225,7 @@
 			(uuid "5f35ea73-4c78-49d3-a927-fd4edf4bacf4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -22156,7 +22156,7 @@
 			(uuid "7112be76-49bd-47af-af9d-086c6d0436e3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -24724,7 +24724,7 @@
 			(uuid "02f55b62-cad8-4168-8a59-89c661f003b9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/CP_16_19_ADI.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/CP_16_19_ADI.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25755,7 +25755,7 @@
 			(uuid "2a91e6f7-9bdd-4fc2-ab51-4a63f3b398d5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -26536,7 +26536,7 @@
 			(uuid "8292082b-6dcd-4854-95de-6ba39cd04f57")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/1439890.stp"
+		(model "${KMLIB_LOCAL}/3dmodels/Connectors.3dshapes/1439890.stp"
 			(offset
 				(xyz -2.210000005 -7.26000012 8.959999904)
 			)
@@ -27808,7 +27808,7 @@
 			(uuid "de9220ab-2524-4208-90d5-db834f79b6af")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/CP_16_19_ADI.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/CP_16_19_ADI.step"
 			(offset
 				(xyz 0 0 0)
 			)

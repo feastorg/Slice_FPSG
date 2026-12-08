@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.4 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.4'
 id: slice-fpsg
 name: Full-Bridge Programmable Strain Gauge Amplifier
 summary: '8-channel full-bridge strain gauge slice: LT3045 excitation, AD8426 amplifiers, ADS131M08 24-bit
@@ -11,12 +11,40 @@ hardware:
   interface: SI1
   pcb:
     layers: 4
-    dimensions: 100.116mm x 99.951mm
+    dimensions: 100mm x 145mm
     thickness: 1.6mm
   mounting:
-    pattern: null
+    pattern: slice-L-v0
   mcu:
     form_factor: nucleo32
+  core: v1
+  heights:
+    J10: 1.9
+  exceptions:
+  - item: zones.front_edge:J2
+    reason: M8 bridge socket (channel 0) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J3
+    reason: M8 bridge socket (channel 1) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J4
+    reason: M8 bridge socket (channel 2) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J5
+    reason: M8 bridge socket (channel 3) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J6
+    reason: M8 bridge socket (channel 4) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J7
+    reason: M8 bridge socket (channel 5) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J8
+    reason: M8 bridge socket (channel 6) through the front panel; the case notches it and the plug mates outside
+    issue: 10
+  - item: zones.front_edge:J9
+    reason: M8 bridge socket (channel 7) through the front panel; the case notches it and the plug mates outside
+    issue: 10
 interfaces:
   host:
     address_default: null

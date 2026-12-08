@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "685f6b88-334a-4f47-946d-56d45b358557")
 	(paper "A4")
+	(title_block
+		(title "SLC_FPSG G3 r3")
+		(date "2026-12")
+		(rev "G3 r3")
+	)
 	(lib_symbols
 		(symbol "Device:C_Small"
 			(pin_numbers
@@ -1198,7 +1203,7 @@
 		)
 		(uuid "3874a424-407e-48bc-95dd-a9e4bd98777e")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 127 78.74 180)
 		(effects
 			(font
@@ -1206,7 +1211,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ea701023-c265-44c6-aa59-73979048dcd9")
+		(uuid "ada6756a-83f9-4b35-952a-c3e4b0ddf66f")
 	)
 	(wire
 		(pts
@@ -1258,7 +1263,7 @@
 		)
 		(uuid "190aea17-123c-4a15-acf3-e7cf24fac292")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 139.7 88.9 270)
 		(effects
 			(font
@@ -1536,7 +1541,7 @@
 		)
 		(uuid "ee96d90a-e188-4039-ab27-f95b000ee98b")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 172.72 81.28 270)
 		(effects
 			(font
@@ -1544,7 +1549,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4ec76078-b7b5-4a85-9556-9a9f81a758e6")
+		(uuid "18472ea6-6e5b-43f0-b6bb-fb8edc3ffcde")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -1655,7 +1660,7 @@
 		)
 		(uuid "85c7ce66-f8ae-4407-be54-e4824b29d3ee")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 121.92 106.68 270)
 		(effects
 			(font
@@ -1663,7 +1668,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8dd416bd-bae7-429f-a071-db6a47df7da3")
+		(uuid "693b7e3a-c649-4007-918b-8d072b528155")
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
@@ -1916,7 +1921,7 @@
 		)
 		(uuid "eeaedfa3-bc71-40a8-96e5-3c2f92bfda9c")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 154.94 107.95 270)
 		(effects
 			(font
@@ -1924,7 +1929,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f6bc0c36-a025-464d-88ef-947811e5db25")
+		(uuid "61d1b3c2-67fe-4076-b0df-16ecc9721f83")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2035,7 +2040,7 @@
 		)
 		(uuid "5fafbb81-f06d-4c02-9cdc-0395e54cee4a")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 165.1 107.95 270)
 		(effects
 			(font
@@ -2043,126 +2048,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bd157a33-6c91-4702-a185-1c80081ed759")
-	)
-	(symbol
-		(lib_id "Device:NetTie_2")
-		(at 106.68 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d190c2a2-3a4f-4bad-80a1-683091f81a70")
-		(property "Reference" "NT2"
-			(at 109.22 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NetTie_2"
-			(at 109.22 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "NetTie:NetTie-2_SMD_Pad2.0mm"
-			(at 106.68 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Net tie, 2 pins"
-			(at 106.68 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1b3005c8-b6ca-40af-abd3-c4ba0f229110")
-		)
-		(pin "2"
-			(uuid "992960a4-7678-4cdd-9b0b-43718cee3706")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687/e6a3e594-cd55-4428-a6c3-0bb2454de731"
-					(reference "NT2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 104.14 116.84) (xy 101.6 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe2cecc0-e0df-4226-8763-bd967568e5b0")
-	)
-	(label "GND"
-		(at 101.6 116.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6acc1d8d-76db-46c6-82d6-5c7f317d8102")
-	)
-	(wire
-		(pts
-			(xy 109.22 116.84) (xy 111.76 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6599559f-686d-456b-a5c6-5ff57d8dc805")
-	)
-	(label "GNDA"
-		(at 111.76 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3cba61cc-6548-4e79-888e-e0ad2db50866")
+		(uuid "72826ffc-fc53-4c85-aec5-0e6e5c188476")
 	)
 	(hierarchical_label "VIN"
 		(shape input)
@@ -2256,37 +2142,6 @@
 			(justify right bottom)
 		)
 		(uuid "ecb32a06-5806-48d4-92a3-1450983b759e")
-	)
-	(hierarchical_label "GNDA"
-		(shape input)
-		(at 195.58 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d197ecbb-ffd7-4bfa-bcd3-cbcfefe4765b")
-	)
-	(wire
-		(pts
-			(xy 195.58 99.06) (xy 190.5 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5498a3a3-8716-42cb-ab7b-a88be490b91e")
-	)
-	(label "GNDA"
-		(at 190.5 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0bdbed56-2023-40a3-856f-e40202f794ca")
 	)
 	(text "Excitation regulator (VAA): LT3045, 500 mA.\nVOUT = 100 uA x R_SET. JP6 1-2 bridged (default): R21 100k, 10.0 V.\nCut 1-2 and bridge 2-3: R24 49.9k, 4.99 V. With JP6 open, SET floats up and VAA rises to about VIN - dropout.\nEN/UV and PGFB tie to VIN (power good and fast start-up unused); ILIM to GND = internal current limit.\nC35 >= 10 uF effective at VAA, ESR < 20 mOhm. Kelvin OUTS and the R_SET ground to the load side of C35.\nEight 350 ohm bridges at 10 V draw 229 mA. LT3045 datasheet 3045fa, Pin Functions."
 		(exclude_from_sim no)

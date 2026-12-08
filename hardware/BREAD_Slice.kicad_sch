@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "66043bca-a260-4915-9fce-8a51d324c687")
 	(paper "A3")
+	(title_block
+		(title "SLC_FPSG G3 r3")
+		(date "2026-12")
+		(rev "G3 r3")
+	)
 	(lib_symbols
 		(symbol "+12V_1"
 			(power global)
@@ -2327,7 +2332,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "WS2812B_5050_1"
+		(symbol "KMLib_IC_Digital:WS2812B_4020_RGB_LED"
 			(pin_names
 				(offset 0.254)
 			)
@@ -2337,28 +2342,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "D"
-				(at 5.08 5.715 0)
+				(at 7.874 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right bottom)
 				)
 			)
-			(property "Value" "WS2812B_5050"
-				(at 1.27 -5.715 0)
+			(property "Value" "WS2812B_4020_RGB_LED"
+				(at 9.906 -6.604 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left top)
 				)
 			)
-			(property "Footprint" "SparkFun-LED:WS2812-5050-4pin"
+			(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 				(at -16.51 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2370,7 +2373,7 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 				(at -33.02 -10.795 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2382,7 +2385,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "Worldsemi WS2812B-4020 side-emitting RGB LED with integrated controller, 4.0 x 2.0 mm, one-wire 800 kbit/s GRB, VDD 3.7 to 5.3 V"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2393,18 +2396,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "DIO-12503"
-				(at 0 -13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "SparkFun RGB LED NeoPixel addressable WS2812 APA102"
+			(property "ki_keywords" "RGB LED NeoPixel addressable WS2812B-4020 side-emitting side-view"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2415,7 +2407,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"
+			(property "ki_fp_filters" "WS2812B-4020*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2426,7 +2418,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_0"
+			(symbol "WS2812B_4020_RGB_LED_0_0"
 				(text "RGB"
 					(at 2.286 -4.191 0)
 					(effects
@@ -2436,7 +2428,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_1"
+			(symbol "WS2812B_4020_RGB_LED_0_1"
 				(polyline
 					(pts
 						(xy 1.27 -2.54) (xy 1.778 -2.54)
@@ -2533,7 +2525,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_1_1"
+			(symbol "WS2812B_4020_RGB_LED_1_1"
 				(pin power_in line
 					(at 0 7.62 270)
 					(length 2.54)
@@ -2544,7 +2536,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2562,7 +2554,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2580,7 +2572,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2598,7 +2590,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2609,14 +2601,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "KMLib_Connectors:1439890_M12_5P"
+		(symbol "KMLib_Connectors:M8S-04PFFR-SF8001"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 6.096 13.97 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2626,8 +2618,8 @@
 					(justify left top)
 				)
 			)
-			(property "Value" "1439890"
-				(at 6.096 11.43 0)
+			(property "Value" "M8S-04PFFR-SF8001"
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2637,8 +2629,8 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "KMLib_Connectors:1439890"
-				(at 6.096 -88.57 0)
+			(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2649,8 +2641,8 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-				(at 6.096 -188.57 0)
+			(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2661,8 +2653,8 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-				(at -10.414 1.27 0)
+			(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2672,20 +2664,8 @@
 					)
 				)
 			)
-			(property "Height" "15.9"
-				(at 6.096 -388.57 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Mouser Part Number" "651-1439890"
-				(at 6.096 -488.57 0)
+			(property "Height" "12.6"
+				(at 0 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2696,8 +2676,8 @@
 					(justify left top)
 				)
 			)
-			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-				(at 6.096 -588.57 0)
+			(property "Manufacturer_Name" "Amphenol LTW"
+				(at 0 -22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2708,8 +2688,8 @@
 					(justify left top)
 				)
 			)
-			(property "Manufacturer_Name" "Phoenix Contact"
-				(at 6.096 -688.57 0)
+			(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+				(at 0 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2720,22 +2700,10 @@
 					(justify left top)
 				)
 			)
-			(property "Manufacturer_Part_Number" "1439890"
-				(at 6.096 -788.57 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(symbol "1439890_M12_5P_1_1"
+			(symbol "M8S-04PFFR-SF8001_1_1"
 				(rectangle
-					(start 4.572 5.08)
-					(end 13.208 -3.81)
+					(start 5.08 2.54)
+					(end 12.7 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2745,8 +2713,8 @@
 					)
 				)
 				(pin passive line
-					(at 15.748 2.032 180)
-					(length 2.54)
+					(at 0 -0 0)
+					(length 5.08)
 					(name "1"
 						(effects
 							(font
@@ -2763,8 +2731,8 @@
 					)
 				)
 				(pin passive line
-					(at 2.032 2.032 0)
-					(length 2.54)
+					(at 0 -2.54 0)
+					(length 5.08)
 					(name "2"
 						(effects
 							(font
@@ -2781,8 +2749,8 @@
 					)
 				)
 				(pin passive line
-					(at 2.032 -0.508 0)
-					(length 2.54)
+					(at 0 -5.08 0)
+					(length 5.08)
 					(name "3"
 						(effects
 							(font
@@ -2799,8 +2767,8 @@
 					)
 				)
 				(pin passive line
-					(at 15.748 -0.508 180)
-					(length 2.54)
+					(at 0 -7.62 0)
+					(length 5.08)
 					(name "4"
 						(effects
 							(font
@@ -2817,9 +2785,9 @@
 					)
 				)
 				(pin passive line
-					(at 8.89 7.62 270)
-					(length 2.54)
-					(name "5"
+					(at 8.89 -15.24 90)
+					(length 5.08)
+					(name "SHIELD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2827,24 +2795,6 @@
 						)
 					)
 					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 8.89 -6.35 90)
-					(length 2.54)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5960,7 +5910,7 @@
 		)
 		(uuid "344db90d-18b9-442c-8912-b01c91c28e2f")
 	)
-	(text "Pinout Details: STM32 Nucleo-32 L432KC\n-------------------------------------------------------------------------------------\nPin			| Function									| Notes\n-------------------------------------------------------------------------------------\nVIN			| External Supply Input						| 7-12V input via CN4 pin 1; powers onboard 3.3V regulator\nGND			| Ground									| Ground reference (multiple available)\nNRST		| Reset Input								| Active LOW; internally pulled-up; can reset MCU externally\n3.3V		| Regulated 3.3V Output						| Output from regulator; ~500 mA max\nA0 (PA0)	| Analog Input, Digital I/O					| ADC12_IN5\nA1 (PA1)	| Analog Input, Digital I/O					| ADC12_IN6\nA2 (PA3)	| Analog Input, Digital I/O					| ADC12_IN8\nA3 (PA4)	| Analog Input, Digital I/O					| ADC12_IN9\nA4 (PA5)	| Analog Input, I2C1_SDA, Digital I/O		| ADC12_IN10; shared with I2C\nA5 (PA6)	| Analog Input, I2C1_SCL, Digital I/O		| ADC12_IN11; shared with I2C\nA6 (PA7)	| Analog Input, Digital I/O					| ADC12_IN12\nA7 (PA2)	| Analog Input, Digital I/O					| ADC12_IN7; shared with VCP_TX if SB2 ON\nD13 (PB3)	| Digital I/O, SPI1_SCK						| Connected to green user LED (LD3)\nD12 (PB4)	| Digital I/O, SPI1_MISO					| -\nD11 (PB5)	| Digital I/O, SPI1_MOSI					| No PWM on D11\nD10 (PA11)	| Digital I/O, TIM1_CH4, SPI_CS				| SPI chip select via GPIO\nD9 (PA8)	| Digital I/O, TIM1_CH1						| Microcontroller Clock Output (MCO)\nD8 (PC15)	| Digital I/O, OSC_OUT						| Shared with LSE oscillator\nD7 (PC14)	| Digital I/O, OSC_IN						| Shared with LSE oscillator\nD6 (PB1)	| Digital I/O, TIM1_CH3N					| PWM (inverted)\nD5 (PB6)	| Digital I/O, TIM16_CH1N					| PWM (inverted); shared with I2C SCL if SB16 ON\nD4 (PB7)	| Digital I/O								| Shared with I2C SDA if SB18 ON\nD3 (PB0)	| Digital I/O, TIM1_CH2N					| PWM (inverted)\nD2 (PA12)	| Digital I/O								| -\nD1 (PA9)	| USART1 TX									| Connected to ST-LINK VCP_TX (shared)\nD0 (PA10)	| USART1 RX									| Connected to ST-LINK VCP_RX\nAREF		| Analog Reference							| Tied to AVDD internally\n+5V			| 5V Power (in/out)							| From USB (output) or external (input) via CN4 pin 4\nGND			| Ground									| Additional ground pin\n-------------------------------------------------------------------------------------"
+	(text "Pinout Details: STM32 Nucleo-32 L432KC\n-------------------------------------------------------------------------------------\nPin			| Function									| Notes\n-------------------------------------------------------------------------------------\nVIN			| External Supply Input						| 7-12V input via CN4 pin 1; powers onboard 3.3V regulator\nGND			| Ground									| Ground reference (multiple available)\nNRST		| Reset Input								| Active LOW; internally pulled-up; can reset MCU externally\n3.3V		| Regulated 3.3V Output						| Output from regulator; ~500 mA max\nA0 (PA0)	| Analog Input, Digital I/O					| ADC12_IN5\nA1 (PA1)	| Analog Input, Digital I/O					| ADC12_IN6\nA2 (PA3)	| Analog Input, Digital I/O					| ADC12_IN8\nA3 (PA4)	| Analog Input, Digital I/O					| ADC12_IN9\nA4 (PA5)	| Analog Input, I2C1_SDA, Digital I/O		| ADC12_IN10; shared with I2C\nA5 (PA6)	| Analog Input, I2C1_SCL, Digital I/O		| ADC12_IN11; shared with I2C\nA6 (PA7)	| Analog Input, Digital I/O					| ADC12_IN12\nA7 (PA2)	| Analog Input, Digital I/O					| ADC12_IN7; shared with VCP_TX if SB2 ON\nD13 (PB3)	| Digital I/O, SPI1_SCK						| Connected to green user LED (LD3)\nD12 (PB4)	| Digital I/O, SPI1_MISO					| -\nD11 (PB5)	| Digital I/O, SPI1_MOSI					| No PWM on D11\nD10 (PA11)	| Digital I/O, TIM1_CH4, SPI_CS				| SPI chip select via GPIO\nD9 (PA8)	| Digital I/O, TIM1_CH1						| Microcontroller Clock Output (MCO)\nD8 (PC15)	| Digital I/O, OSC_OUT						| Shared with LSE oscillator\nD7 (PC14)	| Digital I/O, OSC_IN						| Shared with LSE oscillator\nD6 (PB1)	| Digital I/O, TIM1_CH3N					| PWM (inverted)\nD5 (PB6)	| Digital I/O, TIM16_CH1N					| PWM (inverted); shared with I2C SCL if SB16 ON\nD4 (PB7)	| Digital I/O								| Shared with I2C SDA if SB18 ON\nD3 (PB0)	| Digital I/O, TIM1_CH2N					| PWM (inverted)\nD2 (PA12)	| Digital I/O								| -\nD1 (PA9)	| Digital I/O, USART1 TX							| DRDY on this board (Slice_FPSG#12)\nD0 (PA10)	| Digital I/O, USART1 RX							| RST_ADC on this board (Slice_FPSG#12)\nAREF		| Analog Reference							| Tied to AVDD internally\n+5V			| 5V Power (in/out)							| From USB (output) or external (input) via CN4 pin 4\nGND			| Ground									| Additional ground pin\n-------------------------------------------------------------------------------------"
 		(exclude_from_sim no)
 		(at 19.05 257.556 0)
 		(effects
@@ -6376,10 +6326,6 @@
 		(uuid "f2293638-643d-4ffb-a78f-1e7221caf30a")
 	)
 	(no_connect
-		(at 24.13 130.81)
-		(uuid "0807ecc8-27be-4c04-90ed-516dcb841059")
-	)
-	(no_connect
 		(at 25.4 123.19)
 		(uuid "0b80c83b-38b3-468e-81f4-d5b3406979ae")
 	)
@@ -6394,10 +6340,6 @@
 	(no_connect
 		(at 25.4 180.34)
 		(uuid "25c4771f-58b6-4b86-8e5d-e58868a336b8")
-	)
-	(no_connect
-		(at 25.4 133.35)
-		(uuid "3dc2a740-288f-4488-9bbf-08f08f5eb214")
 	)
 	(no_connect
 		(at 260.35 57.15)
@@ -6420,16 +6362,8 @@
 		(uuid "9503ecea-10bf-4a17-be93-629a932f578a")
 	)
 	(no_connect
-		(at 24.13 133.35)
-		(uuid "ad422a42-9f68-47f5-a7b4-5f44fc203174")
-	)
-	(no_connect
 		(at 25.4 165.1)
 		(uuid "c0c9ac69-2c3d-4d3c-8815-df05767bcfb9")
-	)
-	(no_connect
-		(at 25.4 130.81)
-		(uuid "c6ac9ba3-b540-4910-a9cb-59e45b42e292")
 	)
 	(no_connect
 		(at 38.1 31.75)
@@ -6453,16 +6387,6 @@
 			(color 0 194 0 1)
 		)
 		(uuid "01770a23-b9f0-4c2b-9152-90ab8a513a3c")
-	)
-	(wire
-		(pts
-			(xy 117.602 117.602) (xy 117.602 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "045d9e54-0082-4d72-994f-3d29a3dfbfba")
 	)
 	(wire
 		(pts
@@ -6684,16 +6608,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 139.192) (xy 99.822 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17a3b73c-9b95-45fd-a90e-485b68f9d324")
-	)
-	(wire
-		(pts
 			(xy 83.82 57.15) (xy 81.28 57.15)
 		)
 		(stroke
@@ -6724,16 +6638,6 @@
 			(color 194 0 194 1)
 		)
 		(uuid "18c5fb73-0b54-4825-841e-a4b1d3402be8")
-	)
-	(wire
-		(pts
-			(xy 117.602 31.75) (xy 115.57 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "190f0b54-b576-4554-bf05-1d69314da405")
 	)
 	(wire
 		(pts
@@ -6858,16 +6762,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 74.93) (xy 115.57 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "254f7fb9-e599-4c76-a2bf-c42b33b5281d")
-	)
-	(wire
-		(pts
 			(xy 215.9 100.33) (xy 237.49 100.33)
 		)
 		(stroke
@@ -6876,16 +6770,6 @@
 			(color 0 194 0 1)
 		)
 		(uuid "26601a4a-21a8-45cd-a60d-62c1746ed391")
-	)
-	(wire
-		(pts
-			(xy 117.602 139.7) (xy 115.57 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27aeddee-36a6-4dca-9716-73331f7b7d66")
 	)
 	(wire
 		(pts
@@ -6919,16 +6803,6 @@
 			(color 0 194 0 1)
 		)
 		(uuid "2ad4859a-df83-4d6b-9be5-6bc17a20f80e")
-	)
-	(wire
-		(pts
-			(xy 117.602 160.782) (xy 117.602 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c4f19e9-3317-4c17-90d3-08955a9f3f1c")
 	)
 	(wire
 		(pts
@@ -7020,17 +6894,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 144.78) (xy 220.98 147.32)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "365aecc8-424c-4dd4-9683-95043b6fb1b7")
-	)
-	(wire
-		(pts
 			(xy 167.64 27.94) (xy 173.99 27.94)
 		)
 		(stroke
@@ -7094,16 +6957,6 @@
 			(color 128 77 0 1)
 		)
 		(uuid "39d2659e-831f-4104-9738-1827eca97016")
-	)
-	(wire
-		(pts
-			(xy 117.602 139.192) (xy 117.602 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ca3fd81-ba8c-4fb7-9d98-42ef60b12241")
 	)
 	(wire
 		(pts
@@ -7195,26 +7048,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 52.832) (xy 117.602 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fb15c31-1a50-42e9-9308-9a19844b2f11")
-	)
-	(wire
-		(pts
-			(xy 99.822 31.242) (xy 99.822 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fe061fe-46b2-41c0-ac28-75c38431f362")
-	)
-	(wire
-		(pts
 			(xy 43.18 67.31) (xy 52.07 67.31)
 		)
 		(stroke
@@ -7223,16 +7056,6 @@
 			(color 204 102 0 1)
 		)
 		(uuid "402ed404-ce47-4c64-b11b-2e8942e30ade")
-	)
-	(wire
-		(pts
-			(xy 99.822 74.422) (xy 99.822 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40644a83-4e9b-45e4-8856-541680cf8ee4")
 	)
 	(wire
 		(pts
@@ -7379,16 +7202,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 52.832) (xy 99.822 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46ec05fa-db25-4a19-9c24-655c2e81ad8c")
-	)
-	(wire
-		(pts
 			(xy 186.69 111.76) (xy 186.69 119.38)
 		)
 		(stroke
@@ -7430,17 +7243,6 @@
 			(color 128 77 0 1)
 		)
 		(uuid "485b5d73-b059-4bea-9d11-a621a84f4505")
-	)
-	(wire
-		(pts
-			(xy 201.93 92.71) (xy 207.01 92.71)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 128 77 0 1)
-		)
-		(uuid "4991e30e-6fd7-4a9d-97bc-334c06ff691a")
 	)
 	(wire
 		(pts
@@ -7706,16 +7508,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 96.012) (xy 99.822 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58739333-f59d-46c7-ad90-8a8512477c69")
-	)
-	(wire
-		(pts
 			(xy 267.97 140.97) (xy 274.32 140.97)
 		)
 		(stroke
@@ -7845,16 +7637,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 74.422) (xy 117.602 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6688abd6-b28f-406a-aa03-71a95b1fbc92")
-	)
-	(wire
-		(pts
 			(xy 167.64 135.89) (xy 173.99 135.89)
 		)
 		(stroke
@@ -7921,16 +7703,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 118.11) (xy 115.57 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c7e8eb1-ed10-40c0-9fa9-b3d928751b5e")
-	)
-	(wire
-		(pts
 			(xy 63.5 177.8) (xy 55.88 177.8)
 		)
 		(stroke
@@ -7953,16 +7725,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 161.29) (xy 101.854 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70496341-f7e5-4ec9-9fcc-69fae0ade536")
-	)
-	(wire
-		(pts
 			(xy 83.82 33.02) (xy 81.28 33.02)
 		)
 		(stroke
@@ -7982,16 +7744,6 @@
 			(color 0 194 0 1)
 		)
 		(uuid "74130997-8610-41fe-8a79-88e74b9d97e4")
-	)
-	(wire
-		(pts
-			(xy 117.602 53.34) (xy 115.57 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78422e9b-ae16-49dc-9ddc-132b003e584f")
 	)
 	(wire
 		(pts
@@ -8156,17 +7908,6 @@
 			(color 204 102 0 1)
 		)
 		(uuid "844776e7-cca9-48ee-ab09-9771dcc8dfcc")
-	)
-	(wire
-		(pts
-			(xy 220.98 144.78) (xy 226.06 144.78)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "84ba9bcb-45f0-49db-afda-d7f83cf7c4ab")
 	)
 	(wire
 		(pts
@@ -8368,16 +8109,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 182.372) (xy 117.602 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f4aa95d-47ed-4823-8597-817ba1d6dd84")
-	)
-	(wire
-		(pts
 			(xy 124.46 95.25) (xy 128.27 95.25)
 		)
 		(stroke
@@ -8443,7 +8174,7 @@
 	)
 	(wire
 		(pts
-			(xy 15.24 146.05) (xy 25.4 146.05)
+			(xy 15.24 130.81) (xy 25.4 130.81)
 		)
 		(stroke
 			(width 0.2032)
@@ -8575,16 +8306,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 74.93) (xy 101.854 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9de511f0-daf5-41c7-aff3-feb1a3ed1951")
-	)
-	(wire
-		(pts
 			(xy 167.64 143.51) (xy 173.99 143.51)
 		)
 		(stroke
@@ -8618,16 +8339,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 182.88) (xy 101.854 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1bc6859-0b84-4171-b18d-2e7d995cc257")
-	)
-	(wire
-		(pts
 			(xy 124.46 181.61) (xy 128.27 181.61)
 		)
 		(stroke
@@ -8635,16 +8346,6 @@
 			(type default)
 		)
 		(uuid "a35622b7-8df1-4d2b-a013-cbe66b6f35bd")
-	)
-	(wire
-		(pts
-			(xy 99.822 53.34) (xy 101.854 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4ad7458-0daf-456c-8b70-40b0bb4d22df")
 	)
 	(wire
 		(pts
@@ -9062,16 +8763,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 139.7) (xy 101.854 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c473dee6-7694-4506-8ef6-5672b9fcc149")
-	)
-	(wire
-		(pts
 			(xy 156.21 121.92) (xy 156.21 124.46)
 		)
 		(stroke
@@ -9160,16 +8851,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 160.782) (xy 99.822 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c8faaeb9-0e79-4231-9ebf-7150fabf08b5")
-	)
-	(wire
-		(pts
 			(xy 83.82 186.69) (xy 83.82 185.42)
 		)
 		(stroke
@@ -9211,16 +8892,6 @@
 			(color 194 0 194 1)
 		)
 		(uuid "cb24efdd-07c6-4317-9277-131625b065ac")
-	)
-	(wire
-		(pts
-			(xy 117.602 96.012) (xy 117.602 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb9ec8af-f08e-4aa8-b7f5-64bbb1c2cf75")
 	)
 	(wire
 		(pts
@@ -9366,16 +9037,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 31.75) (xy 101.854 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d601e483-635d-4536-b22a-73fe719ae877")
-	)
-	(wire
-		(pts
 			(xy 167.64 121.92) (xy 173.99 121.92)
 		)
 		(stroke
@@ -9420,7 +9081,7 @@
 	)
 	(wire
 		(pts
-			(xy 15.24 143.51) (xy 25.4 143.51)
+			(xy 15.24 133.35) (xy 25.4 133.35)
 		)
 		(stroke
 			(width 0.2032)
@@ -9428,16 +9089,6 @@
 			(color 194 194 0 1)
 		)
 		(uuid "d89775f6-41ea-4824-bfba-a2d46310a4b7")
-	)
-	(wire
-		(pts
-			(xy 117.602 96.52) (xy 115.57 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d909f517-b57b-4952-b7b1-da6cf4cda4a8")
 	)
 	(wire
 		(pts
@@ -9537,16 +9188,6 @@
 			(color 128 77 0 1)
 		)
 		(uuid "e3345107-0184-46ff-8b51-a640f9e56cff")
-	)
-	(wire
-		(pts
-			(xy 99.822 96.52) (xy 101.854 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3de1c82-530f-4676-bb5e-9f9a521a5b21")
 	)
 	(wire
 		(pts
@@ -9790,16 +9431,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 182.372) (xy 99.822 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef81882a-7f4b-465c-b3b8-146d75aaf8bb")
-	)
-	(wire
-		(pts
 			(xy 81.28 60.96) (xy 86.36 60.96)
 		)
 		(stroke
@@ -9819,26 +9450,6 @@
 			(color 0 194 0 1)
 		)
 		(uuid "f0013251-626d-427d-ab69-0a423ce36274")
-	)
-	(wire
-		(pts
-			(xy 99.822 118.11) (xy 101.854 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0c66f63-b1a1-4712-95fd-449295655c2d")
-	)
-	(wire
-		(pts
-			(xy 117.602 161.29) (xy 115.57 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f10fb309-3e35-4194-b200-f4a1f0b61e15")
 	)
 	(wire
 		(pts
@@ -9919,16 +9530,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.822 117.602) (xy 99.822 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f527a6c2-5ef8-4991-a0a2-4308182210db")
-	)
-	(wire
-		(pts
 			(xy 215.9 64.77) (xy 222.25 64.77)
 		)
 		(stroke
@@ -10003,17 +9604,6 @@
 			(color 0 0 0 1)
 		)
 		(uuid "f78f550e-3b48-4830-b5f9-e9e6ced61ec2")
-	)
-	(wire
-		(pts
-			(xy 207.01 92.71) (xy 207.01 95.25)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 128 77 0 1)
-		)
-		(uuid "f7e8cd79-a650-4947-9077-a14302dc5e42")
 	)
 	(wire
 		(pts
@@ -10127,26 +9717,6 @@
 	)
 	(wire
 		(pts
-			(xy 117.602 31.242) (xy 117.602 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd85d79d-c4ba-4d80-9d82-9a9ba710ce66")
-	)
-	(wire
-		(pts
-			(xy 117.602 182.88) (xy 115.57 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdb12767-55a0-4784-a540-9924ccfef95f")
-	)
-	(wire
-		(pts
 			(xy 151.13 36.83) (xy 144.78 36.83)
 		)
 		(stroke
@@ -10186,16 +9756,6 @@
 			(justify left bottom)
 		)
 		(uuid "053ddaf2-44df-4e96-94d2-3521090747f9")
-	)
-	(label "LC7_SIG+"
-		(at 117.602 182.372 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0717b676-638b-4c24-99e2-b60bcb5db90d")
 	)
 	(label "LC2_SIG+"
 		(at 127 78.74 90)
@@ -10597,16 +10157,6 @@
 		)
 		(uuid "49ee6845-fd55-472c-920f-43175a96d9d7")
 	)
-	(label "LC3_SIG+"
-		(at 117.602 96.012 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4bb235a5-4263-47af-a6e2-08d2924f9e77")
-	)
 	(label "LC6_SIG-"
 		(at 124.46 168.91 90)
 		(effects
@@ -10677,16 +10227,6 @@
 		)
 		(uuid "600f59bf-f40c-407e-a61f-5cda30e355b3")
 	)
-	(label "LC4_SIG+"
-		(at 117.602 117.602 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "60a90b27-c4bb-440a-a155-b794d53f0ca5")
-	)
 	(label "LC1_SIG+"
 		(at 127 49.53 90)
 		(effects
@@ -10726,16 +10266,6 @@
 			(justify right bottom)
 		)
 		(uuid "64a5a801-66c4-469b-9e96-0c37fdce9356")
-	)
-	(label "LC1_SIG+"
-		(at 117.602 52.832 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6aa78178-ce86-412d-909b-40be05b1ef56")
 	)
 	(label "OUT6"
 		(at 154.94 157.48 0)
@@ -10927,16 +10457,6 @@
 		)
 		(uuid "94874d38-6dd3-4fc8-a964-c5f9cdddbd4c")
 	)
-	(label "LC5_SIG+"
-		(at 117.602 139.192 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "97a5e4d3-8fca-48ed-aa8d-395c7125cf16")
-	)
 	(label "ESTOP_MCU"
 		(at 15.24 138.43 0)
 		(effects
@@ -10946,16 +10466,6 @@
 			(justify left bottom)
 		)
 		(uuid "984a0037-d246-44fa-99a6-892e1ecc5169")
-	)
-	(label "LC6_SIG+"
-		(at 117.602 160.782 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "99df58ff-9333-4906-8c6a-54614b2d0a51")
 	)
 	(label "MISO"
 		(at 64.77 133.35 180)
@@ -11188,7 +10698,7 @@
 		(uuid "d2c2339f-3110-4f41-9d0b-42ff30e0f03f")
 	)
 	(label "DRDY"
-		(at 15.24 146.05 0)
+		(at 15.24 130.81 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11337,16 +10847,6 @@
 		)
 		(uuid "e72af0b5-7304-4206-8d81-2b5b7fbe5a56")
 	)
-	(label "LC0_SIG+"
-		(at 117.602 31.242 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e78708c6-bfad-41e1-9ff1-a8ba0c9f1484")
-	)
 	(label "IN1+"
 		(at 215.9 34.29 0)
 		(effects
@@ -11366,16 +10866,6 @@
 			(justify left bottom)
 		)
 		(uuid "eeed1818-4b94-42a3-9387-4d391f1c5d3a")
-	)
-	(label "LC2_SIG+"
-		(at 117.602 74.422 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f4a8c4af-56a2-4b98-802f-b1212e1428f2")
 	)
 	(label "LC5_SIG+"
 		(at 83.82 142.24 0)
@@ -11408,7 +10898,7 @@
 		(uuid "fc3f5393-93ad-4289-bf03-dbaef6487db0")
 	)
 	(label "RST_ADC"
-		(at 15.24 143.51 0)
+		(at 15.24 133.35 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11915,84 +11405,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 160.782 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "01bb11ec-f422-4609-9711-e6d1959f9b47")
-		(property "Reference" "#PWR045"
-			(at 99.822 154.432 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 157.226 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a1ef23ae-3a5d-4639-8dde-25255c549dbd")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR045")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 93.98 0)
 		(mirror y)
 		(unit 1)
@@ -12014,7 +11427,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.36 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12046,7 +11459,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -12388,83 +11801,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 104.902 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d345e23-a35c-4c9c-828b-724fb792f2eb")
-		(property "Reference" "#PWR054"
-			(at 108.712 111.252 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 105.156 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 104.902 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 104.902 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 104.902 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e73a753e-1fa8-41d1-8c8e-728c8177f50a")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 163.83 71.12 270)
 		(mirror x)
@@ -12539,84 +11875,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 185.42 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "102972a6-1be7-4b9a-b3b0-86fe98143e7e")
-		(property "Reference" "#PWR070"
-			(at 115.57 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 189.484 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "99d22aaa-80cd-4a1e-b85a-8b2d42dc4748")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -12854,83 +12112,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 47.752 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1c2cbfce-72d9-49ec-91c0-cb8b0dca418c")
-		(property "Reference" "#PWR049"
-			(at 108.712 41.402 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 47.244 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 47.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 47.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 47.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "48c63f8e-120f-4802-a061-09b0aa0b9d39")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR049")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 163.83 57.15 270)
 		(mirror x)
@@ -13090,7 +12271,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 50.8 0)
 		(mirror y)
 		(unit 1)
@@ -13112,7 +12293,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.106 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13144,7 +12325,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -13239,83 +12420,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR0100")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 52.832 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1eaa66e2-973d-4b37-b75e-0700d4e5dc5f")
-		(property "Reference" "#PWR040"
-			(at 99.822 46.482 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 49.276 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "84291e36-8245-4a1c-8186-fc55d6680be0")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -13492,317 +12596,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 69.342 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "20f5b4d2-ff2a-439a-8511-bd7dae9aecca")
-		(property "Reference" "#PWR051"
-			(at 108.712 62.992 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 68.834 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 69.342 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 69.342 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 69.342 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0f76dd48-0341-4105-bc19-65ce7a4c08fa")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 76.962 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21516bcc-c5ab-471e-8edb-de7689f28533")
-		(property "Reference" "J7"
-			(at 110.49 76.454 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 110.49 78.994 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 101.092 166.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 101.092 266.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 117.602 76.962 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 101.092 466.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 101.092 566.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 101.092 666.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 101.092 766.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 101.092 866.802 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "ae06521e-f856-4ebe-a787-4cc3b1390af1")
-		)
-		(pin "2"
-			(uuid "f6bf734e-91ed-45f4-bc0d-c6e6239d1ac4")
-		)
-		(pin "6"
-			(uuid "6ae4664d-2815-4c1a-a5e5-e68731d67c78")
-		)
-		(pin "3"
-			(uuid "6a63a3b1-7bf6-4600-a3f6-c356d1097e42")
-		)
-		(pin "1"
-			(uuid "431209c8-47be-4ce2-8383-d6bdad5d1621")
-		)
-		(pin "4"
-			(uuid "0b38b468-fbc6-43ee-927a-41c285099ff9")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 177.292 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "216c5b99-c4b6-4909-a7ca-c27f8b059276")
-		(property "Reference" "#PWR061"
-			(at 108.712 170.942 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 176.784 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 177.292 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 177.292 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 177.292 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "07ce3237-a35e-422a-a59c-b37b622a1423")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -14931,83 +13724,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 169.672 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "34c6df59-68e2-48c4-85d0-243b4c941e2f")
-		(property "Reference" "#PWR060"
-			(at 108.712 176.022 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 169.926 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "186a9e00-8bec-4b60-b601-76c0fe280895")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR060")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VAA")
 		(at 148.59 175.26 0)
 		(unit 1)
@@ -15157,83 +13873,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 90.932 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3679622b-884e-4034-9c6a-78b92037a98c")
-		(property "Reference" "#PWR053"
-			(at 108.712 84.582 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 90.424 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 90.932 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 90.932 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 90.932 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e579e91a-b9f5-4d1d-97d2-9cec7bb3b0e3")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -16134,7 +14773,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+		(property "Footprint" "KMLib_IC_SMD:SOIC_05WU-7_DIO"
 			(at 35.56 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16273,8 +14912,7 @@
 		)
 	)
 	(symbol
-		(lib_name "WS2812B_5050_1")
-		(lib_id "SparkFun-LED:WS2812B_5050")
+		(lib_id "KMLib_IC_Digital:WS2812B_4020_RGB_LED")
 		(at 30.48 31.75 0)
 		(unit 1)
 		(body_style 1)
@@ -16294,7 +14932,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B_5050"
+		(property "Value" "WS2812B-4020"
 			(at 22.352 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16304,7 +14942,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KMLib_IC_SMD:WS2812-5050-4PIN"
+		(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 			(at 13.97 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16316,7 +14954,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 			(at -2.54 42.545 0)
 			(hide yes)
 			(show_name no)
@@ -16526,162 +15164,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 120.65 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6926104e-da26-4bde-9000-5cd3f409ab52")
-		(property "Reference" "#PWR067"
-			(at 115.57 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 124.714 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "886af93c-8a3c-4026-b105-1cd88ba83905")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR067")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 112.522 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6a76dd53-66e9-4ba6-857c-b57ed9fa9bf2")
-		(property "Reference" "#PWR055"
-			(at 108.712 106.172 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 112.014 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 112.522 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 112.522 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 112.522 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a9561a98-fb3f-4108-9e43-49550eb51cef")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR055")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 72.39 0)
 		(mirror y)
 		(unit 1)
@@ -16703,7 +15186,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.106 71.374 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16735,7 +15218,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -16831,240 +15314,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 163.322 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d76d8a1-7951-4e0e-9146-08cc7cc11cdb")
-		(property "Reference" "J9"
-			(at 110.49 162.814 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 110.49 165.354 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 101.092 253.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 101.092 353.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 117.602 163.322 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 101.092 553.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 101.092 653.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 101.092 753.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 101.092 853.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 101.092 953.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "3ea5b651-a319-4ca7-9a06-0f2468c1205f")
-		)
-		(pin "2"
-			(uuid "f2f8bcde-95f6-4267-898c-1b37000dc86e")
-		)
-		(pin "6"
-			(uuid "7fb5383b-0c29-4801-9d9b-f2e56ce651b5")
-		)
-		(pin "3"
-			(uuid "02ac04bb-4506-4b33-b9de-6ddcfadda203")
-		)
-		(pin "1"
-			(uuid "b8d1915a-2e52-4126-b75a-8985d37e074f")
-		)
-		(pin "4"
-			(uuid "9c40611f-19c7-45c1-9990-8a1d353b4626")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 96.012 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6df13467-491a-40c4-a2f8-88b49e386d5f")
-		(property "Reference" "#PWR042"
-			(at 99.822 89.662 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 92.456 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6a107602-503f-48e5-8d64-a1de39f97802")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -17720,84 +15969,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 163.83 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "764ad669-b6e4-4f55-b006-7d3a5daeb717")
-		(property "Reference" "#PWR069"
-			(at 115.57 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 167.894 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c7cfa639-6ce7-4904-a19a-18e7c5c3980f")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR069")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5VD")
 		(at 57.15 67.31 0)
 		(unit 1)
@@ -17869,240 +16040,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 126.492 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7a816e2c-1d73-4bfd-ab59-2a6fab646c7b")
-		(property "Reference" "#PWR056"
-			(at 108.712 132.842 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 126.746 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 126.492 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 126.492 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 126.492 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "94774aa3-25ea-4a0b-86f3-8b132194ebc3")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR056")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 55.372 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7d5a3d63-1800-4a77-acd0-9930f042fbf5")
-		(property "Reference" "J2"
-			(at 106.934 54.864 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 106.934 57.404 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 116.332 145.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 116.332 245.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 99.822 55.372 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 116.332 445.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 116.332 545.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 116.332 645.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 116.332 745.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 116.332 845.212 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "7e1f4345-cba4-4d5c-a890-ba4a4ff47bab")
-		)
-		(pin "2"
-			(uuid "4a86d323-67b5-4086-a22c-811b32b3c302")
-		)
-		(pin "6"
-			(uuid "e60e31c8-8256-4496-bcdc-cf50118cef38")
-		)
-		(pin "3"
-			(uuid "5facf986-1978-4955-a068-976d74090ab9")
-		)
-		(pin "1"
-			(uuid "f0932be8-8286-48ac-9da8-8317dc4818a0")
-		)
-		(pin "4"
-			(uuid "ebc5a120-31ba-44c3-9d48-674dc351de32")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -18342,83 +16279,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 182.372 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "823170fe-e49a-4fde-8a4f-c62b01d07908")
-		(property "Reference" "#PWR046"
-			(at 99.822 176.022 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 178.816 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "887c0839-7770-4f0a-8528-83b210dbb905")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -18696,83 +16556,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 83.312 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8674e12f-29a9-411f-929c-87246a14d8a5")
-		(property "Reference" "#PWR052"
-			(at 108.712 89.662 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 83.566 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 83.312 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 83.312 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 83.312 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "279d2c37-1f64-48b7-8c3c-700e88134dfb")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR052")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VAA")
 		(at 86.36 91.44 0)
 		(unit 1)
@@ -18921,163 +16704,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 33.782 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "95973c56-ded2-48da-8d25-71deaed8cc13")
-		(property "Reference" "J6"
-			(at 109.474 33.274 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 110.49 35.814 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 101.092 123.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 101.092 223.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 117.602 33.782 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 101.092 423.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 101.092 523.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 101.092 623.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 101.092 723.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 101.092 823.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "aef7d968-9f18-408a-8d68-39e67a22cfca")
-		)
-		(pin "2"
-			(uuid "c27d87a6-d1fc-41de-8b95-0b9da5d44157")
-		)
-		(pin "6"
-			(uuid "a7e4fc45-0168-4169-8541-fdc3bd5ced72")
-		)
-		(pin "3"
-			(uuid "58234df8-cb1d-42e1-96e7-54de560a2752")
-		)
-		(pin "1"
-			(uuid "1f81fc75-5454-425b-8a35-14bb2c4ca649")
-		)
-		(pin "4"
-			(uuid "7118fb97-13c1-425a-930b-60fdba9c6118")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -19395,84 +17021,6 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 115.57 34.29 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9e5b482e-c957-47ba-8896-68bcd617689a")
-		(property "Reference" "#PWR063"
-			(at 115.57 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 38.354 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6c63a8fe-6674-4e33-a6d7-f344d84cc7d8")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR063")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
 		(at 267.97 34.29 0)
 		(unit 1)
 		(body_style 1)
@@ -19627,83 +17175,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 74.422 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a2039faa-ca9e-49e7-b8eb-e58fdce6c60e")
-		(property "Reference" "#PWR041"
-			(at 99.822 68.072 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 70.866 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dde6d677-45f6-47ce-89fd-abaceebe27e7")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR041")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GNDA")
 		(at 86.36 60.96 0)
 		(unit 1)
@@ -19775,83 +17246,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 148.082 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a4da92a8-8d30-4794-9950-4751f03e9024")
-		(property "Reference" "#PWR058"
-			(at 108.712 154.432 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 148.336 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 148.082 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 148.082 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 148.082 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "658bb57e-eb72-4d22-a67f-11acfa085822")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -19936,84 +17330,6 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 115.57 99.06 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a822cb73-e93b-46e6-b6cf-c9d6d5bda950")
-		(property "Reference" "#PWR066"
-			(at 115.57 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 103.124 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fa6d2b17-6d3f-460d-9003-6f491afaaff3")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR066")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
 		(at 269.24 149.86 0)
 		(unit 1)
 		(body_style 1)
@@ -20085,84 +17401,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR0106")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 142.24 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aa34c58c-f36f-4f94-a9c9-a0a383f4ecea")
-		(property "Reference" "#PWR068"
-			(at 115.57 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 146.304 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8db4fbb2-e946-484d-ace1-1839cae09ef9")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -20257,164 +17495,7 @@
 		)
 	)
 	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 141.732 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ab9cdc46-227e-462d-8d9c-267f1347cda6")
-		(property "Reference" "J4"
-			(at 106.934 141.224 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 106.934 143.764 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 116.332 231.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 116.332 331.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 99.822 141.732 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 116.332 531.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 116.332 631.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 116.332 731.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 116.332 831.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 116.332 931.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "c8ac9816-7716-4c33-9db9-59c2bd34bd6a")
-		)
-		(pin "2"
-			(uuid "701f9a5e-8362-4811-bae5-5e5f228d09a6")
-		)
-		(pin "6"
-			(uuid "e25e65ac-48f2-4153-ba88-fdf987b24d33")
-		)
-		(pin "3"
-			(uuid "b444682e-9ac7-4c65-903f-c607aec80c7b")
-		)
-		(pin "1"
-			(uuid "b5c33ed3-dacc-456a-ba46-9ce1715219d9")
-		)
-		(pin "4"
-			(uuid "7ba366cd-fc9b-4d71-8af7-fef32350c2f5")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 181.61 0)
 		(mirror y)
 		(unit 1)
@@ -20436,7 +17517,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.614 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20468,7 +17549,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -20569,83 +17650,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 191.262 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ade6ddcb-d4d3-4bcf-89cc-69a4a9ce3f48")
-		(property "Reference" "#PWR062"
-			(at 108.712 197.612 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 191.516 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 191.262 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 191.262 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 191.262 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8162bf08-e402-41be-bd5f-7c77c7c10cdf")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR062")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GNDD")
 		(at 63.5 151.13 0)
 		(unit 1)
@@ -20717,160 +17721,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDPWR")
-		(at 220.98 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b485ed8c-6ac9-4445-bf8d-882ae643c435")
-		(property "Reference" "#PWR097"
-			(at 220.98 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 222.25 150.368 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 220.98 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 220.98 148.59 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-			(at 220.98 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8f52a7f5-18ab-4e74-aa98-2170538b96f8")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR097")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 31.242 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b55dec47-9e1e-4342-a2fa-0543480dffdf")
-		(property "Reference" "#PWR039"
-			(at 99.822 24.892 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 27.686 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e9440634-b1d8-4d12-a8fa-1c476cfd296a")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -21102,83 +17952,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 155.702 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ba47e5f0-a28b-4d28-b2f3-5106db9618f9")
-		(property "Reference" "#PWR059"
-			(at 108.712 149.352 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 155.194 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 155.702 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 155.702 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 155.702 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "26191506-c063-4957-afba-b14365d9fa9f")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -22075,83 +18848,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 26.162 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c7845eb9-7866-4815-8b05-f7814be40caf")
-		(property "Reference" "#PWR047"
-			(at 108.712 19.812 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 26.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 26.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 26.162 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3363a84-0232-46df-954b-858d648f84df")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR047")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "KMLib_IC_MCU_MPU:NUCLEO-L432KC")
 		(at 40.64 135.89 0)
 		(unit 1)
@@ -22698,83 +19394,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 61.722 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ce5a4fe4-472a-42b4-8c49-1fbf0e6af42e")
-		(property "Reference" "#PWR050"
-			(at 108.712 68.072 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 61.976 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 61.722 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 61.722 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 61.722 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bf5171f1-a2ae-4bce-94e2-15645379025a")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR050")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 280.67 147.32 0)
 		(mirror y)
@@ -23012,7 +19631,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 29.21 0)
 		(mirror y)
 		(unit 1)
@@ -23034,7 +19653,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 85.852 28.194 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23066,7 +19685,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -23168,240 +19787,6 @@
 		)
 	)
 	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 184.912 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "df825194-1ab4-4e3b-b2af-dbbc7b682d46")
-		(property "Reference" "J5"
-			(at 106.934 184.404 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 106.934 186.944 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 116.332 274.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 116.332 374.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 99.822 184.912 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 116.332 574.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 116.332 674.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 116.332 774.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 116.332 874.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 116.332 974.752 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "5cbf7af7-0980-4fbf-a224-1317dbc88a98")
-		)
-		(pin "2"
-			(uuid "fcffb156-e7e1-40c2-a28c-353aa7683924")
-		)
-		(pin "6"
-			(uuid "ec0c7061-3565-4c37-baa5-dd6f831dfb08")
-		)
-		(pin "3"
-			(uuid "5c4e4fdf-5f0b-48b6-b585-e7532e360d28")
-		)
-		(pin "1"
-			(uuid "2505376a-078a-4e63-99d0-ce53b21c8945")
-		)
-		(pin "4"
-			(uuid "322c520e-2ab0-40fa-997d-defa686a131b")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 207.01 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e05424d7-db0c-4528-92cd-1be6088c3ca4")
-		(property "Reference" "#PWR093"
-			(at 207.01 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 207.01 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 207.01 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 207.01 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 207.01 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4fb3fc47-5b7b-48b3-879e-0fc5429f8016")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR093")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 52.07 85.09 270)
 		(unit 1)
@@ -23474,83 +19859,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 139.192 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e1c7b94e-d5f2-4c14-8028-6e1265b9b2a6")
-		(property "Reference" "#PWR044"
-			(at 99.822 132.842 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 135.636 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "79fa367f-80e5-42fb-806d-aa14df8caeec")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -23635,238 +19943,6 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 108.712 134.112 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e27a5024-295e-402a-be4f-2fb9778009f9")
-		(property "Reference" "#PWR057"
-			(at 108.712 127.762 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 111.76 133.604 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 134.112 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 134.112 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 134.112 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b088790b-0041-4133-b261-71d24441995f")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR057")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 55.88 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e27ba1e0-ef3e-4227-b221-3afc4e5bd740")
-		(property "Reference" "#PWR064"
-			(at 115.57 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 59.944 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0e706098-d6e3-46d2-88ed-1a8b4a6046bd")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR064")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 108.712 40.132 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e2c95d75-20f6-4caa-bed4-63be0920a5a0")
-		(property "Reference" "#PWR048"
-			(at 108.712 46.482 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 105.41 40.386 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 108.712 40.132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 108.712 40.132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 108.712 40.132 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "02694f17-ee17-46a1-92f3-acb0ef04cbf4")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
 		(at 148.59 50.8 0)
 		(unit 1)
 		(body_style 1)
@@ -23937,83 +20013,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR072")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VAA")
-		(at 99.822 117.602 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e3026a5d-5a7e-4b9a-ad2b-938ce200e483")
-		(property "Reference" "#PWR043"
-			(at 99.822 111.252 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VAA"
-			(at 99.822 114.046 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.854 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.854 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 101.854 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "80a0a599-faef-44c8-8876-04726d7bc42a")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -24184,7 +20183,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 137.16 0)
 		(mirror y)
 		(unit 1)
@@ -24206,7 +20205,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.36 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24238,7 +20237,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -24256,84 +20255,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
-		(at 115.57 77.47 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e4bfa82e-3076-46ef-9e57-89af882a1a67")
-		(property "Reference" "#PWR065"
-			(at 115.57 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GNDA"
-			(at 115.57 81.534 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 115.57 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1fe287df-7e9b-44c3-8f3d-3beed8b74673")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -24584,7 +20505,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ef2b9a96-f58f-473b-bc07-c248917fa065")
-		(property "Reference" "C7"
+		(property "Reference" "C42"
 			(at 170.18 73.152 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24648,7 +20569,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "C7")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -24732,164 +20653,7 @@
 		)
 	)
 	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 120.142 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f0e4097d-0cf2-4a08-ab9a-07a3c83d4782")
-		(property "Reference" "J8"
-			(at 110.49 119.634 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 110.49 122.174 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 101.092 209.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 101.092 309.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 117.602 120.142 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 101.092 509.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 101.092 609.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 101.092 709.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 101.092 809.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 101.092 909.982 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "8a46568a-c657-4b1a-a8a3-71313bc71694")
-		)
-		(pin "2"
-			(uuid "72169aa8-d08b-495d-b2a3-4e25def643a7")
-		)
-		(pin "6"
-			(uuid "1330a743-64e6-4287-9bbd-93eab0e5ce26")
-		)
-		(pin "3"
-			(uuid "a1c63ff9-c975-4899-aca0-edcace1728bc")
-		)
-		(pin "1"
-			(uuid "e5a49380-9830-495e-aa4f-e4edbafb2c58")
-		)
-		(pin "4"
-			(uuid "43021ffa-b514-4436-8fd9-624832e6cb6a")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 158.75 0)
 		(mirror y)
 		(unit 1)
@@ -24911,7 +20675,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.36 157.734 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24943,7 +20707,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -25204,7 +20968,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDA")
+		(lib_id "power:GNDPWR")
 		(at 86.36 115.57 0)
 		(mirror y)
 		(unit 1)
@@ -25226,7 +20990,7 @@
 				)
 			)
 		)
-		(property "Value" "GNDA"
+		(property "Value" "GNDPWR"
 			(at 86.36 114.554 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25258,7 +21022,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 86.36 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -25276,163 +21040,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR028")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "KMLib_Connectors:1439890_M12_5P")
-		(at 117.602 98.552 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f8f9a518-9d3f-4575-8023-c1ddfa82cdef")
-		(property "Reference" "J3"
-			(at 106.934 98.044 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1439890"
-			(at 106.934 100.584 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "KMLib_Connectors:1439890"
-			(at 116.332 188.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "http://www.phoenixcontact.com/de/produkte/1439890"
-			(at 116.332 288.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "Flush-type connector, 5-position, Plug,  straight, coding: A , PCB mounting, Solder pins,  Alternative product in accordance with RoHS II without Exemption6c (Pb<0.1%) item no.: 1239692"
-			(at 99.822 98.552 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "15.9"
-			(at 116.332 488.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Part Number" "651-1439890"
-			(at 116.332 588.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Phoenix-Contact/1439890?qs=MfVUZiz0PxY5wYKCjWFERg%3D%3D"
-			(at 116.332 688.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Name" "Phoenix Contact"
-			(at 116.332 788.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "1439890"
-			(at 116.332 888.392 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "5"
-			(uuid "bb42f936-61bb-49d8-9ae7-9a9037b3bc84")
-		)
-		(pin "2"
-			(uuid "fddd9fa1-91a8-48b3-b1a7-5098fa80ca14")
-		)
-		(pin "6"
-			(uuid "8b88811c-a075-4498-a712-b0a6911ec6d5")
-		)
-		(pin "3"
-			(uuid "db604c0a-0905-4fc8-b4e1-1c6c67e7331d")
-		)
-		(pin "1"
-			(uuid "fd633db7-3e21-4ce9-855f-859d6e1f00ff")
-		)
-		(pin "4"
-			(uuid "b55134c6-a8a1-4def-ac13-a3661f1ee197")
-		)
-		(instances
-			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -26581,16 +22188,6 @@
 				(justify left)
 			)
 		)
-		(pin "GND" input
-			(at 226.06 144.78 180)
-			(uuid "a351309f-922d-465a-9668-27dae7bc253c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
@@ -26824,16 +22421,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(pin "GNDA" input
-			(at 201.93 92.71 0)
-			(uuid "00e7d358-9243-427e-98c6-afdf35ce9648")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "VAA" input
@@ -27466,7 +23053,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7058882e-9f18-4f4d-acb2-f88a062ffcb5")
-		(property "Reference" "C40"
+		(property "Reference" "C7"
 			(at 306.07 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27477,7 +23064,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100n 50V X7R"
 			(at 306.07 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27488,7 +23075,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 303.53 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -27530,7 +23117,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "C40")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -27715,7 +23302,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 311.15 33.02 0)
+		(at 326.39 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27725,7 +23312,7 @@
 		(dnp no)
 		(uuid "b08742a5-6a35-4f64-82b3-68714c53ae1e")
 		(property "Reference" "R32"
-			(at 313.69 31.75 0)
+			(at 328.93 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27735,7 +23322,7 @@
 			)
 		)
 		(property "Value" "30.1k 1%"
-			(at 313.69 34.29 0)
+			(at 328.93 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27745,7 +23332,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 312.928 33.02 90)
+			(at 328.168 33.02 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27756,7 +23343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 311.15 33.02 0)
+			(at 326.39 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27767,7 +23354,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 311.15 33.02 0)
+			(at 326.39 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27794,7 +23381,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 29.21) (xy 311.15 26.67)
+			(xy 326.39 29.21) (xy 326.39 26.67)
 		)
 		(stroke
 			(width 0.2032)
@@ -27805,7 +23392,7 @@
 	)
 	(symbol
 		(lib_id "power:VAA")
-		(at 311.15 26.67 0)
+		(at 326.39 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27815,7 +23402,7 @@
 		(dnp no)
 		(uuid "a148265a-8f83-4eed-a89c-ac3a2c744b14")
 		(property "Reference" "#PWR0110"
-			(at 311.15 30.48 0)
+			(at 326.39 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27826,7 +23413,7 @@
 			)
 		)
 		(property "Value" "VAA"
-			(at 309.118 26.162 90)
+			(at 324.358 26.162 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27836,7 +23423,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27847,7 +23434,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27858,7 +23445,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27882,7 +23469,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 36.83) (xy 311.15 39.37)
+			(xy 326.39 36.83) (xy 326.39 39.37)
 		)
 		(stroke
 			(width 0.2032)
@@ -27892,7 +23479,7 @@
 		(uuid "65b58072-573e-464b-97aa-7c67b2c7635d")
 	)
 	(label "EXC_SENS"
-		(at 311.15 39.37 270)
+		(at 326.39 39.37 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27903,7 +23490,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 318.77 39.37 0)
+		(at 334.01 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27913,7 +23500,7 @@
 		(dnp no)
 		(uuid "36a14458-f246-4a66-b045-9fdfff94743b")
 		(property "Reference" "R33"
-			(at 321.31 38.1 0)
+			(at 336.55 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27923,7 +23510,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 321.31 40.64 0)
+			(at 336.55 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27933,7 +23520,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 320.548 39.37 90)
+			(at 335.788 39.37 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27944,7 +23531,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 318.77 39.37 0)
+			(at 334.01 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27955,7 +23542,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 318.77 39.37 0)
+			(at 334.01 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27982,7 +23569,7 @@
 	)
 	(wire
 		(pts
-			(xy 318.77 35.56) (xy 318.77 33.02)
+			(xy 334.01 35.56) (xy 334.01 33.02)
 		)
 		(stroke
 			(width 0.2032)
@@ -27992,7 +23579,7 @@
 		(uuid "ba56012a-3797-4426-a12c-ab8c5bd764f0")
 	)
 	(label "EXC_SENS"
-		(at 318.77 33.02 90)
+		(at 334.01 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28003,7 +23590,7 @@
 	)
 	(wire
 		(pts
-			(xy 318.77 43.18) (xy 318.77 45.72)
+			(xy 334.01 43.18) (xy 334.01 45.72)
 		)
 		(stroke
 			(width 0.2032)
@@ -28014,7 +23601,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 318.77 45.72 0)
+		(at 334.01 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28024,7 +23611,7 @@
 		(dnp no)
 		(uuid "1034aab2-f690-410b-9ce5-359c32ff1f51")
 		(property "Reference" "#PWR0111"
-			(at 318.77 52.07 0)
+			(at 334.01 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28035,7 +23622,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 318.262 44.704 0)
+			(at 333.502 44.704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28045,7 +23632,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28056,7 +23643,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28067,7 +23654,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28091,7 +23678,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 326.39 38.1 0)
+		(at 341.63 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28101,7 +23688,7 @@
 		(dnp no)
 		(uuid "4e3fecd2-1f11-46c5-ad12-a79446c26290")
 		(property "Reference" "C41"
-			(at 328.93 36.83 0)
+			(at 344.17 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28112,7 +23699,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 328.93 39.37 0)
+			(at 344.17 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28123,7 +23710,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28134,7 +23721,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28145,7 +23732,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28172,7 +23759,7 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 35.56) (xy 326.39 33.02)
+			(xy 341.63 35.56) (xy 341.63 33.02)
 		)
 		(stroke
 			(width 0.2032)
@@ -28182,7 +23769,7 @@
 		(uuid "cb61aac8-25e9-472c-8694-249f06fd466f")
 	)
 	(label "EXC_SENS"
-		(at 326.39 33.02 90)
+		(at 341.63 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28193,7 +23780,7 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 40.64) (xy 326.39 43.18)
+			(xy 341.63 40.64) (xy 341.63 43.18)
 		)
 		(stroke
 			(width 0.2032)
@@ -28204,7 +23791,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 326.39 43.18 0)
+		(at 341.63 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28214,7 +23801,7 @@
 		(dnp no)
 		(uuid "f411fcf1-ac90-4ff5-ba92-08fcc180d35b")
 		(property "Reference" "#PWR0112"
-			(at 326.39 49.53 0)
+			(at 341.63 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28225,7 +23812,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 325.882 42.164 0)
+			(at 341.122 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28235,7 +23822,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28246,7 +23833,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28257,7 +23844,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28274,6 +23861,3639 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR0112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "95973c56-ded2-48da-8d25-71deaed8cc13")
+		(property "Reference" "J2"
+			(at 110.49 42.545 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 49.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "3b608a21-0352-450f-a9ce-b3641248551c")
+		)
+		(pin "2"
+			(uuid "a6702f1a-46d4-4862-bc81-cfe22f237cef")
+		)
+		(pin "3"
+			(uuid "9553959d-61ca-4041-a8a5-313169b7cd0a")
+		)
+		(pin "4"
+			(uuid "24c0b598-4c6e-4269-af85-1e9486d842d0")
+		)
+		(pin "5"
+			(uuid "d11fe21f-2610-4494-a7dc-ada03ef6c4a0")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 29.21) (xy 105.41 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "334b9054-9c27-4171-9389-53e6c1a4e35a")
+	)
+	(wire
+		(pts
+			(xy 107.95 31.75) (xy 105.41 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e32c514-32aa-43cb-aa0c-899bdff60f78")
+	)
+	(wire
+		(pts
+			(xy 107.95 34.29) (xy 105.41 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fa5e0f1-208d-4af5-a99a-b4f07d352550")
+	)
+	(wire
+		(pts
+			(xy 107.95 36.83) (xy 105.41 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a897b671-1629-4898-a29d-921722227d53")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a382f316-872c-491e-b4ee-288eabbd1825")
+		(property "Reference" "#PWR114"
+			(at 105.41 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "722f44b5-a32d-4de8-8cd4-b6b06a3e4097")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC0_SIG+"
+		(at 105.41 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "018f9ca4-43f4-406c-aef3-b7f7e846fead")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 34.29 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52b2e407-0043-4cf1-882d-2b6a56673085")
+		(property "Reference" "#PWR115"
+			(at 105.41 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 34.29 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf60fdd3-f25d-4730-bf3a-54f9c1972d7f")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC0_SIG-"
+		(at 105.41 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bbe753cb-f1d7-4d66-b43c-17140a3d28b2")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "87280670-3116-4c42-a4e9-a34cff09fa8b")
+		(property "Reference" "#PWR116"
+			(at 116.84 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e83d01f-553e-4392-a511-122e745672e4")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d5a3d63-1800-4a77-acd0-9930f042fbf5")
+		(property "Reference" "J3"
+			(at 110.49 64.135 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 70.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "dc1b77ca-9f73-4fac-bd05-230af6884329")
+		)
+		(pin "2"
+			(uuid "9ed1b943-f926-4837-b2ef-dd959d8765d9")
+		)
+		(pin "3"
+			(uuid "428dd0b1-90bc-4274-bddf-4da34fd9c066")
+		)
+		(pin "4"
+			(uuid "278b5beb-6ec7-455b-9714-fb0787c56853")
+		)
+		(pin "5"
+			(uuid "145aa5ee-4338-4c5e-acb4-22a292834616")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 50.8) (xy 105.41 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7943c7bc-1fe3-438a-b210-ca8831194ba4")
+	)
+	(wire
+		(pts
+			(xy 107.95 53.34) (xy 105.41 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2173f0ef-a6fa-4e27-878d-ee1db3e48b18")
+	)
+	(wire
+		(pts
+			(xy 107.95 55.88) (xy 105.41 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67b8a3a8-fce0-4296-ba91-ed9e7beb2a45")
+	)
+	(wire
+		(pts
+			(xy 107.95 58.42) (xy 105.41 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc92a6d1-3c66-4ea3-b0c3-9c3bd4cfed91")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "674ecc27-e9dd-4e53-9a89-5a9db0d6411e")
+		(property "Reference" "#PWR117"
+			(at 105.41 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06c39e65-010d-40af-ab18-6119a90052be")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR117")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC1_SIG+"
+		(at 105.41 53.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9a6580f5-6d37-47ef-b1c1-0dc383a86308")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "702b9daf-4b52-46a9-83e6-38a7de6a92ed")
+		(property "Reference" "#PWR118"
+			(at 105.41 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 55.88 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30550491-b556-4cb6-8320-5e9a1dcc3e0c")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC1_SIG-"
+		(at 105.41 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e7a99ea-2ede-4e24-9ee7-793b6a12454f")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9fbaba38-42d9-46a6-94f0-50798daf0bf5")
+		(property "Reference" "#PWR119"
+			(at 116.84 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "28b117b9-74ee-4c6c-8866-8f880a630a5a")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21516bcc-c5ab-471e-8edb-de7689f28533")
+		(property "Reference" "J4"
+			(at 110.49 85.725 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 92.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "701430b9-0492-4a07-9100-34179321651d")
+		)
+		(pin "2"
+			(uuid "4eba5b0e-8a0c-41e9-867a-9b63c91ec9a1")
+		)
+		(pin "3"
+			(uuid "ca44ed73-a876-4912-bee9-da909c46092f")
+		)
+		(pin "4"
+			(uuid "12092d60-c76c-474c-a774-444dd393786a")
+		)
+		(pin "5"
+			(uuid "a2472258-1b3a-4a74-b6e6-dda6a8e14322")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 72.39) (xy 105.41 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89d89da3-5f6a-4e56-bc7e-eb9c446446f3")
+	)
+	(wire
+		(pts
+			(xy 107.95 74.93) (xy 105.41 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c97ad91-970f-470c-be6d-e01bc9b8ef11")
+	)
+	(wire
+		(pts
+			(xy 107.95 77.47) (xy 105.41 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09740117-d47c-4f74-90d4-5dbbdc6196dc")
+	)
+	(wire
+		(pts
+			(xy 107.95 80.01) (xy 105.41 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b6fc8d2-5829-467f-9626-1549f2ecffda")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "116075bb-da71-4542-927b-f5fbf0841746")
+		(property "Reference" "#PWR120"
+			(at 105.41 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "888cf259-f778-4c62-bf6b-eadbf2d02a20")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC2_SIG+"
+		(at 105.41 74.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b732bc29-9c0b-4c71-9be6-f52d605a2122")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 77.47 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eb7a7f72-9a07-4395-b4b0-954f79f3d882")
+		(property "Reference" "#PWR121"
+			(at 105.41 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 77.47 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d2a91b26-17cf-4870-b1ca-821ce0a7aac5")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC2_SIG-"
+		(at 105.41 80.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "05a682d7-186d-4119-9fd1-ba3909b2845e")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "03fb3bde-8996-4102-ada7-fe3aa25d56c5")
+		(property "Reference" "#PWR122"
+			(at 116.84 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7586eeb-c11a-442a-b711-1ef690fac691")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f8f9a518-9d3f-4575-8023-c1ddfa82cdef")
+		(property "Reference" "J5"
+			(at 110.49 107.315 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 113.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "84d53251-650c-451b-a891-b44fe974c68a")
+		)
+		(pin "2"
+			(uuid "12eb5cfd-c4ff-4338-a79f-ee1c83d9a12c")
+		)
+		(pin "3"
+			(uuid "db119015-bcb3-4e83-8bde-e3df3e18185a")
+		)
+		(pin "4"
+			(uuid "21d11a8b-341d-4dc4-b6b6-23ef38a1dc45")
+		)
+		(pin "5"
+			(uuid "9684e74f-f7a9-4781-9607-17bea09433a0")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 93.98) (xy 105.41 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bf862ac-c288-4200-94c8-223c5bfd63f5")
+	)
+	(wire
+		(pts
+			(xy 107.95 96.52) (xy 105.41 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc5572e3-3c6d-447c-8963-a9e4510b290b")
+	)
+	(wire
+		(pts
+			(xy 107.95 99.06) (xy 105.41 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5053f6d7-8118-4d34-99c4-c255fef7099f")
+	)
+	(wire
+		(pts
+			(xy 107.95 101.6) (xy 105.41 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71772c61-c161-4802-87ce-6679a8c38a03")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e829924a-21e4-4008-9278-efb5fc78f67d")
+		(property "Reference" "#PWR123"
+			(at 105.41 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4f5ddeff-05c9-4c23-9b14-0c5495a23242")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC3_SIG+"
+		(at 105.41 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1a08253d-cb61-4849-81ed-83209d4dcecf")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 99.06 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a4dcefc6-0c4d-4a07-9e1f-61d1b4f5106b")
+		(property "Reference" "#PWR124"
+			(at 105.41 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f7a83b4-6f0b-4206-aa1a-efe5fd583bfd")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC3_SIG-"
+		(at 105.41 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c7eced9f-26b2-44e7-8e3d-a5abbb2f8318")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53bb3439-d477-47f9-a8a4-df1be7d71f4a")
+		(property "Reference" "#PWR125"
+			(at 116.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e35930f-a55f-4d3b-83dd-5c82cc72a140")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR125")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f0e4097d-0cf2-4a08-ab9a-07a3c83d4782")
+		(property "Reference" "J6"
+			(at 110.49 128.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 135.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "1343247a-977e-49d9-9611-7570b4fde08f")
+		)
+		(pin "2"
+			(uuid "436bf42e-405e-49ee-a1ac-f1b4ed9961ab")
+		)
+		(pin "3"
+			(uuid "220e9a63-7a2c-460f-aea9-a7e1aec6fcf8")
+		)
+		(pin "4"
+			(uuid "666fc33e-ec38-45d4-8008-7b298d99d73d")
+		)
+		(pin "5"
+			(uuid "f3bd8208-e8cc-40f9-aff3-e711c2412f31")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 115.57) (xy 105.41 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f104b13-1d0d-413b-b32d-449d2232f57c")
+	)
+	(wire
+		(pts
+			(xy 107.95 118.11) (xy 105.41 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d4688be-db5a-4451-81f0-f006e2caeacf")
+	)
+	(wire
+		(pts
+			(xy 107.95 120.65) (xy 105.41 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1639e91-4ad3-4912-a270-68a4ea5fa0a5")
+	)
+	(wire
+		(pts
+			(xy 107.95 123.19) (xy 105.41 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89343d66-24c9-408b-ad9d-136891d5576d")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b849edb-f975-46f6-972a-dc393ff3fceb")
+		(property "Reference" "#PWR126"
+			(at 105.41 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d7c77c3e-5eb0-4092-9fa1-8c34070f8edd")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR126")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC4_SIG+"
+		(at 105.41 118.11 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cf425264-d9d6-47b7-842d-15826eb7610a")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 120.65 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "63402ceb-39a2-4f0a-a33a-f562f796a7c5")
+		(property "Reference" "#PWR127"
+			(at 105.41 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 120.65 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07083a3e-d843-4cf3-b26b-844221a19353")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR127")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC4_SIG-"
+		(at 105.41 123.19 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "08899219-7ca3-4adb-b018-4288920974f7")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4c1756dd-5456-4399-8073-fe5caef3abd5")
+		(property "Reference" "#PWR128"
+			(at 116.84 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af65e175-1a59-4dfb-bcd6-b705f44aff0c")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR128")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab9cdc46-227e-462d-8d9c-267f1347cda6")
+		(property "Reference" "J7"
+			(at 110.49 150.495 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 157.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "bee7fcd2-42a3-41de-af00-5384e9321e3b")
+		)
+		(pin "2"
+			(uuid "7aaecbbc-0d75-407a-8321-ce143d02e65d")
+		)
+		(pin "3"
+			(uuid "302d095e-e010-41f1-a58d-ee6161a46fe4")
+		)
+		(pin "4"
+			(uuid "9c3f9f38-42b2-466f-be70-02ba25ccf69b")
+		)
+		(pin "5"
+			(uuid "be1cc4f9-d994-430d-a8bf-12cf3afc19b3")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 137.16) (xy 105.41 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7a7992a-8b7e-4ac6-af45-86940a3275e4")
+	)
+	(wire
+		(pts
+			(xy 107.95 139.7) (xy 105.41 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "064aa3ed-714c-482e-bb84-aa8f8951102d")
+	)
+	(wire
+		(pts
+			(xy 107.95 142.24) (xy 105.41 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c747e33-b776-47f6-9f7e-9a42cf00a45f")
+	)
+	(wire
+		(pts
+			(xy 107.95 144.78) (xy 105.41 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65adfe1a-bf76-4b15-bc01-0a5b39458424")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94107d00-4022-42a4-a347-e8f84bca2573")
+		(property "Reference" "#PWR129"
+			(at 105.41 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7d6673a-801a-429a-aabf-7baf6f5be278")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR129")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC5_SIG+"
+		(at 105.41 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5fee691-d473-4f07-908c-dfff34e73e67")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 142.24 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b9519eca-98f9-4b2a-af2b-5af2e25ab3bc")
+		(property "Reference" "#PWR130"
+			(at 105.41 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 142.24 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c342bc86-68fa-45f0-ad2f-0c72112cc06d")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR130")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC5_SIG-"
+		(at 105.41 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "98c7d632-6e89-46d1-ba23-b23c4b36fb72")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2b1e4ba3-214f-4e33-ba61-f199e8f24660")
+		(property "Reference" "#PWR131"
+			(at 116.84 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "311ef9be-53ba-4839-9c2e-23a5c91189cc")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 158.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d76d8a1-7951-4e0e-9146-08cc7cc11cdb")
+		(property "Reference" "J8"
+			(at 110.49 172.085 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 178.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "ec805d3f-2cc6-4800-9242-449be0804393")
+		)
+		(pin "2"
+			(uuid "6ca8093e-0090-4bf4-af35-24d3066bb20b")
+		)
+		(pin "3"
+			(uuid "27a2b6f0-bb32-4dbf-93a5-720fb48149d2")
+		)
+		(pin "4"
+			(uuid "b0a864cb-1ebe-4840-bea5-61765b484ef9")
+		)
+		(pin "5"
+			(uuid "d072a5d6-f4f4-4631-9365-5ce08a2c88e0")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 158.75) (xy 105.41 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "563d5cc8-2ecf-4775-b1b2-a699dca5354e")
+	)
+	(wire
+		(pts
+			(xy 107.95 161.29) (xy 105.41 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a021e38c-e213-4590-a2e8-0329c84f04dd")
+	)
+	(wire
+		(pts
+			(xy 107.95 163.83) (xy 105.41 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86b41b1b-f0f6-4346-ba46-94f2509c40b1")
+	)
+	(wire
+		(pts
+			(xy 107.95 166.37) (xy 105.41 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc4a9ff4-7596-41a2-ab15-85af4f2ec962")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 158.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bfa5094f-2dce-4c09-b7b4-301cf963bf89")
+		(property "Reference" "#PWR132"
+			(at 105.41 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fba1fa8f-83f6-4577-9322-53522d00c256")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC6_SIG+"
+		(at 105.41 161.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b850749b-577f-46e9-a1d3-bf307cb21013")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 163.83 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf5110ec-e21e-43da-a74f-73ef1fb3ed42")
+		(property "Reference" "#PWR133"
+			(at 105.41 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 163.83 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d074f11-84b5-4b07-9141-8b371fe9a99f")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC6_SIG-"
+		(at 105.41 166.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0b83cad7-72fc-47cd-b42f-65fad14fcf0f")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0563ab08-270a-4af6-8962-0393db5855b1")
+		(property "Reference" "#PWR134"
+			(at 116.84 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 177.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eade5596-c155-4d1a-8018-71e274058ac6")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "KMLib_Connectors:M8S-04PFFR-SF8001")
+		(at 107.95 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df825194-1ab4-4e3b-b2af-dbbc7b682d46")
+		(property "Reference" "J9"
+			(at 110.49 193.675 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Value" "M8S-04PFFR-SF8001"
+			(at 121.92 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "KMLib_Connectors:M8S-04PFFR-SF8001"
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://amphenolltw.com/product-info/M-Series/M-Series.M8/M8S-04PFFR-SF8001.html"
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "Amphenol LTW M8S-04PFFR-SF8001: M8 A-coded 4-pin female receptacle, metal shield and ground strap, right angle PCB, front panel nut, IP68 unmated. Second source: binder 86 6618 1121 00004. Pin 5 is the ground strap (both legs)."
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Height" "12.6"
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Name" "Amphenol LTW"
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "M8S-04PFFR-SF8001"
+			(at 107.95 200.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "1"
+			(uuid "85423892-b7d0-42b3-87fb-013db86f3582")
+		)
+		(pin "2"
+			(uuid "173bcd53-b9dc-4d0b-8940-3575f9e0e9f0")
+		)
+		(pin "3"
+			(uuid "11f6124b-3fab-4110-9ea1-38461908b22c")
+		)
+		(pin "4"
+			(uuid "7e905a7a-3a7b-42ec-966e-48d9e9dea9b4")
+		)
+		(pin "5"
+			(uuid "af516d3a-279d-4e80-b4e0-12773739ad5f")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 107.95 180.34) (xy 105.41 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab9cc333-890b-4a8c-9ef8-5853f91cfd69")
+	)
+	(wire
+		(pts
+			(xy 107.95 182.88) (xy 105.41 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2380121b-e9e0-4237-bd9a-d213550a130c")
+	)
+	(wire
+		(pts
+			(xy 107.95 185.42) (xy 105.41 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72c5bf77-3971-4f6c-9648-3b1f7b3c66c1")
+	)
+	(wire
+		(pts
+			(xy 107.95 187.96) (xy 105.41 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4f68f27-e3ef-460d-bccb-ff34fbebc371")
+	)
+	(symbol
+		(lib_id "power:VAA")
+		(at 105.41 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab1ec6eb-9ede-4907-9d56-029aca3e595b")
+		(property "Reference" "#PWR135"
+			(at 105.41 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VAA"
+			(at 105.41 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAA\""
+			(at 105.41 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a6937ff-78ee-4719-a079-7cdffa530caf")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC7_SIG+"
+		(at 105.41 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "510aaf6b-982a-4cad-bfac-4b3a67fbb2c9")
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 105.41 185.42 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f7cffa8-615d-4acc-9992-0a7f8cae27fb")
+		(property "Reference" "#PWR136"
+			(at 105.41 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 97.79 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 105.41 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "21a7c926-74dc-4d9e-9bbb-d933dd73973d")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR136")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LC7_SIG-"
+		(at 105.41 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b9f254ca-2760-410f-bbb1-b4c4bcc8cc18")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 116.84 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e764df11-3d61-4883-b48b-a15efd4811d3")
+		(property "Reference" "#PWR137"
+			(at 116.84 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 116.84 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 116.84 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 116.84 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1be8e9de-5ea0-43b8-8dc3-17ccb06ebb67")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR137")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 25.4 143.51)
+		(uuid "c4295858-a1e3-4628-94e3-4b3597e92254")
+	)
+	(no_connect
+		(at 25.4 146.05)
+		(uuid "bfdb5401-8347-4b1b-ab10-689eeaa146fa")
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 355.6 24.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cb77ab0e-a5bd-4a45-b5e5-62f2dcd7b761")
+		(property "Reference" "NT2"
+			(at 358.14 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 358.14 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad2.0mm"
+			(at 355.6 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Net tie, 2 pins"
+			(at 355.6 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4e3fd2f5-d28a-4962-bbad-c68db70497d0")
+		)
+		(pin "1"
+			(uuid "bf20df46-9bcd-4e5f-a694-6c6130e1c071")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "NT2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 353.06 24.13) (xy 350.52 24.13)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "e0b31ee1-e3ab-471c-9b6e-46fab9a3ed0f")
+	)
+	(symbol
+		(lib_id "power:GNDA")
+		(at 350.52 24.13 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a857136a-b0d6-4e93-a880-a93011f2c0a7")
+		(property "Reference" "#PWR0138"
+			(at 344.17 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDA"
+			(at 351.536 23.622 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 350.52 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
+			(at 350.52 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f48317f-335f-4380-b19a-34ddf4392147")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR0138")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 358.14 24.13) (xy 360.68 24.13)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "24f12440-19a9-477b-8a89-b53dff26d9f9")
+	)
+	(symbol
+		(lib_id "power:GNDD")
+		(at 360.68 24.13 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8961ba20-73c4-4dcc-bf15-ac529b5d073f")
+		(property "Reference" "#PWR0139"
+			(at 367.03 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GNDD"
+			(at 364.49 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDD\" , digital ground"
+			(at 360.68 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f7e82885-93f9-476e-8a37-99994310a283")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687"
+					(reference "#PWR0139")
 					(unit 1)
 				)
 			)
@@ -28432,7 +27652,7 @@
 		)
 		(uuid "0c6002aa-c81d-4883-8ef0-6da8df9e8331")
 	)
-	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C40 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nFirmware corrects bridge readings ratiometrically."
+	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C7 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nFirmware corrects bridge readings ratiometrically."
 		(exclude_from_sim no)
 		(at 290.83 68.58 0)
 		(effects
@@ -28443,164 +27663,15 @@
 		)
 		(uuid "dcb32469-5ca1-4729-b341-56381771f987")
 	)
-	(wire
-		(pts
-			(xy 101.854 77.47) (xy 99.822 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70bed2ff-d1b7-4894-9c65-ddfdd076978b")
-	)
-	(label "LC2_SIG-"
-		(at 99.822 77.47 180)
+	(text "NT2 is the one GNDA-GNDD tie, beside IC1 (ADS131M08 SBAS950B 11.1; Slice_FPSG#4).\nGNDPWR carries the bus return and the bridge excitation return (connector pin 3,\nLT3045 GND); it meets GNDD only at NT1, beside the buck."
+		(exclude_from_sim no)
+		(at 290.83 79.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "1b7ecec4-19d5-48a0-88f2-0f2cf71fab77")
-	)
-	(wire
-		(pts
-			(xy 101.854 163.83) (xy 99.822 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f45a881f-34b3-41f9-9a45-6f6a305f01fb")
-	)
-	(label "LC6_SIG-"
-		(at 99.822 163.83 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "940158d8-5cc2-4911-b954-240d633f28eb")
-	)
-	(wire
-		(pts
-			(xy 101.854 55.88) (xy 99.822 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc42872c-94a4-4fd5-8d12-51a5e48f1f6f")
-	)
-	(label "LC1_SIG-"
-		(at 99.822 55.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "938a8d4e-4abc-4de7-9842-47e3c9a6c09b")
-	)
-	(wire
-		(pts
-			(xy 101.854 34.29) (xy 99.822 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "699429d3-2aeb-4dfc-91ed-034a1e6d550e")
-	)
-	(label "LC0_SIG-"
-		(at 99.822 34.29 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6cdfeca1-2925-420f-9845-86e9ee03fdba")
-	)
-	(wire
-		(pts
-			(xy 101.854 142.24) (xy 99.822 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f03f9638-38d9-48e4-8c9b-aa3854fb3aa9")
-	)
-	(label "LC5_SIG-"
-		(at 99.822 142.24 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "09729168-4839-44b0-bd8c-d3d4f54c4d0a")
-	)
-	(wire
-		(pts
-			(xy 101.854 185.42) (xy 99.822 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6293a16e-d254-44ea-845c-ac47daf4b6f8")
-	)
-	(label "LC7_SIG-"
-		(at 99.822 185.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "064b7a01-46f6-4cf3-9c2e-5561f7c11f20")
-	)
-	(wire
-		(pts
-			(xy 101.854 120.65) (xy 99.822 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc8fe750-e138-409c-8380-64ebde153235")
-	)
-	(label "LC4_SIG-"
-		(at 99.822 120.65 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4c3711da-3008-4cad-9387-7263fc4f47f5")
-	)
-	(wire
-		(pts
-			(xy 101.854 99.06) (xy 99.822 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41f90f23-22e6-4910-aa7b-15810a3478e8")
-	)
-	(label "LC3_SIG-"
-		(at 99.822 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c0e909dd-1f10-4dd6-b583-40826a450909")
+		(uuid "75b0aa55-1dbf-4113-9123-52b579844a8e")
 	)
 )

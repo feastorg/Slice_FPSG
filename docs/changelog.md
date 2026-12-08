@@ -7,7 +7,18 @@ description: "Hardware and firmware revision history."
 
 ## Hardware
 
-### v0.2.0 (in review)
+### v0.3.0 (r3, in review)
+- Slice format L (100 × 145 mm, `slice-L-v0`) with core v1: AP63205 on
+  SOIC_05WU-7_DIO, WS2812B-4020 status LED with its 100 nF (C7).
+- Eight Amphenol LTW M8S-04PFFR-SF8001 M8 sockets on the front edge, one
+  per channel, at 15.0 mm pitch (J2 = channel 0 … J9 = channel 7); the
+  M12 sockets are gone.
+- Ground plan: GNDA and GNDD meet only at NT2 beside the ADC; the bridge
+  excitation returns on GNDPWR (#4).
+- RST_ADC on D0 (PA10) and DRDY on D1 (PA9): no Nucleo solder-bridge
+  change (#12).
+
+### v0.2.0
 - The ADC inputs and supply are inside the ADS131M08's range: VMID is
   1.65 V from +3.3VADC, the ADC negative inputs return to VMID, and the
   ADC supply is 3.30 V (it was set to 5.6 V).

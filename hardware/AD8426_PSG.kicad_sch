@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "4e571d46-af9f-45d6-9283-9123f0c9bf20")
 	(paper "A4")
+	(title_block
+		(title "SLC_FPSG G3 r3")
+		(date "2026-12")
+		(rev "G3 r3")
+	)
 	(lib_symbols
 		(symbol "Device:C"
 			(pin_numbers

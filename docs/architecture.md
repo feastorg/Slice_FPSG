@@ -7,8 +7,8 @@ description: "Hardware and firmware architecture overview."
 
 ## Hardware
 
-FPSG is an 8-channel full-bridge strain-gauge slice on a 4-layer board. It
-excites each bridge, amplifies it with an AD8426 instrumentation amplifier,
+FPSG is an 8-channel bridge amplifier card, one M8 socket per channel, on a
+4-layer Slice format L board (100 × 145 mm). It excites each bridge, amplifies it with an AD8426 instrumentation amplifier,
 and converts all eight channels at once with an ADS131M08 24-bit ADC. A
 NUCLEO-L432KC, in the slice's Nano-format socket, reads the ADC over SPI,
 logs to a microSD card and talks to the bus over I²C.
@@ -17,7 +17,7 @@ logs to a microSD card and talks to the bus over I²C.
 
 | Stage | Part | Notes |
 |---|---|---|
-| Bridge connector | J2–J9, Phoenix 1439890 M12 | 1 EXC+ (VAA), 2 SIG+, 3 EXC− (GNDA), 4 SIG−, 5 and shell GNDA |
+| Bridge connector | J2–J9, Amphenol LTW M8S-04PFFR-SF8001 (M8 A-coded, 4-pin female, shielded) | 1 EXC+ (VAA), 2 SIG+, 3 EXC− (GNDPWR), 4 SIG−; shell and ground strap GNDA. J2 is channel 0, J9 channel 7 |
 | Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default) or 4.99 V (JP6 2–3); 500 mA |
 | Amplifier | U4–U7, AD8426 (two per package) | G = 1 + 49.4 kΩ / Rg; REF = VMID |
 | Anti-alias filter | R1–R16, C5–C12 | 1 kΩ per leg, 10 nF differential |
@@ -51,8 +51,28 @@ both excitation voltages at these gains.
 | +3.3VADC | U9, TPS7A4901, 3.30 V | ADC AVDD, VMID divider |
 | VAA | U8, LT3045 | Bridges and amplifiers |
 
-GNDA joins GNDPWR at net tie NT2, beside U8 (the LT3045); GNDD joins
-GNDPWR at NT1.
+### Grounds
+
+Three grounds form a tree, so no return current has two paths
+([#4](https://github.com/feastorg/Slice_FPSG/issues/4); ADS131M08
+datasheet SBAS950B §11.1: split planes meet at the ADC, and only there):
+
+| Ground | Carries | Joins |
+|---|---|---|
+| GNDPWR | the bus return (J1 pins 1, 5, 10) and the bridge excitation return: connector pin 3, the LT3045's GND, ILIM, SET resistors and output capacitor | GNDD at NT1, the core's net tie beside the buck |
+| GNDD | the buck, the Nucleo, the microSD card, the ADC's DGND | GNDA at NT2, beside the ADC |
+| GNDA | the amplifiers, the ADC's AGND and REFIN, VMID, the TPS7A4901, the connector shells | — |
+
+The excitation current (up to 229 mA for eight 350 Ω bridges at 10 V)
+leaves VAA, crosses the bridges and returns on GNDPWR to J1 without
+touching GNDA or GNDD. The buck's return reaches J1 through NT1. Only the
+small supply currents of the analog side (amplifier and ADC quiescent
+current, the VMID divider) cross NT2.
+
+On the board, In1.Cu is GNDA under the analog side and GNDD under the
+Nucleo, the microSD card and the ADC's digital pins, split under the ADC;
+NT2 joins them at the ADC. GNDPWR is a B.Cu band: a strip under the eight
+sockets, along the top edge and down the bus edge to J1 pin 1.
 
 ### MCU pins (NUCLEO-L432KC)
 
@@ -66,8 +86,8 @@ GNDPWR at NT1.
 | PB3, PB4, PB5 | SCK, MISO, MOSI | SPI1: ADC and microSD |
 | PB1 (D6) | ADC_CS | ADC chip select |
 | PA11 (D10) | SD_CS | microSD chip select |
-| PC15 (D8) | DRDY | ADC data ready |
-| PC14 (D7) | RST_ADC | ADC SYNC/RESET |
+| PA9 (D1) | DRDY | ADC data ready |
+| PA10 (D0) | RST_ADC | ADC SYNC/RESET |
 | PA8 (D9) | CLK_MCO | ADC CLKIN, from the MCU clock output |
 | PA0 (A0) | VMID_SENS | VMID through R19 |
 | PA1 (A1) | VADC_SENS | +3.3VADC, buffered by U3B |

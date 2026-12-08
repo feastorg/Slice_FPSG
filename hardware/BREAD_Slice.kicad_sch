@@ -5905,7 +5905,7 @@
 		)
 		(uuid "344db90d-18b9-442c-8912-b01c91c28e2f")
 	)
-	(text "Pinout Details: STM32 Nucleo-32 L432KC\n-------------------------------------------------------------------------------------\nPin			| Function									| Notes\n-------------------------------------------------------------------------------------\nVIN			| External Supply Input						| 7-12V input via CN4 pin 1; powers onboard 3.3V regulator\nGND			| Ground									| Ground reference (multiple available)\nNRST		| Reset Input								| Active LOW; internally pulled-up; can reset MCU externally\n3.3V		| Regulated 3.3V Output						| Output from regulator; ~500 mA max\nA0 (PA0)	| Analog Input, Digital I/O					| ADC12_IN5\nA1 (PA1)	| Analog Input, Digital I/O					| ADC12_IN6\nA2 (PA3)	| Analog Input, Digital I/O					| ADC12_IN8\nA3 (PA4)	| Analog Input, Digital I/O					| ADC12_IN9\nA4 (PA5)	| Analog Input, I2C1_SDA, Digital I/O		| ADC12_IN10; shared with I2C\nA5 (PA6)	| Analog Input, I2C1_SCL, Digital I/O		| ADC12_IN11; shared with I2C\nA6 (PA7)	| Analog Input, Digital I/O					| ADC12_IN12\nA7 (PA2)	| Analog Input, Digital I/O					| ADC12_IN7; shared with VCP_TX if SB2 ON\nD13 (PB3)	| Digital I/O, SPI1_SCK						| Connected to green user LED (LD3)\nD12 (PB4)	| Digital I/O, SPI1_MISO					| -\nD11 (PB5)	| Digital I/O, SPI1_MOSI					| No PWM on D11\nD10 (PA11)	| Digital I/O, TIM1_CH4, SPI_CS				| SPI chip select via GPIO\nD9 (PA8)	| Digital I/O, TIM1_CH1						| Microcontroller Clock Output (MCO)\nD8 (PC15)	| Digital I/O, OSC_OUT						| Shared with LSE oscillator\nD7 (PC14)	| Digital I/O, OSC_IN						| Shared with LSE oscillator\nD6 (PB1)	| Digital I/O, TIM1_CH3N					| PWM (inverted)\nD5 (PB6)	| Digital I/O, TIM16_CH1N					| PWM (inverted); shared with I2C SCL if SB16 ON\nD4 (PB7)	| Digital I/O								| Shared with I2C SDA if SB18 ON\nD3 (PB0)	| Digital I/O, TIM1_CH2N					| PWM (inverted)\nD2 (PA12)	| Digital I/O								| -\nD1 (PA9)	| USART1 TX									| Connected to ST-LINK VCP_TX (shared)\nD0 (PA10)	| USART1 RX									| Connected to ST-LINK VCP_RX\nAREF		| Analog Reference							| Tied to AVDD internally\n+5V			| 5V Power (in/out)							| From USB (output) or external (input) via CN4 pin 4\nGND			| Ground									| Additional ground pin\n-------------------------------------------------------------------------------------"
+	(text "Pinout Details: STM32 Nucleo-32 L432KC\n-------------------------------------------------------------------------------------\nPin			| Function									| Notes\n-------------------------------------------------------------------------------------\nVIN			| External Supply Input						| 7-12V input via CN4 pin 1; powers onboard 3.3V regulator\nGND			| Ground									| Ground reference (multiple available)\nNRST		| Reset Input								| Active LOW; internally pulled-up; can reset MCU externally\n3.3V		| Regulated 3.3V Output						| Output from regulator; ~500 mA max\nA0 (PA0)	| Analog Input, Digital I/O					| ADC12_IN5\nA1 (PA1)	| Analog Input, Digital I/O					| ADC12_IN6\nA2 (PA3)	| Analog Input, Digital I/O					| ADC12_IN8\nA3 (PA4)	| Analog Input, Digital I/O					| ADC12_IN9\nA4 (PA5)	| Analog Input, I2C1_SDA, Digital I/O		| ADC12_IN10; shared with I2C\nA5 (PA6)	| Analog Input, I2C1_SCL, Digital I/O		| ADC12_IN11; shared with I2C\nA6 (PA7)	| Analog Input, Digital I/O					| ADC12_IN12\nA7 (PA2)	| Analog Input, Digital I/O					| ADC12_IN7; shared with VCP_TX if SB2 ON\nD13 (PB3)	| Digital I/O, SPI1_SCK						| Connected to green user LED (LD3)\nD12 (PB4)	| Digital I/O, SPI1_MISO					| -\nD11 (PB5)	| Digital I/O, SPI1_MOSI					| No PWM on D11\nD10 (PA11)	| Digital I/O, TIM1_CH4, SPI_CS				| SPI chip select via GPIO\nD9 (PA8)	| Digital I/O, TIM1_CH1						| Microcontroller Clock Output (MCO)\nD8 (PC15)	| Digital I/O, OSC_OUT						| Shared with LSE oscillator\nD7 (PC14)	| Digital I/O, OSC_IN						| Shared with LSE oscillator\nD6 (PB1)	| Digital I/O, TIM1_CH3N					| PWM (inverted)\nD5 (PB6)	| Digital I/O, TIM16_CH1N					| PWM (inverted); shared with I2C SCL if SB16 ON\nD4 (PB7)	| Digital I/O								| Shared with I2C SDA if SB18 ON\nD3 (PB0)	| Digital I/O, TIM1_CH2N					| PWM (inverted)\nD2 (PA12)	| Digital I/O								| -\nD1 (PA9)	| Digital I/O, USART1 TX							| DRDY on this board (Slice_FPSG#12)\nD0 (PA10)	| Digital I/O, USART1 RX							| RST_ADC on this board (Slice_FPSG#12)\nAREF		| Analog Reference							| Tied to AVDD internally\n+5V			| 5V Power (in/out)							| From USB (output) or external (input) via CN4 pin 4\nGND			| Ground									| Additional ground pin\n-------------------------------------------------------------------------------------"
 		(exclude_from_sim no)
 		(at 19.05 257.556 0)
 		(effects
@@ -23297,7 +23297,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 311.15 33.02 0)
+		(at 326.39 33.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23307,7 +23307,7 @@
 		(dnp no)
 		(uuid "b08742a5-6a35-4f64-82b3-68714c53ae1e")
 		(property "Reference" "R32"
-			(at 313.69 31.75 0)
+			(at 328.93 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23317,7 +23317,7 @@
 			)
 		)
 		(property "Value" "30.1k 1%"
-			(at 313.69 34.29 0)
+			(at 328.93 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23327,7 +23327,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 312.928 33.02 90)
+			(at 328.168 33.02 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23338,7 +23338,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 311.15 33.02 0)
+			(at 326.39 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23349,7 +23349,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 311.15 33.02 0)
+			(at 326.39 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23376,7 +23376,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 29.21) (xy 311.15 26.67)
+			(xy 326.39 29.21) (xy 326.39 26.67)
 		)
 		(stroke
 			(width 0.2032)
@@ -23387,7 +23387,7 @@
 	)
 	(symbol
 		(lib_id "power:VAA")
-		(at 311.15 26.67 0)
+		(at 326.39 26.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23397,7 +23397,7 @@
 		(dnp no)
 		(uuid "a148265a-8f83-4eed-a89c-ac3a2c744b14")
 		(property "Reference" "#PWR0110"
-			(at 311.15 30.48 0)
+			(at 326.39 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23408,7 +23408,7 @@
 			)
 		)
 		(property "Value" "VAA"
-			(at 309.118 26.162 90)
+			(at 324.358 26.162 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23418,7 +23418,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23429,7 +23429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23440,7 +23440,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VAA\""
-			(at 311.15 26.67 0)
+			(at 326.39 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23464,7 +23464,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 36.83) (xy 311.15 39.37)
+			(xy 326.39 36.83) (xy 326.39 39.37)
 		)
 		(stroke
 			(width 0.2032)
@@ -23474,7 +23474,7 @@
 		(uuid "65b58072-573e-464b-97aa-7c67b2c7635d")
 	)
 	(label "EXC_SENS"
-		(at 311.15 39.37 270)
+		(at 326.39 39.37 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -23485,7 +23485,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 318.77 39.37 0)
+		(at 334.01 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23495,7 +23495,7 @@
 		(dnp no)
 		(uuid "36a14458-f246-4a66-b045-9fdfff94743b")
 		(property "Reference" "R33"
-			(at 321.31 38.1 0)
+			(at 336.55 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23505,7 +23505,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 321.31 40.64 0)
+			(at 336.55 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23515,7 +23515,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 320.548 39.37 90)
+			(at 335.788 39.37 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23526,7 +23526,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 318.77 39.37 0)
+			(at 334.01 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23537,7 +23537,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 318.77 39.37 0)
+			(at 334.01 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23564,7 +23564,7 @@
 	)
 	(wire
 		(pts
-			(xy 318.77 35.56) (xy 318.77 33.02)
+			(xy 334.01 35.56) (xy 334.01 33.02)
 		)
 		(stroke
 			(width 0.2032)
@@ -23574,7 +23574,7 @@
 		(uuid "ba56012a-3797-4426-a12c-ab8c5bd764f0")
 	)
 	(label "EXC_SENS"
-		(at 318.77 33.02 90)
+		(at 334.01 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -23585,7 +23585,7 @@
 	)
 	(wire
 		(pts
-			(xy 318.77 43.18) (xy 318.77 45.72)
+			(xy 334.01 43.18) (xy 334.01 45.72)
 		)
 		(stroke
 			(width 0.2032)
@@ -23596,7 +23596,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 318.77 45.72 0)
+		(at 334.01 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23606,7 +23606,7 @@
 		(dnp no)
 		(uuid "1034aab2-f690-410b-9ce5-359c32ff1f51")
 		(property "Reference" "#PWR0111"
-			(at 318.77 52.07 0)
+			(at 334.01 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23617,7 +23617,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 318.262 44.704 0)
+			(at 333.502 44.704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23627,7 +23627,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23638,7 +23638,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23649,7 +23649,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 318.77 45.72 0)
+			(at 334.01 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23673,7 +23673,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 326.39 38.1 0)
+		(at 341.63 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23683,7 +23683,7 @@
 		(dnp no)
 		(uuid "4e3fecd2-1f11-46c5-ad12-a79446c26290")
 		(property "Reference" "C41"
-			(at 328.93 36.83 0)
+			(at 344.17 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23694,7 +23694,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 328.93 39.37 0)
+			(at 344.17 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23705,7 +23705,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23716,7 +23716,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23727,7 +23727,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 326.39 38.1 0)
+			(at 341.63 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23754,7 +23754,7 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 35.56) (xy 326.39 33.02)
+			(xy 341.63 35.56) (xy 341.63 33.02)
 		)
 		(stroke
 			(width 0.2032)
@@ -23764,7 +23764,7 @@
 		(uuid "cb61aac8-25e9-472c-8694-249f06fd466f")
 	)
 	(label "EXC_SENS"
-		(at 326.39 33.02 90)
+		(at 341.63 33.02 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -23775,7 +23775,7 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 40.64) (xy 326.39 43.18)
+			(xy 341.63 40.64) (xy 341.63 43.18)
 		)
 		(stroke
 			(width 0.2032)
@@ -23786,7 +23786,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 326.39 43.18 0)
+		(at 341.63 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23796,7 +23796,7 @@
 		(dnp no)
 		(uuid "f411fcf1-ac90-4ff5-ba92-08fcc180d35b")
 		(property "Reference" "#PWR0112"
-			(at 326.39 49.53 0)
+			(at 341.63 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23807,7 +23807,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 325.882 42.164 0)
+			(at 341.122 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23817,7 +23817,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23828,7 +23828,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23839,7 +23839,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 326.39 43.18 0)
+			(at 341.63 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27657,5 +27657,16 @@
 			(justify left bottom)
 		)
 		(uuid "dcb32469-5ca1-4729-b341-56381771f987")
+	)
+	(text "NT2 is the one GNDA-GNDD tie, beside IC1 (ADS131M08 SBAS950B 11.1; Slice_FPSG#4).\nGNDPWR carries the bus return and the bridge excitation return (connector pin 3,\nLT3045 GND); it meets GNDD only at NT1, beside the buck."
+		(exclude_from_sim no)
+		(at 290.83 79.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "75b0aa55-1dbf-4113-9123-52b579844a8e")
 	)
 )

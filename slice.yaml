@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.4 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.4'
 id: slice-fpsg
 name: Full-Bridge Programmable Strain Gauge Amplifier
 summary: '8-channel full-bridge strain gauge slice: LT3045 excitation, AD8426 amplifiers, ADS131M08 24-bit

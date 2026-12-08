@@ -1,0 +1,7 @@
+(version 1)
+
+# AD8426 LFCSP (KMLib CP_16_19_ADI): the land pattern puts adjacent corner pads 0.148 mm apart, under the 0.2 mm default.
+# Scoped to pad pairs inside one amplifier footprint; everything else keeps 0.2 mm.
+(rule "AD8426 corner pads"
+	(constraint clearance (min 0.14mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U4') && B.memberOfFootprint('U4')) || (A.memberOfFootprint('U5') && B.memberOfFootprint('U5')) || (A.memberOfFootprint('U6') && B.memberOfFootprint('U6')) || (A.memberOfFootprint('U7') && B.memberOfFootprint('U7')))"))

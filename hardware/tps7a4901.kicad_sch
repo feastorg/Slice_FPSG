@@ -1120,17 +1120,6 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 110.49) (xy 106.68 110.49)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(uuid "5a84fe9c-a795-4e7f-ae44-2594711c4498")
-	)
-	(wire
-		(pts
 			(xy 111.76 110.49) (xy 135.89 110.49)
 		)
 		(stroke
@@ -1358,17 +1347,6 @@
 		)
 		(uuid "15204aa1-1ab4-42ee-a508-ab9ddbf616e3")
 	)
-	(hierarchical_label "GND"
-		(shape input)
-		(at 91.44 110.49 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2079f92a-f2d4-4f43-bedd-423b06fb8f4f")
-	)
 	(hierarchical_label "VAA"
 		(shape input)
 		(at 205.74 72.39 0)
@@ -1390,6 +1368,16 @@
 			(justify left)
 		)
 		(uuid "cfc23a80-3431-44f1-a541-09064c95b073")
+	)
+	(wire
+		(pts
+			(xy 106.68 110.49) (xy 111.76 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c6bfe12-f563-42a1-95cd-090cd563fc2f")
 	)
 	(symbol
 		(lib_id "Device:C_Small")

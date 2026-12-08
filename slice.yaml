@@ -18,6 +18,8 @@ hardware:
   mcu:
     form_factor: nucleo32
   core: v1
+  heights:
+    J10: 1.9
   exceptions:
   - item: zones.front_edge:J2
     reason: M8 bridge socket (channel 0) through the front panel; the case notches it and the plug mates outside

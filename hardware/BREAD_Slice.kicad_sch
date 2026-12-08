@@ -2327,7 +2327,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "WS2812B_5050_1"
+		(symbol "KMLib_IC_Digital:WS2812B_4020_RGB_LED"
 			(pin_names
 				(offset 0.254)
 			)
@@ -2337,28 +2337,26 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "D"
-				(at 5.08 5.715 0)
+				(at 7.874 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right bottom)
 				)
 			)
-			(property "Value" "WS2812B_5050"
-				(at 1.27 -5.715 0)
+			(property "Value" "WS2812B_4020_RGB_LED"
+				(at 9.906 -6.604 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left top)
 				)
 			)
-			(property "Footprint" "SparkFun-LED:WS2812-5050-4pin"
+			(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 				(at -16.51 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2370,7 +2368,7 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 				(at -33.02 -10.795 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2382,7 +2380,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "Worldsemi WS2812B-4020 side-emitting RGB LED with integrated controller, 4.0 x 2.0 mm, one-wire 800 kbit/s GRB, VDD 3.7 to 5.3 V"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2393,18 +2391,7 @@
 					)
 				)
 			)
-			(property "PROD_ID" "DIO-12503"
-				(at 0 -13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "SparkFun RGB LED NeoPixel addressable WS2812 APA102"
+			(property "ki_keywords" "RGB LED NeoPixel addressable WS2812B-4020 side-emitting side-view"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2415,7 +2402,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*"
+			(property "ki_fp_filters" "WS2812B-4020*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2426,7 +2413,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_0"
+			(symbol "WS2812B_4020_RGB_LED_0_0"
 				(text "RGB"
 					(at 2.286 -4.191 0)
 					(effects
@@ -2436,7 +2423,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_0_1"
+			(symbol "WS2812B_4020_RGB_LED_0_1"
 				(polyline
 					(pts
 						(xy 1.27 -2.54) (xy 1.778 -2.54)
@@ -2533,7 +2520,7 @@
 					)
 				)
 			)
-			(symbol "WS2812B_5050_1_1_1"
+			(symbol "WS2812B_4020_RGB_LED_1_1"
 				(pin power_in line
 					(at 0 7.62 270)
 					(length 2.54)
@@ -2544,7 +2531,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2562,7 +2549,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2580,7 +2567,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2598,7 +2585,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -16134,7 +16121,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+		(property "Footprint" "KMLib_IC_SMD:SOIC_05WU-7_DIO"
 			(at 35.56 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16273,8 +16260,7 @@
 		)
 	)
 	(symbol
-		(lib_name "WS2812B_5050_1")
-		(lib_id "SparkFun-LED:WS2812B_5050")
+		(lib_id "KMLib_IC_Digital:WS2812B_4020_RGB_LED")
 		(at 30.48 31.75 0)
 		(unit 1)
 		(body_style 1)
@@ -16294,7 +16280,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B_5050"
+		(property "Value" "WS2812B-4020"
 			(at 22.352 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16304,7 +16290,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KMLib_IC_SMD:WS2812-5050-4PIN"
+		(property "Footprint" "KMLib_IC_SMD:WS2812B-4020"
 			(at 13.97 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16316,7 +16302,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C965557.html"
 			(at -2.54 42.545 0)
 			(hide yes)
 			(show_name no)
@@ -24584,7 +24570,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ef2b9a96-f58f-473b-bc07-c248917fa065")
-		(property "Reference" "C7"
+		(property "Reference" "C42"
 			(at 170.18 73.152 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24648,7 +24634,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "C7")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -27466,7 +27452,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7058882e-9f18-4f4d-acb2-f88a062ffcb5")
-		(property "Reference" "C40"
+		(property "Reference" "C7"
 			(at 306.07 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27477,7 +27463,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100n 50V X7R"
 			(at 306.07 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27488,7 +27474,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 303.53 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -27530,7 +27516,7 @@
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "C40")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -28432,7 +28418,7 @@
 		)
 		(uuid "0c6002aa-c81d-4883-8ef0-6da8df9e8331")
 	)
-	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C40 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nFirmware corrects bridge readings ratiometrically."
+	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C7 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nFirmware corrects bridge readings ratiometrically."
 		(exclude_from_sim no)
 		(at 290.83 68.58 0)
 		(effects

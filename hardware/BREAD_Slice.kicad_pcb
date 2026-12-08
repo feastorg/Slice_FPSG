@@ -29447,6 +29447,30 @@
 			)
 		)
 	)
+	(gr_text "5V"
+		(at 77.2745 97.7039 0)
+		(layer "B.SilkS")
+		(uuid "2c2c475b-ad12-4c34-bc5d-93e66f8a6bdf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "10V"
+		(at 79.8745 97.7039 0)
+		(layer "B.SilkS")
+		(uuid "db69b05f-8115-4396-af68-973d98e044e9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "12V->5V Sw.Reg"
 		(at 66.48 155.77 0)
 		(layer "B.SilkS")

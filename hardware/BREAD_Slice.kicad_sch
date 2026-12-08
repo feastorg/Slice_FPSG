@@ -18626,7 +18626,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/693072010801.pdf"
+		(property "Datasheet" "https://www.molex.com/pdm_docs/sd/472192001_sd.pdf"
 			(at 191.77 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -18638,6 +18638,17 @@
 			)
 		)
 		(property "Description" "Micro SD Card Socket"
+			(at 191.77 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "47219-2001"
 			(at 191.77 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -27197,6 +27208,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 295.91 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "b99c78fe-88f4-4ef0-bddc-f50f3334cc0f")
 		)
@@ -27266,6 +27288,17 @@
 			)
 		)
 		(property "Description" "Pulls the bus e-stop line down: an open line reads LOW (stop)"
+			(at 298.45 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
 			(at 298.45 46.99 0)
 			(hide yes)
 			(show_name no)

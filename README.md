@@ -32,7 +32,9 @@ anticlockwise from J6 on the bottom (USB) edge, seen from the top:
 | J9 | top | 6 |
 | J5 | top | 7 |
 
-J10 is a microSD socket on the Nucleo's SPI bus.
+J10 is a microSD socket on the Nucleo's SPI bus: Molex 47219-2001, with
+Würth 693072010801 as the alternate, which fits the same footprint. Both
+are hinge-type, so the card can only be changed with the slice pulled.
 
 ## Nucleo pin map
 

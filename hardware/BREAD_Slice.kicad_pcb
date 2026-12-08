@@ -11488,6 +11488,18 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 0 0 315)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35700a6b-938b-4306-8f13-3be569d6567b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4bac7e69-68a6-4612-866b-21bc3215bb42")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -15402,7 +15414,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/693072010801.pdf"
+		(property "Datasheet" "https://www.molex.com/pdm_docs/sd/472192001_sd.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15429,6 +15441,19 @@
 			)
 		)
 		(property ki_fp_filters "microSD*")
+		(property "MPN" "47219-2001"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b733372f-b98e-4a7e-a2e2-f7caf3c0ee40")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/863357c8-360e-4814-9f8d-7181889c7d5b")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
@@ -29028,6 +29053,19 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "efbb6c98-934b-4a0b-b40b-89a5492879af")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify mirror)

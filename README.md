@@ -14,7 +14,7 @@ ground plan and gain table.
 · **MCU:** STM32 Nucleo-32 (NUCLEO-L432KC) · **Generation:** G3 · details in
 [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders and fab outputs](https://feastorg.github.io/Slice_FPSG/)
+**Site:** [schematic, board renders and fab outputs](https://feastorg.github.io/hardware/Slice_FPSG/)
 
 ## Connections
 

@@ -1864,7 +1864,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C122537"
 			(at 177.8 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2067,7 +2067,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C865130"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2387,7 +2387,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0805BRD0771K5L"
+		(property "MPN" "ARG05BTC7152"
 			(at 177.8 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2398,7 +2398,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2684592"
 			(at 177.8 87.63 0)
 			(hide yes)
 			(show_name no)

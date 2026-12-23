@@ -74,7 +74,7 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
-- Assembly: solder by hand J1-J10, D1, the Nucleo (U2), U3-U7 and R28-R30. The
+- Assembly: solder by hand J1-J10, D1, the Nucleo (U2) and U3-U7. The
   AD8426s (U4-U7, AD8426BCPZ-R7) are bought separately: JLC had 20 in stock
   on 2026-12-23, and a board takes 4.
   Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.

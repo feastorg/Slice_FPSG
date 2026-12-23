@@ -2770,7 +2770,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0805BRD0771K5L"
+		(property "MPN" "ARG05BTC7152"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2783,7 +2783,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2684592"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20950,7 +20950,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C122537"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29495,7 +29495,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C865130"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

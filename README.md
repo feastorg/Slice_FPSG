@@ -124,9 +124,9 @@ Do not leave a socket open either. Nothing on the board biases the
 amplifier's inputs, so with no bridge its output is undefined and may sit at
 the excitation voltage. On an unused channel, plug in a terminator: join
 SIG+ (pin 2) and SIG− (pin 4), with 10 kΩ from them to EXC+ (pin 1) and
-10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V. Switching the
-channel off in the ADC (CHn_EN) stops its conversions, not the current into
-its pin.
+10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
+AD8426's bias current and offset. Switching the channel off in the ADC
+(CHn_EN) stops its conversions, not the current into its pin.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as

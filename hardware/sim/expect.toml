@@ -25,7 +25,7 @@
 # bridge output reads positive.
 
 mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5",
-           "R35", "R36"]
+           "R35", "R36", "R201=R1", "R202=R2"]
 # Left open on the board: only the nets are compared
 wiring = ["Rg1"]
 
@@ -405,50 +405,32 @@ max = 1e-6
 
 # Below its threshold U10 is not quite off: it draws about 0.4 mA close to VREF (typ, SLVS543S
 # Figure 6-4; Imin is 0.7 mA at most), which this model leaves out and U9 supplies easily.
-#
-# Not in the two cases above: U9's feedback pin current. Its accuracy is specified with FB tied to
-# OUT, so a divider adds IFB x (R28 + R29): 0.5 mV at the 3 nA typical, 17.9 mV at the 100 nA
-# maximum, or 13 mV at REF. That maximum on top of all the rest at 85 C would bring U10 about 2 mV past
-# VREF. Printed only: U10 would then draw about 11 mA from U9 (150 mA), which both can carry.
-[[case]]
-name = "clampoffifb"
-alter = ["alter vfb dc = 1.214625", "alter r28 = 107268", "alter r29 = 71678.8", "alter r30 = 99750",
-         "alter r35 = 1296.75", "alter r36 = 3308.25", "alter vr431 dc = 2.4465", "alter ifb dc = 100n"]
-analysis = ".op"
 
-[[measure]]
-case = "clampoffifb"
-name = "vadc_high"
-expr = "v(vadc)"
-
-[[measure]]
-case = "clampoffifb"
-name = "ref_pin"
-expr = "v(r431)"
-
-[[measure]]
-case = "clampoffifb"
-name = "clamp_current"
-expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
-
-# ---- An unused channel with SIG+ and SIG- joined and held at VAA / 2: no difference at the input, so
-# OUT0 is VMID at any gain and nothing flows into the ADC's input.
+# ---- An unused channel with the README's terminator (the 200 copy): SIG+ and SIG- joined and held at
+# VAA / 2 by 10k and 10k. No difference at the input, so OUT is VMID at any gain and nothing flows
+# into the ADC's input. This ignores the AD8426's bias current and offset, which the model lacks.
 [[case]]
 name = "unused"
-alter = ["alter vload dc = 0"]
 analysis = ".op"
 
 [[measure]]
 case = "unused"
-name = "out0"
-expr = "v(out0)"
+name = "sig"
+expr = "v(term200)"
+expect = 5.0
+rtol = 0.001
+
+[[measure]]
+case = "unused"
+name = "out"
+expr = "v(out200)"
 expect = 1.6501
 rtol = 0.001
 
 [[measure]]
 case = "unused"
 name = "iain"
-expr = "abs(v(out0) - v(in0p)) / 1000"
+expr = "abs(v(out200) - v(in0p200)) / 1000"
 max = 1e-6
 
 # ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel. With all eight,

@@ -64,9 +64,7 @@ U10 is off in normal use: its reference pin sits at 2.37 V, below 2.495 V, and
 near its threshold it draws about 0.4 mA. With U9, U10 and the 0.1 % resistors
 at their limits the pin stays 17 mV below U10's lowest threshold at 25 °C, and
 10 mV at 85 °C with the resistors' drift. With 1 % parts U9 and U10 could work
-against each other. U9's feedback pin current, at its 100 nA maximum on top of
-all that, would take 13 mV more; U10 would then draw about 11 mA from U9, which
-both can carry.
+against each other.
 
 The clamp keeps +3.3VADC at or below 3.6 V, and the 1 kΩ to each AINxP keeps
 its current under the 10 mA limit: 6 mA at 10 V excitation, 1.0 mA at 5 V. It

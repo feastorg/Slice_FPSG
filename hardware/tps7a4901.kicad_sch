@@ -2909,7 +2909,7 @@
 		(color 128 77 0 1)
 		(uuid "05c7a2db-05d0-4ac0-a06b-25cf320e0f4e")
 	)
-	(text "+3.3VADC clamp. Each ADC input has a diode to AVDD, and U9 cannot\nsink current. Eight amplifier outputs at VAA = 10 V push 47 mA into\nthis rail through R1-R15 (1k). U10 takes it:\n2.495 V * (1 + R35 / R36) = 3.48 V, 3.60 V at most with tolerances\n(TI SLVS543S). AVDD: 3.6 V recommended, 3.9 V absolute maximum.\nU10 must stay off at U9's 3.30 V +2.5 %: keep R28-R30, R35 and R36 at 0.1 %.\nC39 and C14 (11 uF) keep it stable (SLVS543S Figure 6-18)."
+	(text "+3.3VADC clamp. Each ADC input has a diode to AVDD, and U9 cannot\nsink current. Eight amplifier outputs at VAA = 10 V push 47 mA into\nthis rail through R1-R15 (1k). U10 takes it:\n2.495 V * (1 + R35 / R36) = 3.48 V, 3.58 V at most with tolerances\n(TI SLVS543S). AVDD: 3.6 V recommended, 3.9 V absolute maximum.\nU10 must stay off at U9's 3.30 V +2.5 %: keep R28-R30, R35 and R36 at 0.1 %.\nC39 and C14 (11 uF) keep it stable (SLVS543S Figure 6-18)."
 		(exclude_from_sim no)
 		(at 175.26 119.38 0)
 		(effects

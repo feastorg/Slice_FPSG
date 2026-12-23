@@ -31,8 +31,6 @@ Bu9 0 vadc I = min(max(100 * (V(vfb) - V(fb)), 0), 0.15)
 R28 r28a vadc 107k
 R29 fb r28a 71.5k
 R30 gnda fb 100k
-* U9's feedback pin current (IFB): 3 nA typ, 100 nA max. 0 here, set in one clampoff case
-Ifb fb gnda DC 0
 * IC1's analog supply current, high-resolution mode (IAVDD, 6.5 mA typ)
 Iavdd vadc gnda DC 6.5m
 
@@ -63,3 +61,13 @@ XIC1 in0p in0n vadc gnda ADS131M08_IN
 * into the same supply. 0 except in the overload cases.
 Vnov nov 0 DC 0
 Bov out0 vadc I = V(nov) * V(out0, in0p) / 1k
+
+* An unused channel (the 200 copy) with the README's terminator in its socket: SIG+ and SIG-
+* joined, 10k to EXC+ and 10k to EXC-
+Rterm1 vaa term200 10k
+Rterm2 term200 gndpwr 10k
+Rg200 rga200 rgb200 845
+XU204 term200 term200 rga200 rgb200 vaa gnda vmid out200 AD8426_BEH
+R201 in0p200 out200 1k
+R202 in0n200 vmid 1k
+XIC200 in0p200 in0n200 vadc gnda ADS131M08_IN

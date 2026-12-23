@@ -2735,7 +2735,7 @@
 				)
 			)
 		)
-		(property "Value" "71.5k 1%"
+		(property "Value" "71.5k 0.1%"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "d7628e7a-9b5f-4c0a-a994-30440c568485")
@@ -2770,7 +2770,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0805F87152G"
+		(property "MPN" "RT0805BRD0771K5L"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2783,7 +2783,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C101850"
+		(property "LCSC" "hand"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20902,7 +20902,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "9d57dbe2-376f-4bcf-88cc-d0095b85ee65")
@@ -20937,7 +20937,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "RT0805BRD07100KL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20950,7 +20950,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "hand"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29447,7 +29447,7 @@
 				)
 			)
 		)
-		(property "Value" "107k 1%"
+		(property "Value" "107k 0.1%"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "49a63a4a-6df5-4ddd-bec9-be108c2d54f8")
@@ -29482,7 +29482,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1073T5E"
+		(property "MPN" "RT0805BRD07107KL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29495,7 +29495,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17412"
+		(property "LCSC" "hand"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -56,9 +56,23 @@ outputs then sit 4.5 V from either rail at 10 V, and 1.96 V at 5 V
 U10 (TL431B) with R35 and R36 clamps +3.3VADC at 3.48 V. An overloaded or
 broken bridge drives its amplifier's output to VAA, and the ADC's input diode
 passes (VAA − 4.2 V) / 1 kΩ, about 6 mA at 10 V, into +3.3VADC. The TPS7A4901
-cannot sink it, so without U10 the rail would reach 6.0 V with two such
-channels and 8.5 V with eight, over the ADC's 3.9 V absolute maximum. U10 is
-off in normal use: its reference pin sits at 2.37 V, below 2.495 V.
+cannot sink it, so without U10 the rail would, by calculation, reach 6.0 V
+with two such channels and 8.5 V with eight, over the ADC's 3.9 V absolute
+maximum.
+
+U10 is off in normal use: its reference pin sits at 2.37 V, below 2.495 V. With
+every tolerance at its limit the pin stays 11 mV below U10's lowest threshold.
+That needs R28-R30 at 0.1 %: with 1 % parts U9 and U10 could work against each
+other.
+
+The clamp keeps +3.3VADC at or below 3.6 V, and R1-R15 keep each input's
+current at 6 mA, under the 10 mA limit. It does not hold the input pin's
+voltage: in the fault the pin sits about 0.7 V above AVDD, over the AVDD + 0.3 V
+absolute maximum (SBAS950B §6.1).
+
+The TL431B should be stable here, because +3.3VADC carries 11 µF (C39 and
+C14): in SLVS543S Figure 6-18 the unstable region ends near 6 µF at 2.5 V
+(curve A) and near 2 µF at 5 V (curve B).
 
 ### Grounds
 

@@ -74,7 +74,7 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
-- Assembly: solder by hand J1-J10, D1, the Nucleo (U2) and U3-U7. The
+- Assembly: solder by hand J1-J10, D1, the Nucleo (U2), U3-U7 and R28-R30. The
   AD8426s (U4-U7, AD8426BCPZ-R7) are bought separately: JLC had 20 in stock
   on 2026-12-23, and a board takes 4.
   Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.
@@ -112,9 +112,11 @@ AD8426's own output and internal-node limits. Run
 
 A broken or overloaded bridge can drive its amplifier's output to the
 excitation voltage. The ADC's input diodes then feed current into its 3.3 V
-supply. U10 clamps that supply at 3.48 V: with all eight outputs at 10 V it
-holds 3.49 V, and 3.59 V with every tolerance at its limit, inside the
-ADC's 3.6 V maximum.
+supply. U10 keeps that supply at or below 3.6 V: by calculation 3.49 V with
+all eight outputs at 10 V, and 3.59 V with every tolerance at its limit.
+Each input's current stays at 6 mA, under its 10 mA limit. In that fault the
+input pin still sits about 0.7 V above the supply, over the ADC's limit of
+0.3 V (SBAS950B §6.1), so do not leave a faulty bridge connected at 10 V.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as

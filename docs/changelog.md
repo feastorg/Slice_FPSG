@@ -19,6 +19,7 @@ description: "Hardware and firmware revision history."
   change (#12).
 - U10 (TL431B) with R35 and R36 clamps +3.3VADC at 3.48 V, so overloaded
   channels cannot lift the ADC's supply past 3.6 V at 10 V excitation.
+  R28-R30 are 0.1 %, so that U10 stays off in normal use.
 - C5, C6, C8-C12 and C42 (the ADC input filters) are C0G, as the ADS131M08
   datasheet asks. Every fitted part has a part number.
 

@@ -1810,8 +1810,8 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
-			(at 183.642 101.092 0)
+		(property "Value" "100k 0.1%"
+			(at 184.642 101.092 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1853,7 +1853,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "RT0805BRD07100KL"
 			(at 177.8 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1864,7 +1864,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "hand"
 			(at 177.8 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2013,8 +2013,8 @@
 				)
 			)
 		)
-		(property "Value" "107k 1%"
-			(at 183.642 78.232 0)
+		(property "Value" "107k 0.1%"
+			(at 184.642 78.232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2056,7 +2056,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1073T5E"
+		(property "MPN" "RT0805BRD07107KL"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2067,7 +2067,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17412"
+		(property "LCSC" "hand"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2344,8 +2344,8 @@
 				)
 			)
 		)
-		(property "Value" "71.5k 1%"
-			(at 183.896 88.646 0)
+		(property "Value" "71.5k 0.1%"
+			(at 184.896 88.646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2387,7 +2387,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0805F87152G"
+		(property "MPN" "RT0805BRD0771K5L"
 			(at 177.8 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2398,7 +2398,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C101850"
+		(property "LCSC" "hand"
 			(at 177.8 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2909,7 +2909,7 @@
 		(color 128 77 0 1)
 		(uuid "05c7a2db-05d0-4ac0-a06b-25cf320e0f4e")
 	)
-	(text "+3.3VADC clamp. Each ADC input has a diode to AVDD, and U9 cannot\nsink current. Eight amplifier outputs at VAA = 10 V push 47 mA into\nthis rail through R1-R15 (1k). U10 takes it:\n2.495 V * (1 + R35 / R36) = 3.48 V, 3.60 V at most with tolerances\n(TI SLVS543S). AVDD: 3.6 V recommended, 3.9 V absolute maximum.\nU10 is off at U9's 3.30 V. C39 keeps it stable (SLVS543S Figure 6-18)."
+	(text "+3.3VADC clamp. Each ADC input has a diode to AVDD, and U9 cannot\nsink current. Eight amplifier outputs at VAA = 10 V push 47 mA into\nthis rail through R1-R15 (1k). U10 takes it:\n2.495 V * (1 + R35 / R36) = 3.48 V, 3.60 V at most with tolerances\n(TI SLVS543S). AVDD: 3.6 V recommended, 3.9 V absolute maximum.\nU10 must stay off at U9's 3.30 V +2.5 %: keep R28-R30 at 0.1 %.\nC39 and C14 (11 uF) keep it stable (SLVS543S Figure 6-18)."
 		(exclude_from_sim no)
 		(at 175.26 119.38 0)
 		(effects

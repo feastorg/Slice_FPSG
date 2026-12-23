@@ -253,12 +253,14 @@ rtol = 0.01
 
 # ---- Overload at 10 V excitation: an arm of the bridge far out of balance (300 x full load) puts
 # OUT0 at VAA. The current into AIN0P is (10 - 3.300 - 0.70 V of clamp diode) / R1 = 6.0 mA, under the
-# ADS131M08's 10 mA absolute maximum. V(nov) adds 0 to 7 more channels in the same state.
+# ADS131M08's 10 mA absolute maximum. The pin itself is then a diode drop above AVDD, 0.70 V, over the
+# AVDD + 0.3 V absolute maximum for the pin voltage: printed, not checked, because no clamp on the
+# supply changes it. V(nov) adds 0 to 7 more channels in the same state.
 [[case]]
 name = "over10"
 alter = ["alter vload dc = 300"]
 analysis = ".dc Vnov 0 7 1"
-vectors = ["let iain = (v(out0) - v(in0p)) / 1000"]
+vectors = ["let iain = (v(out0) - v(in0p)) / 1000", "let over = v(in0p) - v(vadc)"]
 
 [[measure]]
 case = "over10"
@@ -274,6 +276,11 @@ meas = "find iain at=0"
 expect = 6.0e-3
 rtol = 0.02
 max = 10e-3
+
+[[measure]]
+case = "over10"
+name = "pin_over_avdd"
+meas = "find over at=7"
 
 # The clamp-diode current goes into +3.3VADC, and U9 cannot sink it. One channel's 6.0 mA is under
 # what the ADC (6.5 mA) and R35/R36 (0.7 mA) use, so U9 still regulates.
@@ -333,27 +340,40 @@ expect = 0.047
 rtol = 0.04
 max = 0.1
 
-# ---- In normal use U10 must stay off, or it would load U9. With U9 2.5 % high (its overall
-# accuracy), +3.3VADC is 3.383 V and U10's REF pin 2.424 V, 71 mV under VREF.
+# ---- In normal use U10 must stay off, or it would load U9: one sinks what the other sources. The
+# worst case, all at once: U9's output 2.5 % high (its overall accuracy), R28 and R29 +0.1 %, R30
+# -0.1 %, R35 -1 %, R36 +0.1 %, and U10's VREF at its lowest: 2.483 V - 34 mV of temperature
+# deviation - 2.7 mV/V x 0.9 V of cathode voltage = 2.4466 V.
+#   +3.3VADC = 1.185 V x 1.025 x (1 + 178.679k / 99.9k) = 3.3871 V
+#   REF = (3.3871 V - 2 uA x 1.287k) x 3.3033k / (3.3033k + 1.287k) = 2.4355 V
+# 11 mV under VREF, or 15 mV on the rail. With 1 % parts for R28-R30, REF would reach 2.464 V and U10
+# would conduct.
 [[case]]
 name = "clampoff"
-alter = ["alter vfb dc = 1.214625"]
+alter = ["alter vfb dc = 1.214625", "alter r28 = 107107", "alter r29 = 71571.5", "alter r30 = 99900",
+         "alter r35 = 1287", "alter r36 = 3303.3", "alter vr431 dc = 2.4466"]
 analysis = ".op"
 
 [[measure]]
 case = "clampoff"
 name = "vadc_high"
 expr = "v(vadc)"
-expect = 3.3827
+expect = 3.3871
 rtol = 0.001
 
 [[measure]]
 case = "clampoff"
 name = "ref_pin"
 expr = "v(r431)"
-expect = 2.4249
-rtol = 0.002
-max = 2.449
+expect = 2.4355
+rtol = 0.001
+max = 2.4466
+
+[[measure]]
+case = "clampoff"
+name = "clamp_current"
+expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+max = 1e-6
 
 # ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel. With all eight,
 # 8 x (4.99 - 0.65 - V) / 1k = 6.5 mA + V / 4.6k + V / 73.6k at V = 3.427 V: U10 stays off.

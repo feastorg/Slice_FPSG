@@ -314,12 +314,13 @@ rtol = 0.002
 max = 3.6
 
 # ---- The worst case for that clamp, all at once: the ADC in standby (no load), VAA 2 % high, U10's
-# VREF at 2.507 V + 34 mV of temperature deviation, 0.5 ohm, R35 +1 % and R36 -0.1 %:
-#   2.541 V x (1 + 1.313k / 3.2967k) + 2.6 mV + 47 mA x 0.5 ohm x 1.398 = 3.588 V
+# VREF at 2.507 V + 34 mV of temperature deviation, 0.5 ohm, and R35 up and R36 down by 0.1 % and
+# 25 ppm/C x 60 C of drift:
+#   2.541 V x (1 + 1.30325k / 3.29175k) + 2.6 mV + 46.5 mA x 0.5 ohm x 1.396 = 3.582 V
 [[case]]
 name = "worst10"
 alter = ["alter vload dc = 300", "alter iavdd dc = 0", "alter iset dc = 102u", "alter vr431 dc = 2.541",
-         "alter vz431 dc = 0.5", "alter r35 = 1313", "alter r36 = 3296.7"]
+         "alter vz431 dc = 0.5", "alter r35 = 1303.25", "alter r36 = 3291.75"]
 analysis = ".dc Vnov 0 7 1"
 vectors = ["let ik = (v(r431) - 2.541) / 0.5"]
 
@@ -327,8 +328,8 @@ vectors = ["let ik = (v(r431) - 2.541) / 0.5"]
 case = "worst10"
 name = "vadc_8ch"
 meas = "find v(vadc) at=7"
-expect = 3.588
-rtol = 0.003
+expect = 3.582
+rtol = 0.002
 max = 3.6
 
 # U10's current: under its 100 mA limit, 0.17 W at 3.6 V
@@ -341,17 +342,16 @@ rtol = 0.04
 max = 0.1
 
 # ---- In normal use U10 must stay off, or it would load U9: one sinks what the other sources. The
-# worst case, all at once: U9's output 2.5 % high (its overall accuracy), R28 and R29 +0.1 %, R30
-# -0.1 %, R35 -1 %, R36 +0.1 %, and U10's VREF at its lowest: 2.483 V - 34 mV of temperature
-# deviation - 2.7 mV/V x 0.9 V of cathode voltage = 2.4466 V.
+# limits, all at once: U9's output 2.5 % high (its overall accuracy, -40 to 125 C), R28, R29 and
+# R36 up and R30 and R35 down by their 0.1 %, and U10's VREF at its lowest: 2.483 V - 34 mV of
+# temperature deviation - 2.7 mV/V x 0.94 V of cathode voltage = 2.4465 V.
 #   +3.3VADC = 1.185 V x 1.025 x (1 + 178.679k / 99.9k) = 3.3871 V
-#   REF = (3.3871 V - 2 uA x 1.287k) x 3.3033k / (3.3033k + 1.287k) = 2.4355 V
-# 11 mV under VREF, or 15 mV on the rail. With 1 % parts for R28-R30, REF would reach 2.464 V and U10
-# would conduct.
+#   REF = (3.3871 V - 2 uA x 1.2987k) x 3.3033k / (3.3033k + 1.2987k) = 2.4294 V
+# 17 mV under VREF at 25 C.
 [[case]]
 name = "clampoff"
 alter = ["alter vfb dc = 1.214625", "alter r28 = 107107", "alter r29 = 71571.5", "alter r30 = 99900",
-         "alter r35 = 1287", "alter r36 = 3303.3", "alter vr431 dc = 2.4466"]
+         "alter r35 = 1298.7", "alter r36 = 3303.3", "alter vr431 dc = 2.4465"]
 analysis = ".op"
 
 [[measure]]
@@ -365,14 +365,90 @@ rtol = 0.001
 case = "clampoff"
 name = "ref_pin"
 expr = "v(r431)"
-expect = 2.4355
+expect = 2.4294
 rtol = 0.001
-max = 2.4466
+max = 2.4465
 
 [[measure]]
 case = "clampoff"
 name = "clamp_current"
 expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+max = 1e-6
+
+# At 85 C, with 25 ppm/C x 60 C more on each resistor: 3.3936 V and 2.4361 V, 10 mV under VREF.
+[[case]]
+name = "clampoff85"
+alter = ["alter vfb dc = 1.214625", "alter r28 = 107268", "alter r29 = 71678.8", "alter r30 = 99750",
+         "alter r35 = 1296.75", "alter r36 = 3308.25", "alter vr431 dc = 2.4465"]
+analysis = ".op"
+
+[[measure]]
+case = "clampoff85"
+name = "vadc_high"
+expr = "v(vadc)"
+expect = 3.3936
+rtol = 0.001
+
+[[measure]]
+case = "clampoff85"
+name = "ref_pin"
+expr = "v(r431)"
+expect = 2.4361
+rtol = 0.001
+max = 2.4465
+
+[[measure]]
+case = "clampoff85"
+name = "clamp_current"
+expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+max = 1e-6
+
+# Below its threshold U10 is not quite off: it draws about 0.4 mA close to VREF (typ, SLVS543S
+# Figure 6-4; Imin is 0.7 mA at most), which this model leaves out and U9 supplies easily.
+#
+# Not in the two cases above: U9's feedback pin current. Its accuracy is specified with FB tied to
+# OUT, so a divider adds IFB x (R28 + R29): 0.5 mV at the 3 nA typical, 17.9 mV at the 100 nA
+# maximum, or 13 mV at REF. That maximum on top of all the rest at 85 C would bring U10 about 2 mV past
+# VREF. Printed only: U10 would then draw about 11 mA from U9 (150 mA), which both can carry.
+[[case]]
+name = "clampoffifb"
+alter = ["alter vfb dc = 1.214625", "alter r28 = 107268", "alter r29 = 71678.8", "alter r30 = 99750",
+         "alter r35 = 1296.75", "alter r36 = 3308.25", "alter vr431 dc = 2.4465", "alter ifb dc = 100n"]
+analysis = ".op"
+
+[[measure]]
+case = "clampoffifb"
+name = "vadc_high"
+expr = "v(vadc)"
+
+[[measure]]
+case = "clampoffifb"
+name = "ref_pin"
+expr = "v(r431)"
+
+[[measure]]
+case = "clampoffifb"
+name = "clamp_current"
+expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+
+# ---- An unused channel with SIG+ and SIG- joined and held at VAA / 2: no difference at the input, so
+# OUT0 is VMID at any gain and nothing flows into the ADC's input.
+[[case]]
+name = "unused"
+alter = ["alter vload dc = 0"]
+analysis = ".op"
+
+[[measure]]
+case = "unused"
+name = "out0"
+expr = "v(out0)"
+expect = 1.6501
+rtol = 0.001
+
+[[measure]]
+case = "unused"
+name = "iain"
+expr = "abs(v(out0) - v(in0p)) / 1000"
 max = 1e-6
 
 # ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel. With all eight,

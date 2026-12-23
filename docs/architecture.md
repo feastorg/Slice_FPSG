@@ -60,15 +60,23 @@ cannot sink it, so without U10 the rail would, by calculation, reach 6.0 V
 with two such channels and 8.5 V with eight, over the ADC's 3.9 V absolute
 maximum.
 
-U10 is off in normal use: its reference pin sits at 2.37 V, below 2.495 V. With
-every tolerance at its limit the pin stays 11 mV below U10's lowest threshold.
-That needs R28-R30 at 0.1 %: with 1 % parts U9 and U10 could work against each
-other.
+U10 is off in normal use: its reference pin sits at 2.37 V, below 2.495 V, and
+near its threshold it draws about 0.4 mA. With U9, U10 and the 0.1 % resistors
+at their limits the pin stays 17 mV below U10's lowest threshold at 25 °C, and
+10 mV at 85 °C with the resistors' drift. With 1 % parts U9 and U10 could work
+against each other. U9's feedback pin current, at its 100 nA maximum on top of
+all that, would take 13 mV more; U10 would then draw about 11 mA from U9, which
+both can carry.
 
-The clamp keeps +3.3VADC at or below 3.6 V, and R1-R15 keep each input's
-current at 6 mA, under the 10 mA limit. It does not hold the input pin's
-voltage: in the fault the pin sits about 0.7 V above AVDD, over the AVDD + 0.3 V
-absolute maximum (SBAS950B §6.1).
+The clamp keeps +3.3VADC at or below 3.6 V, and the 1 kΩ to each AINxP keeps
+its current under the 10 mA limit: 6 mA at 10 V excitation, 1.0 mA at 5 V. It
+does not hold the input pin's voltage: in the fault the pin sits about 0.7 V
+above AVDD (0.65 V at 5 V), over the AVDD + 0.3 V absolute maximum
+(SBAS950B §6.1).
+
+The amplifier's inputs have no bias resistors, so the output of a channel with
+nothing plugged in is undefined and may sit at VAA. The README says how to
+terminate an unused socket.
 
 The TL431B should be stable here, because +3.3VADC carries 11 µF (C39 and
 C14): in SLVS543S Figure 6-18 the unstable region ends near 6 µF at 2.5 V

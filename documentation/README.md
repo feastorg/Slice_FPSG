@@ -37,8 +37,9 @@ These notes keep the reasons and the part references.
 
 - **Regulator:** TPS7A4901, set to 3.30 V by R28 (107 kΩ) and R29 (71.5 kΩ)
   over R30 (100 kΩ): 1.185 V × (1 + 178.5k / 100k), with VFB from the
-  datasheet. The notebook in this folder works the divider. All three are 0.1 %, so
-  that the rail never reaches the clamp below.
+  datasheet. The notebook in this folder works the divider. All three are 0.1 %,
+  which keeps the rail's highest value below the clamp's lowest: by 24 mV at 25 °C
+  and 14 mV at 85 °C, before U9's feedback pin current.
   - Datasheet: [TPS7A49](https://www.ti.com/lit/ds/symlink/tps7a49.pdf)
 - **Clamp:** TL431B at 2.495 V × (1 + R35 / R36) = 3.48 V. A 3.6 V zener's ±5 %
   is as wide as the 3.38–3.6 V window it must sit in. Clamps at the eight amplifier

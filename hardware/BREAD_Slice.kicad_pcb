@@ -6346,7 +6346,7 @@
 				)
 			)
 		)
-		(property "Value" "1.3k 1%"
+		(property "Value" "1.3k 0.1%"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "1bb26a4d-7634-41c2-b023-ebd068854099")
@@ -6381,7 +6381,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC0603F1301TS"
+		(property "MPN" "PTFR0603B1K30P9"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6394,7 +6394,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2906977"
+		(property "LCSC" "C351672"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

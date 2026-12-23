@@ -31,6 +31,8 @@ Bu9 0 vadc I = min(max(100 * (V(vfb) - V(fb)), 0), 0.15)
 R28 r28a vadc 107k
 R29 fb r28a 71.5k
 R30 gnda fb 100k
+* U9's feedback pin current (IFB): 3 nA typ, 100 nA max. 0 here, set in one clampoff case
+Ifb fb gnda DC 0
 * IC1's analog supply current, high-resolution mode (IAVDD, 6.5 mA typ)
 Iavdd vadc gnda DC 6.5m
 

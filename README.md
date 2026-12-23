@@ -83,8 +83,9 @@ are hinge-type, so the card can only be changed with the slice pulled.
 - Tested: no bench records. One channel is checked in simulation (see
   [Use](#use)).
 - Known issues: [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (the
-  AD8426's output swing and internal-node limits are not checked against its
-  datasheet yet; do not order the board before that).
+  AD8426's output swing, its internal-node limits and its output with open
+  inputs are not checked against its datasheet yet; do not order the board
+  before that).
 
 ## Use
 
@@ -113,10 +114,19 @@ AD8426's own output and internal-node limits. Run
 A broken or overloaded bridge can drive its amplifier's output to the
 excitation voltage. The ADC's input diodes then feed current into its 3.3 V
 supply. U10 keeps that supply at or below 3.6 V: by calculation 3.49 V with
-all eight outputs at 10 V, and 3.59 V with every tolerance at its limit.
-Each input's current stays at 6 mA, under its 10 mA limit. In that fault the
-input pin still sits about 0.7 V above the supply, over the ADC's limit of
-0.3 V (SBAS950B §6.1), so do not leave a faulty bridge connected at 10 V.
+all eight outputs at 10 V, and 3.58 V with every tolerance at its limit.
+Each input's current stays under its 10 mA limit: 6 mA at 10 V excitation,
+1.0 mA at 5 V. In that fault the input pin still sits about 0.7 V above the
+supply, over the ADC's limit of 0.3 V (SBAS950B §6.1), so do not leave a
+faulty bridge connected at either excitation.
+
+Do not leave a socket open either. Nothing on the board biases the
+amplifier's inputs, so with no bridge its output is undefined and may sit at
+the excitation voltage. On an unused channel, plug in a terminator: join
+SIG+ (pin 2) and SIG− (pin 4), with 10 kΩ from them to EXC+ (pin 1) and
+10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V. Switching the
+channel off in the ADC (CHn_EN) stops its conversions, not the current into
+its pin.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as

@@ -1,5 +1,5 @@
 # Expected behaviour of the FPSG front end (channel 0), worked by hand from the schematic,
-# docs/architecture.md, the ADS131M08 datasheet (SBAS950B) and the TPS7A49 datasheet (SBVS121).
+# docs/architecture.md and the datasheets: ADS131M08 (SBAS950B), TPS7A49 (SBVS121E), TL431 (SLVS543S).
 #
 # VAA = 100 uA x R21 (100k) = 10.0 V, or x R24 (49.9k) = 4.99 V (JP6).
 # +3.3VADC = 1.185 V x (1 + (R28 107k + R29 71.5k) / R30 100k) = 3.3002 V. 1.185 V is VFB, typ;
@@ -22,10 +22,10 @@
 # below as measured margins.
 #
 # Wiring: the M8 socket J2 has SIG+ on pin 2, which goes to the amplifier's +IN, so a positive
-# bridge output reads positive. The off-board bridge symbol RSG1 has its SIG+ pin on -IN; a
-# bridge wired by that symbol's pin names would read negative. It has no footprint on the board.
+# bridge output reads positive.
 
-mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5"]
+mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5",
+           "R35", "R36"]
 # Left open on the board: only the nets are compared
 wiring = ["Rg1"]
 
@@ -41,6 +41,10 @@ pins = ["4", "1", "3", "2", "5", "13", "6", "15"]
 [ic.IC1]
 value = "ADS131M08IPBS"
 pins = ["29", "30", "15", "13"]
+
+[ic.U10]
+value = "TL431BIDBZ"
+pins = ["1", "2", "3"]
 
 # ---- 10 V excitation, Rg1 845 ohm: the load from -full to +full.
 [[case]]
@@ -271,31 +275,88 @@ expect = 6.0e-3
 rtol = 0.02
 max = 10e-3
 
-# The clamp current goes into +3.3VADC, and U9 cannot sink it. One channel's 6.0 mA is under the
-# ADC's own 6.5 mA (typ, high-resolution mode), so the supply holds.
+# The clamp-diode current goes into +3.3VADC, and U9 cannot sink it. One channel's 6.0 mA is under
+# what the ADC (6.5 mA) and R35/R36 (0.7 mA) use, so U9 still regulates.
 [[measure]]
 case = "over10"
 name = "vadc_1ch"
 meas = "find v(vadc) at=0"
 expect = 3.3002
 rtol = 0.001
-max = 3.9
+max = 3.6
 
-# From two channels on it does not: 2 x (10 - 0.68 - V) / 1k = 6.5 mA at V = 6.0 V by hand, and 8.5 V
-# with all eight. AVDD's absolute maximum is 3.9 V. Printed only: these two are over the limit
-# on the board as drawn, a fault of the design and not of the bench.
+# From two channels on U10 takes the rest and holds the rail:
+#   2.495 V x (1 + 1.3k / 3.3k) + 2 uA x 1.3k + I x 0.2 ohm x 1.394
+# I = N x (10 - 3.48 - 0.69 V) / 1k less 6.5 mA and 0.8 mA: 4 mA with two channels, 39 mA with eight.
+# 3.6 V is AVDD's recommended maximum (3.9 V absolute). Without U10 the rail went to 6.0 V with two
+# channels and 8.5 V with eight.
 [[measure]]
 case = "over10"
 name = "vadc_2ch"
 meas = "find v(vadc) at=1"
+expect = 3.482
+rtol = 0.002
+max = 3.6
 
 [[measure]]
 case = "over10"
 name = "vadc_8ch"
 meas = "find v(vadc) at=7"
+expect = 3.491
+rtol = 0.002
+max = 3.6
 
-# ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel; with all eight
-# +3.3VADC rises to 3.52 V, inside the 3.6 V recommended maximum.
+# ---- The worst case for that clamp, all at once: the ADC in standby (no load), VAA 2 % high, U10's
+# VREF at 2.507 V + 34 mV of temperature deviation, 0.5 ohm, R35 +1 % and R36 -0.1 %:
+#   2.541 V x (1 + 1.313k / 3.2967k) + 2.6 mV + 47 mA x 0.5 ohm x 1.398 = 3.588 V
+[[case]]
+name = "worst10"
+alter = ["alter vload dc = 300", "alter iavdd dc = 0", "alter iset dc = 102u", "alter vr431 dc = 2.541",
+         "alter vz431 dc = 0.5", "alter r35 = 1313", "alter r36 = 3296.7"]
+analysis = ".dc Vnov 0 7 1"
+vectors = ["let ik = (v(r431) - 2.541) / 0.5"]
+
+[[measure]]
+case = "worst10"
+name = "vadc_8ch"
+meas = "find v(vadc) at=7"
+expect = 3.588
+rtol = 0.003
+max = 3.6
+
+# U10's current: under its 100 mA limit, 0.17 W at 3.6 V
+[[measure]]
+case = "worst10"
+name = "clamp_current"
+meas = "find ik at=7"
+expect = 0.047
+rtol = 0.04
+max = 0.1
+
+# ---- In normal use U10 must stay off, or it would load U9. With U9 2.5 % high (its overall
+# accuracy), +3.3VADC is 3.383 V and U10's REF pin 2.424 V, 71 mV under VREF.
+[[case]]
+name = "clampoff"
+alter = ["alter vfb dc = 1.214625"]
+analysis = ".op"
+
+[[measure]]
+case = "clampoff"
+name = "vadc_high"
+expr = "v(vadc)"
+expect = 3.3827
+rtol = 0.001
+
+[[measure]]
+case = "clampoff"
+name = "ref_pin"
+expr = "v(r431)"
+expect = 2.4249
+rtol = 0.002
+max = 2.449
+
+# ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel. With all eight,
+# 8 x (4.99 - 0.65 - V) / 1k = 6.5 mA + V / 4.6k + V / 73.6k at V = 3.427 V: U10 stays off.
 [[case]]
 name = "over5"
 alter = ["alter rjp12 = 1e12", "alter rjp23 = 1m", "alter rg1 = 422", "alter vload dc = 300"]
@@ -314,6 +375,6 @@ max = 10e-3
 case = "over5"
 name = "vadc_8ch"
 meas = "find v(vadc) at=7"
-expect = 3.522
-rtol = 0.005
+expect = 3.427
+rtol = 0.002
 max = 3.6

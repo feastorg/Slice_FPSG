@@ -74,12 +74,15 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
+- Assembly: solder by hand IC1, J1-J10, D1, the Nucleo (U2), U3-U8 and U10.
+  Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.
+  Snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits in front of D1.
 - Tested: no bench records. One channel is checked in simulation (see
   [Use](#use)).
-- Known issues: with 10 V excitation, two or more channels whose amplifier
-  output sits at VAA (an overloaded or broken bridge) push the ADC's 3.3 V
-  supply above its 3.9 V absolute maximum in the SPICE check: 6.0 V with
-  two, 8.5 V with eight. At 5 V excitation it stays at 3.52 V or less.
+- Known issues: [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (the
+  AD8426's output swing and internal-node limits are not checked against its
+  datasheet yet; do not order the board before that).
 
 ## Use
 
@@ -103,6 +106,12 @@ by 0.6 %. The amplifier model has ideal gain and does not cover the
 AD8426's own output and internal-node limits. Run
 `python3 hardware/sim/check.py` from the repo root with `kicad-cli` and
 `ngspice` on PATH.
+
+A broken or overloaded bridge can drive its amplifier's output to the
+excitation voltage. The ADC's input diodes then feed current into its 3.3 V
+supply. U10 clamps that supply at 3.48 V: with all eight outputs at 10 V it
+holds 3.49 V, and 3.59 V with every tolerance at its limit, inside the
+ADC's 3.6 V maximum.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as

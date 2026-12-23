@@ -37,9 +37,11 @@ Rg is left to the build. At 10 V excitation, about 1.08 V at full load:
 | 1.8 mV/V | 18 mV | 59.5 | 845 Ω |
 | 2.6 mV/V | 26 mV | 41.8 | 1.21 kΩ |
 
-At 5 V excitation the signal halves; double the gain. The AD8426's
-internal-node limits (datasheet Table 12, Equations 1–3) hold with margin for
-both excitation voltages at these gains.
+At 5 V excitation the signal halves; double the gain. The first stage's
+outputs then sit 4.5 V from either rail at 10 V, and 1.96 V at 5 V
+(`hardware/sim/`). Checking them against the AD8426's internal-node limits
+(datasheet Table 12, Equations 1–3) is still open
+([#7](https://github.com/feastorg/Slice_FPSG/issues/7)).
 
 ### Power
 
@@ -50,6 +52,13 @@ both excitation voltages at these gains.
 | +3V3 | Nucleo regulator | ADC DVDD, microSD |
 | +3.3VADC | U9, TPS7A4901, 3.30 V | ADC AVDD, VMID divider |
 | VAA | U8, LT3045 | Bridges and amplifiers |
+
+U10 (TL431B) with R35 and R36 clamps +3.3VADC at 3.48 V. An overloaded or
+broken bridge drives its amplifier's output to VAA, and the ADC's input diode
+passes (VAA − 4.2 V) / 1 kΩ, about 6 mA at 10 V, into +3.3VADC. The TPS7A4901
+cannot sink it, so without U10 the rail would reach 6.0 V with two such
+channels and 8.5 V with eight, over the ADC's 3.9 V absolute maximum. U10 is
+off in normal use: its reference pin sits at 2.37 V, below 2.495 V.
 
 ### Grounds
 

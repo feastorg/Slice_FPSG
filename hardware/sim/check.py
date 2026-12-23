@@ -18,6 +18,7 @@ before it and `vectors` after it; every [[measure]] is compared with `expect` (+
 Models (hardware/sim/models/), all written here; the head of each says what it models:
 - ad8426_behavioural.lib: gain and rail clipping only, not Analog Devices' model;
 - ads131m08_input.lib: the ADC's input impedance and clamp diodes, from TI's datasheet;
+- tl431_datasheet.lib: the +3.3VADC clamp's threshold and impedance, from TI's datasheet;
 - bridge.lib: a 350 ohm full bridge.
 
 Usage: python3 hardware/sim/check.py   (needs kicad-cli and ngspice on PATH)

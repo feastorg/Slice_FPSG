@@ -5,6 +5,7 @@
 .include "models/ad8426_behavioural.lib"
 .include "models/ads131m08_input.lib"
 .include "models/bridge.lib"
+.include "models/tl431_datasheet.lib"
 
 * Grounds: joined at NT1 and NT2 on the board
 Vnt1 gndpwr 0 DC 0
@@ -25,12 +26,20 @@ R33 excs gnda 10k
 C41 excs gnda 100n
 
 * +3.3VADC: U9 (TPS7A4901) holds FB at 1.185 V. It can source current (150 mA) but not sink it.
-Bu9 0 vadc I = min(max(100 * (1.185 - V(fb)), 0), 0.15)
+Vfb vfb 0 DC 1.185
+Bu9 0 vadc I = min(max(100 * (V(vfb) - V(fb)), 0), 0.15)
 R28 r28a vadc 107k
 R29 fb r28a 71.5k
 R30 gnda fb 100k
 * IC1's analog supply current, high-resolution mode (IAVDD, 6.5 mA typ)
 Iavdd vadc gnda DC 6.5m
+
+* The clamp on +3.3VADC: U10 (TL431B) conducts at 2.495 V x (1 + R35 / R36) = 3.478 V
+Vr431 vr431 0 DC 2.495
+Vz431 z431 0 DC 0.2
+XU10 vadc r431 gnda vr431 z431 TL431_DS
+R35 vadc r431 1.3k
+R36 r431 gnda 3.3k
 
 * VMID: half of +3.3VADC, buffered by U3A (MCP6022, here an ideal follower)
 R17 vadc vdiv 50k

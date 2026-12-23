@@ -2056,7 +2056,7 @@
 				)
 			)
 		)
-		(property "MPN" "SCR0805F107K"
+		(property "MPN" "0805W8F1073T5E"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -2067,7 +2067,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3016808"
+		(property "LCSC" "C17412"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)

@@ -29482,7 +29482,7 @@
 				)
 			)
 		)
-		(property "MPN" "SCR0805F107K"
+		(property "MPN" "0805W8F1073T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -29495,7 +29495,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3016808"
+		(property "LCSC" "C17412"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

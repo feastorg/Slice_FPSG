@@ -17048,7 +17048,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -17526,7 +17526,7 @@
 				(justify left top)
 			)
 		)
-		(property "MPN" "ADS131M08IPBS"
+		(property "MPN" "ADS131M08IPBSR"
 			(at 222.25 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -17537,7 +17537,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2862610"
 			(at 222.25 52.07 0)
 			(hide yes)
 			(show_name no)

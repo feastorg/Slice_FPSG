@@ -1101,7 +1101,7 @@
 				)
 			)
 		)
-		(property "MPN" "LT3045EMSE#PBF"
+		(property "MPN" "LT3045EMSE#TRPBF"
 			(at 139.7 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -1112,7 +1112,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C666577"
 			(at 139.7 76.2 0)
 			(hide yes)
 			(show_name no)

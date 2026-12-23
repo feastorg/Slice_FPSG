@@ -35,7 +35,7 @@ value = "M8S-04PFFR-SF8001"
 pins = ["1", "2", "3", "4"]
 
 [ic.U4]
-value = "AD8426BCPZ-WP"
+value = "AD8426BCPZ-R7"
 pins = ["4", "1", "3", "2", "5", "13", "6", "15"]
 
 [ic.IC1]

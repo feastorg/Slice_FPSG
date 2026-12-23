@@ -9064,7 +9064,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8426BCPZ-WP"
+		(property "Value" "AD8426BCPZ-R7"
 			(at 0 3.1428 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9100,7 +9100,7 @@
 				)
 			)
 		)
-		(property "MPN" "AD8426BCPZ-WP"
+		(property "MPN" "AD8426BCPZ-R7"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12609,7 +12609,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8426BCPZ-WP"
+		(property "Value" "AD8426BCPZ-R7"
 			(at 0 3.1428 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12645,7 +12645,7 @@
 				)
 			)
 		)
-		(property "MPN" "AD8426BCPZ-WP"
+		(property "MPN" "AD8426BCPZ-R7"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18048,7 +18048,7 @@
 				)
 			)
 		)
-		(property "MPN" "ADS131M08IPBS"
+		(property "MPN" "ADS131M08IPBSR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18061,7 +18061,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2862610"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22079,7 +22079,7 @@
 				)
 			)
 		)
-		(property "MPN" "LT3045EMSE#PBF"
+		(property "MPN" "LT3045EMSE#TRPBF"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22092,7 +22092,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C666577"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24653,7 +24653,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C41283"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25449,7 +25449,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8426BCPZ-WP"
+		(property "Value" "AD8426BCPZ-R7"
 			(at 0 3.1428 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25485,7 +25485,7 @@
 				)
 			)
 		)
-		(property "MPN" "AD8426BCPZ-WP"
+		(property "MPN" "AD8426BCPZ-R7"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27830,7 +27830,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8426BCPZ-WP"
+		(property "Value" "AD8426BCPZ-R7"
 			(at 0 3.1428 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27866,7 +27866,7 @@
 				)
 			)
 		)
-		(property "MPN" "AD8426BCPZ-WP"
+		(property "MPN" "AD8426BCPZ-R7"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -74,7 +74,9 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
-- Assembly: solder by hand IC1, J1-J10, D1, the Nucleo (U2), U3-U8 and U10.
+- Assembly: solder by hand J1-J10, D1, the Nucleo (U2) and U3-U7. The
+  AD8426s (U4-U7, AD8426BCPZ-R7) are bought separately: JLC had 20 in stock
+  on 2026-12-23, and a board takes 4.
   Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.
   Snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits in front of D1.
@@ -87,7 +89,8 @@ are hinge-type, so the card can only be changed with the slice pulled.
 ## Use
 
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
-  [architecture page](docs/architecture.md) has the table.
+  [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
+  845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.
 - JP6 sets the excitation: 1–2 bridged (the default) gives 10 V; cut it
   and bridge 2–3 for 5 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the

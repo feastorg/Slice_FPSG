@@ -74,10 +74,12 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
-- Tested: no bench records.
-- Known issues:
-  [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (SPICE check of
-  the front end).
+- Tested: no bench records. One channel is checked in simulation (see
+  [Use](#use)).
+- Known issues: with 10 V excitation, two or more channels whose amplifier
+  output sits at VAA (an overloaded or broken bridge) push the ADC's 3.3 V
+  supply above its 3.9 V absolute maximum in the SPICE check: 6.0 V with
+  two, 8.5 V with eight. At 5 V excitation it stays at 3.52 V or less.
 
 ## Use
 
@@ -87,6 +89,21 @@ are hinge-type, so the card can only be changed with the slice pulled.
   and bridge 2–3 for 5 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the
   STM32 through them.
+
+The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω
+bridge of 1.8 mV/V at ± full load:
+
+| Excitation | Rg | Gain | Amplifier output | At the ADC (±1.2 V range) |
+| --- | --- | --- | --- | --- |
+| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | ±1.064 V |
+| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | ±1.054 V |
+
+The filter's corner is 8.0 kHz, and the ADC's 330 kΩ input lowers the gain
+by 0.6 %. The amplifier model has ideal gain and does not cover the
+AD8426's own output and internal-node limits. Run
+`python3 hardware/sim/check.py` from the repo root with `kicad-cli` and
+`ngspice` on PATH.
+
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)

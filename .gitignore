@@ -38,3 +38,7 @@ design-block-lib-table
 
 # kicad-cli outputs from local checks
 _gate_out/
+
+# SPICE decks and netlists written by hardware/sim/check.py
+build/
+__pycache__/

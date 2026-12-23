@@ -1,0 +1,54 @@
+* FPSG front end, channel 0: a 350 ohm bridge on J2, U4 (AD8426), its filter and the
+* ADS131M08's input, with the excitation, the ADC supply and VMID made from their resistors.
+* Read by check.py, which adds the analysis and compares the parts with the schematic.
+* R and C lines give their nodes in the order of the part's pins 1 and 2.
+.include "models/ad8426_behavioural.lib"
+.include "models/ads131m08_input.lib"
+.include "models/bridge.lib"
+
+* Grounds: joined at NT1 and NT2 on the board
+Vnt1 gndpwr 0 DC 0
+Vnt2 gnda 0 DC 0
+
+* Excitation: U8 (LT3045), 100 uA into SET, output = V(SET). JP6 as two resistors, 1-2
+* bridged (10 V); the 5 V cases swap them.
+Iset 0 set DC 100u AC 0
+Rjp12 set set10 1m
+Rjp23 set set5 1t
+R21 set10 gndpwr 100k
+R24 set5 gndpwr 49.9k
+Evaa vaa 0 set 0 1
+
+* Excitation sense
+R32 vaa excs 30.1k
+R33 excs gnda 10k
+C41 excs gnda 100n
+
+* +3.3VADC: U9 (TPS7A4901) holds FB at 1.185 V. It can source current (150 mA) but not sink it.
+Bu9 0 vadc I = min(max(100 * (1.185 - V(fb)), 0), 0.15)
+R28 r28a vadc 107k
+R29 fb r28a 71.5k
+R30 gnda fb 100k
+* IC1's analog supply current, high-resolution mode (IAVDD, 6.5 mA typ)
+Iavdd vadc gnda DC 6.5m
+
+* VMID: half of +3.3VADC, buffered by U3A (MCP6022, here an ideal follower)
+R17 vadc vdiv 50k
+R18 vdiv gnda 50k
+Evmid vmid 0 vdiv 0 1
+
+* Bridge, amplifier, filter, ADC input. Rg1 is left open on the board (value "-"); 845 ohm is
+* the docs/architecture.md value for 1.8 mV/V at 10 V.
+Vload load 0 DC 0 AC 1
+XJ2 vaa sigp gndpwr sign load BRIDGE
+Rg1 rga rgb 845
+XU4 sigp sign rga rgb vaa gnda vmid out0 AD8426_BEH
+R1 in0p out0 1k
+R2 in0n vmid 1k
+C5 in0n in0p 10n
+XIC1 in0p in0n vadc gnda ADS131M08_IN
+
+* More channels overloaded like channel 0: V(nov) times the current through R1, from OUT0
+* into the same supply. 0 except in the overload cases.
+Vnov nov 0 DC 0
+Bov out0 vadc I = V(nov) * V(out0, in0p) / 1k

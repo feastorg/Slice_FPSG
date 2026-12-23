@@ -1,0 +1,458 @@
+# Expected behaviour of the FPSG front end (channel 0), worked by hand from the schematic,
+# docs/architecture.md and the datasheets: ADS131M08 (SBAS950B), TPS7A49 (SBVS121E), TL431 (SLVS543S).
+#
+# VAA = 100 uA x R21 (100k) = 10.0 V, or x R24 (49.9k) = 4.99 V (JP6).
+# +3.3VADC = 1.185 V x (1 + (R28 107k + R29 71.5k) / R30 100k) = 3.3002 V. 1.185 V is VFB, typ;
+# 1.194 V is the lowest output the TPS7A49's front page names, not VFB.
+# VMID = 3.3002 / 2 = 1.6501 V (R17 = R18).
+# EXC_SENS = VAA x R33 / (R32 + R33) = VAA x 10 / 40.1.
+#
+# Bridge at 1.8 mV/V: Vd = 18 mV at 10 V, 8.982 mV at 4.99 V.
+# AD8426: G = 1 + 49.4k / Rg (the schematic's note): 845 ohm 59.462; no Rg 1; and for the
+# doubled gain docs/architecture.md asks for at 5 V, 422 ohm (E96) 118.06.
+#   OUT0 = VMID + G x Vd: 1.6501 +/- 1.0703 V at 10 V, 1.6501 +/- 1.0604 V at 4.99 V
+# ADC: AIN0P - AIN0N = (OUT0 - VMID) x 330k / (330k + R1 + R2) = x 0.99398, a gain error of -0.60 %
+# at fMOD = 4.096 MHz (Zin is a typical figure, and scales as 1 / fMOD).
+#   +/-1.0639 V and +/-1.0540 V of the ADC's +/-1.2 V: 89 % and 88 % of full scale
+#
+# The amplifier, reference buffer and regulators are ideal (heads of the models and the bench), so
+# the limits are tight: they check the board's values, not the parts' accuracy.
+# NOT checked, for want of the AD8426 datasheet (its site dropped the connection): its output
+# swing and the internal-node limits of its Table 12. The voltages they apply to are printed
+# below as measured margins.
+#
+# Wiring: the M8 socket J2 has SIG+ on pin 2, which goes to the amplifier's +IN, so a positive
+# bridge output reads positive.
+
+mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5",
+           "R35", "R36", "R201=R1", "R202=R2"]
+# Left open on the board: only the nets are compared
+wiring = ["Rg1"]
+
+# Pins in the order of the X line's nodes.
+[ic.J2]
+value = "M8S-04PFFR-SF8001"
+pins = ["1", "2", "3", "4"]
+
+[ic.U4]
+value = "AD8426BCPZ-R7"
+pins = ["4", "1", "3", "2", "5", "13", "6", "15"]
+
+[ic.IC1]
+value = "ADS131M08IPBS"
+pins = ["29", "30", "15", "13"]
+
+[ic.U10]
+value = "TL431BIDBZ"
+pins = ["1", "2", "3"]
+
+# ---- 10 V excitation, Rg1 845 ohm: the load from -full to +full.
+[[case]]
+name = "exc10"
+analysis = ".dc Vload -1 1 0.4"
+vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)"]
+
+[[measure]]
+case = "exc10"
+name = "vaa"
+meas = "find v(vaa) at=1"
+expect = 10.0
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "exc_sens"
+meas = "find v(excs) at=1"
+expect = 2.4938
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "vadc"
+meas = "find v(vadc) at=1"
+expect = 3.3002
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "vmid"
+meas = "find v(vmid) at=1"
+expect = 1.6501
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "gain"
+meas = "find g at=1"
+expect = 59.462
+rtol = 0.001
+
+# OUT0 at each end, inside VMID +/- 1.2 V (0.450 .. 2.850 V)
+[[measure]]
+case = "exc10"
+name = "out_pos"
+meas = "find v(out0) at=1"
+expect = 2.7204
+rtol = 0.001
+max = 2.850
+
+[[measure]]
+case = "exc10"
+name = "out_neg"
+meas = "find v(out0) at=-1"
+expect = 0.5798
+rtol = 0.002
+min = 0.450
+
+# The reading: positive for a positive bridge output
+[[measure]]
+case = "exc10"
+name = "ain_pos"
+meas = "find ain at=1"
+expect = 1.06386
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "ain_neg"
+meas = "find ain at=-1"
+expect = -1.06386
+rtol = 0.001
+
+# First-stage outputs: VAA / 2 +/- G x Vd / 2 = 5 +/- 0.535 V, 4.46 V from either rail
+[[measure]]
+case = "exc10"
+name = "node_high"
+meas = "find v(xu4.n1) at=1"
+expect = 5.535
+rtol = 0.001
+
+[[measure]]
+case = "exc10"
+name = "node_low"
+meas = "find v(xu4.n2) at=1"
+expect = 4.465
+rtol = 0.001
+
+# ---- 5 V excitation (JP6 2-3) with the gain doubled, Rg1 422 ohm.
+[[case]]
+name = "exc5"
+alter = ["alter rjp12 = 1e12", "alter rjp23 = 1m", "alter rg1 = 422"]
+analysis = ".dc Vload -1 1 0.4"
+vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)"]
+
+[[measure]]
+case = "exc5"
+name = "vaa"
+meas = "find v(vaa) at=1"
+expect = 4.99
+rtol = 0.001
+
+[[measure]]
+case = "exc5"
+name = "exc_sens"
+meas = "find v(excs) at=1"
+expect = 1.2444
+rtol = 0.001
+
+[[measure]]
+case = "exc5"
+name = "gain"
+meas = "find g at=1"
+expect = 118.06
+rtol = 0.001
+
+[[measure]]
+case = "exc5"
+name = "out_pos"
+meas = "find v(out0) at=1"
+expect = 2.7105
+rtol = 0.001
+max = 2.850
+
+[[measure]]
+case = "exc5"
+name = "out_neg"
+meas = "find v(out0) at=-1"
+expect = 0.5897
+rtol = 0.002
+min = 0.450
+
+[[measure]]
+case = "exc5"
+name = "ain_pos"
+meas = "find ain at=1"
+expect = 1.05404
+rtol = 0.001
+
+# First-stage outputs: 2.495 +/- 0.530 V, 1.96 V from either rail
+[[measure]]
+case = "exc5"
+name = "node_high"
+meas = "find v(xu4.n1) at=1"
+expect = 3.0252
+rtol = 0.001
+
+[[measure]]
+case = "exc5"
+name = "node_low"
+meas = "find v(xu4.n2) at=1"
+expect = 1.9648
+rtol = 0.001
+
+# ---- As drawn, Rg1 open: G = 1, so full load moves OUT0 by 18 mV only.
+[[case]]
+name = "norg"
+alter = ["alter rg1 = 1e12"]
+analysis = ".dc Vload -1 1 0.4"
+vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))"]
+
+[[measure]]
+case = "norg"
+name = "gain"
+meas = "find g at=1"
+expect = 1.0
+rtol = 0.001
+
+# ---- AC at 10 V: the filter, from OUT0 - VMID to AIN0P - AIN0N.
+[[case]]
+name = "filter"
+analysis = ".ac dec 200 1 1meg"
+vectors = ["let h = abs((v(in0p) - v(in0n)) / (v(out0) - v(vmid)))"]
+
+# 330k / 332k: -0.60 %
+[[measure]]
+case = "filter"
+name = "h_lf"
+meas = "find h at=10"
+expect = 0.99398
+rtol = 0.0002
+
+# C5 across 2k || 330k: 1 / (2 pi x 1.988k x 10n) = 8.006 kHz (7.96 kHz without the ADC's load);
+# 0.99398 x 0.70711 = 0.70285
+[[measure]]
+case = "filter"
+name = "h_f3db"
+meas = "when h=0.70285 fall=1"
+expect = 8006
+rtol = 0.01
+
+# ---- AC on VAA: EXC_SENS's filter, 1 / (2 pi x (30.1k || 10k) x 100n) = 212.0 Hz
+[[case]]
+name = "sense"
+alter = ["alter @vload[acmag] = 0", "alter @iset[acmag] = 1e-6"]
+analysis = ".ac dec 200 1 100k"
+vectors = ["let h = abs(v(excs) / v(vaa)) * 4.01"]
+
+[[measure]]
+case = "sense"
+name = "sens_f3db"
+meas = "when h=0.70711 fall=1"
+expect = 212.03
+rtol = 0.01
+
+# ---- Overload at 10 V excitation: an arm of the bridge far out of balance (300 x full load) puts
+# OUT0 at VAA. The current into AIN0P is (10 - 3.300 - 0.70 V of clamp diode) / R1 = 6.0 mA, under the
+# ADS131M08's 10 mA absolute maximum. The pin itself is then a diode drop above AVDD, 0.70 V, over the
+# AVDD + 0.3 V absolute maximum for the pin voltage: printed, not checked, because no clamp on the
+# supply changes it. V(nov) adds 0 to 7 more channels in the same state.
+[[case]]
+name = "over10"
+alter = ["alter vload dc = 300"]
+analysis = ".dc Vnov 0 7 1"
+vectors = ["let iain = (v(out0) - v(in0p)) / 1000", "let over = v(in0p) - v(vadc)"]
+
+[[measure]]
+case = "over10"
+name = "out0"
+meas = "find v(out0) at=0"
+expect = 10.0
+rtol = 0.001
+
+[[measure]]
+case = "over10"
+name = "iain_1ch"
+meas = "find iain at=0"
+expect = 6.0e-3
+rtol = 0.02
+max = 10e-3
+
+[[measure]]
+case = "over10"
+name = "pin_over_avdd"
+meas = "find over at=7"
+
+# The clamp-diode current goes into +3.3VADC, and U9 cannot sink it. One channel's 6.0 mA is under
+# what the ADC (6.5 mA) and R35/R36 (0.7 mA) use, so U9 still regulates.
+[[measure]]
+case = "over10"
+name = "vadc_1ch"
+meas = "find v(vadc) at=0"
+expect = 3.3002
+rtol = 0.001
+max = 3.6
+
+# From two channels on U10 takes the rest and holds the rail:
+#   2.495 V x (1 + 1.3k / 3.3k) + 2 uA x 1.3k + I x 0.2 ohm x 1.394
+# I = N x (10 - 3.48 - 0.69 V) / 1k less 6.5 mA and 0.8 mA: 4 mA with two channels, 39 mA with eight.
+# 3.6 V is AVDD's recommended maximum (3.9 V absolute). Without U10 the rail went to 6.0 V with two
+# channels and 8.5 V with eight.
+[[measure]]
+case = "over10"
+name = "vadc_2ch"
+meas = "find v(vadc) at=1"
+expect = 3.482
+rtol = 0.002
+max = 3.6
+
+[[measure]]
+case = "over10"
+name = "vadc_8ch"
+meas = "find v(vadc) at=7"
+expect = 3.491
+rtol = 0.002
+max = 3.6
+
+# ---- The worst case for that clamp, all at once: the ADC in standby (no load), VAA 2 % high, U10's
+# VREF at 2.507 V + 34 mV of temperature deviation, 0.5 ohm, and R35 up and R36 down by 0.1 % and
+# 25 ppm/C x 60 C of drift:
+#   2.541 V x (1 + 1.30325k / 3.29175k) + 2.6 mV + 46.5 mA x 0.5 ohm x 1.396 = 3.582 V
+[[case]]
+name = "worst10"
+alter = ["alter vload dc = 300", "alter iavdd dc = 0", "alter iset dc = 102u", "alter vr431 dc = 2.541",
+         "alter vz431 dc = 0.5", "alter r35 = 1303.25", "alter r36 = 3291.75"]
+analysis = ".dc Vnov 0 7 1"
+vectors = ["let ik = (v(r431) - 2.541) / 0.5"]
+
+[[measure]]
+case = "worst10"
+name = "vadc_8ch"
+meas = "find v(vadc) at=7"
+expect = 3.582
+rtol = 0.002
+max = 3.6
+
+# U10's current: under its 100 mA limit, 0.17 W at 3.6 V
+[[measure]]
+case = "worst10"
+name = "clamp_current"
+meas = "find ik at=7"
+expect = 0.047
+rtol = 0.04
+max = 0.1
+
+# ---- In normal use U10 must stay off, or it would load U9: one sinks what the other sources. The
+# limits, all at once: U9's output 2.5 % high (its overall accuracy, -40 to 125 C), R28, R29 and
+# R36 up and R30 and R35 down by their 0.1 %, and U10's VREF at its lowest: 2.483 V - 34 mV of
+# temperature deviation - 2.7 mV/V x 0.94 V of cathode voltage = 2.4465 V.
+#   +3.3VADC = 1.185 V x 1.025 x (1 + 178.679k / 99.9k) = 3.3871 V
+#   REF = (3.3871 V - 2 uA x 1.2987k) x 3.3033k / (3.3033k + 1.2987k) = 2.4294 V
+# 17 mV under VREF at 25 C.
+[[case]]
+name = "clampoff"
+alter = ["alter vfb dc = 1.214625", "alter r28 = 107107", "alter r29 = 71571.5", "alter r30 = 99900",
+         "alter r35 = 1298.7", "alter r36 = 3303.3", "alter vr431 dc = 2.4465"]
+analysis = ".op"
+
+[[measure]]
+case = "clampoff"
+name = "vadc_high"
+expr = "v(vadc)"
+expect = 3.3871
+rtol = 0.001
+
+[[measure]]
+case = "clampoff"
+name = "ref_pin"
+expr = "v(r431)"
+expect = 2.4294
+rtol = 0.001
+max = 2.4465
+
+[[measure]]
+case = "clampoff"
+name = "clamp_current"
+expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+max = 1e-6
+
+# At 85 C, with 25 ppm/C x 60 C more on each resistor: 3.3936 V and 2.4361 V, 10 mV under VREF.
+[[case]]
+name = "clampoff85"
+alter = ["alter vfb dc = 1.214625", "alter r28 = 107268", "alter r29 = 71678.8", "alter r30 = 99750",
+         "alter r35 = 1296.75", "alter r36 = 3308.25", "alter vr431 dc = 2.4465"]
+analysis = ".op"
+
+[[measure]]
+case = "clampoff85"
+name = "vadc_high"
+expr = "v(vadc)"
+expect = 3.3936
+rtol = 0.001
+
+[[measure]]
+case = "clampoff85"
+name = "ref_pin"
+expr = "v(r431)"
+expect = 2.4361
+rtol = 0.001
+max = 2.4465
+
+[[measure]]
+case = "clampoff85"
+name = "clamp_current"
+expr = "(v(r431) - v(vr431) + abs(v(r431) - v(vr431))) / 2 / v(z431)"
+max = 1e-6
+
+# Below its threshold U10 is not quite off: it draws about 0.4 mA close to VREF (typ, SLVS543S
+# Figure 6-4; Imin is 0.7 mA at most), which this model leaves out and U9 supplies easily.
+
+# ---- An unused channel with the README's terminator (the 200 copy): SIG+ and SIG- joined and held at
+# VAA / 2 by 10k and 10k. No difference at the input, so OUT is VMID at any gain and nothing flows
+# into the ADC's input. This ignores the AD8426's bias current and offset, which the model lacks.
+[[case]]
+name = "unused"
+analysis = ".op"
+
+[[measure]]
+case = "unused"
+name = "sig"
+expr = "v(term200)"
+expect = 5.0
+rtol = 0.001
+
+[[measure]]
+case = "unused"
+name = "out"
+expr = "v(out200)"
+expect = 1.6501
+rtol = 0.001
+
+[[measure]]
+case = "unused"
+name = "iain"
+expr = "abs(v(out200) - v(in0p200)) / 1000"
+max = 1e-6
+
+# ---- The same at 5 V excitation: (4.99 - 3.300 - 0.66) / R1 = 1.03 mA a channel. With all eight,
+# 8 x (4.99 - 0.65 - V) / 1k = 6.5 mA + V / 4.6k + V / 73.6k at V = 3.427 V: U10 stays off.
+[[case]]
+name = "over5"
+alter = ["alter rjp12 = 1e12", "alter rjp23 = 1m", "alter rg1 = 422", "alter vload dc = 300"]
+analysis = ".dc Vnov 0 7 1"
+vectors = ["let iain = (v(out0) - v(in0p)) / 1000"]
+
+[[measure]]
+case = "over5"
+name = "iain_1ch"
+meas = "find iain at=0"
+expect = 1.034e-3
+rtol = 0.02
+max = 10e-3
+
+[[measure]]
+case = "over5"
+name = "vadc_8ch"
+meas = "find v(vadc) at=7"
+expect = 3.427
+rtol = 0.002
+max = 3.6

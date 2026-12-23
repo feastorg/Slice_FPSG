@@ -760,10 +760,207 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Reference_Voltage:TL431DBZ"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -2.54 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TL431DBZ"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 0 -4.826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl431.pdf"
+				(at 1.778 -9.144 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Description" "Shunt Regulator, SOT-23"
+				(at 0 -7.112 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode device shunt regulator"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TL431DBZ_0_1"
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 0 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 -0.762) (xy -0.762 0.762) (xy 0.762 0) (xy -0.762 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 -0.762) (xy 0.762 -0.762) (xy 0.762 0.762) (xy 0.762 0.762)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TL431DBZ_1_1"
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.27)
+					(name "REF"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 92.71 67.31)
-		(end 204.47 129.54)
+		(end 232.41 129.54)
 		(stroke
 			(width 0)
 			(type default)
@@ -1354,7 +1551,7 @@
 	)
 	(hierarchical_label "VAA"
 		(shape input)
-		(at 205.74 72.39 0)
+		(at 233.68 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1365,7 +1562,7 @@
 	)
 	(hierarchical_label "GNDA"
 		(shape input)
-		(at 205.74 110.49 0)
+		(at 233.68 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1407,7 +1604,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 25V X7R"
 			(at 106.426 107.442 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1441,6 +1638,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 106.68 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B106K250CT"
+			(at 106.68 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2443257"
 			(at 106.68 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -1488,7 +1707,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u X7R"
+		(property "Value" "10u 25V X7R"
 			(at 192.278 91.186 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1522,6 +1741,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 191.77 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206B106K250CT"
+			(at 191.77 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2443257"
 			(at 191.77 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1569,8 +1810,8 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
-			(at 183.642 101.092 0)
+		(property "Value" "100k 0.1%"
+			(at 184.642 101.092 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1602,6 +1843,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 177.8 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0805BRD07100KL"
+			(at 177.8 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C122537"
 			(at 177.8 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1648,8 +1911,8 @@
 				)
 			)
 		)
-		(property "Value" "10n X7R"
-			(at 111.506 96.52 90)
+		(property "Value" "10n 50V C0G"
+			(at 115.57 102.362 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1681,6 +1944,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 116.84 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 116.84 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C85973"
 			(at 116.84 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -1728,8 +2013,8 @@
 				)
 			)
 		)
-		(property "Value" "107k 1%"
-			(at 183.642 78.232 0)
+		(property "Value" "107k 0.1%"
+			(at 184.642 78.232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1761,6 +2046,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0805BRD07107KL"
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C865130"
 			(at 177.8 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -1830,7 +2137,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "TPS7A4901DGNR"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a49.pdf"
 			(at 160.02 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1843,6 +2150,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 180.34 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS7A4901DGNR"
+			(at 180.34 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C16430"
 			(at 180.34 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1912,13 +2241,13 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10n X7R"
+		(property "Value" "10n 50V C0G"
 			(at 167.64 83.8135 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -1946,6 +2275,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 165.1 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H103JA01D"
+			(at 165.1 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C85973"
 			(at 165.1 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -1993,8 +2344,8 @@
 				)
 			)
 		)
-		(property "Value" "71.5k 1%"
-			(at 183.896 88.646 0)
+		(property "Value" "71.5k 0.1%"
+			(at 184.896 88.646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2036,6 +2387,28 @@
 				)
 			)
 		)
+		(property "MPN" "ARG05BTC7152"
+			(at 177.8 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2684592"
+			(at 177.8 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "96cda4b5-3c2b-478f-a1f1-89591c50e68a")
 		)
@@ -2050,5 +2423,501 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 210.82 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c26ac074-6309-4358-a890-4798bd9e8527")
+		(property "Reference" "R35"
+			(at 212.852 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1.3k 0.1%"
+			(at 212.852 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PTFR0603B1K30P9"
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C351672"
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "02a22aba-93ec-4e17-ae59-a83f090d1334")
+		)
+		(pin "2"
+			(uuid "84655966-d131-4c4a-a317-087fdc890e89")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/ba2695dd-f9d0-4a9f-9d4e-ae711593256f"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 210.82 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2fca468f-f8fa-4645-977f-5a5abc188381")
+		(property "Reference" "R36"
+			(at 212.852 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3.3k 0.1%"
+			(at 212.852 100.33000000000001 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0805BRD073K3L"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C728651"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9cce3f91-46e6-4da1-88a3-f69ce27e7288")
+		)
+		(pin "2"
+			(uuid "c9bb8cf0-9daf-44b7-8c19-a032f60b3f11")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/ba2695dd-f9d0-4a9f-9d4e-ae711593256f"
+					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Reference_Voltage:TL431DBZ")
+		(at 223.52 91.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a7bc7b35-b41b-4bf6-b7d2-13731dbf271e")
+		(property "Reference" "U10"
+			(at 225.552 90.17 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "TL431BIDBZ"
+			(at 225.552 92.71000000000001 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 223.52 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+			(at 223.52 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Shunt Regulator, SOT-23"
+			(at 223.52 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TL431BIDBZR"
+			(at 223.52 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C41283"
+			(at 223.52 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf43233e-c284-4bd7-9254-4656f90c39c7")
+		)
+		(pin "2"
+			(uuid "755d1502-d8a3-44f1-a9b6-fd7a8bc7cb36")
+		)
+		(pin "3"
+			(uuid "5cd67428-49b0-4217-9649-3f2b5823e2ff")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/ba2695dd-f9d0-4a9f-9d4e-ae711593256f"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 205.74 72.39) (xy 210.82 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 0 0 1)
+		)
+		(uuid "507e414d-9709-41d2-b2cf-0680a43d9dba")
+	)
+	(wire
+		(pts
+			(xy 210.82 72.39) (xy 223.52 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 0 0 1)
+		)
+		(uuid "623be911-4d67-4204-9976-b044f31e544d")
+	)
+	(wire
+		(pts
+			(xy 223.52 72.39) (xy 233.68 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 0 0 1)
+		)
+		(uuid "34c04741-26fa-4b81-b5c5-2e0309eec6d9")
+	)
+	(wire
+		(pts
+			(xy 210.82 72.39) (xy 210.82 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 0 0 1)
+		)
+		(uuid "bb407b22-f9b7-4725-875f-4cf19b7e060e")
+	)
+	(wire
+		(pts
+			(xy 223.52 72.39) (xy 223.52 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 194 0 0 1)
+		)
+		(uuid "e777ff05-dc3b-436e-b075-71895d70f5f6")
+	)
+	(wire
+		(pts
+			(xy 210.82 87.63) (xy 210.82 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 160 32 240 1)
+		)
+		(uuid "ca216d6f-cbbc-4d71-87b0-cc5baeeefbc8")
+	)
+	(wire
+		(pts
+			(xy 210.82 91.44) (xy 210.82 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 160 32 240 1)
+		)
+		(uuid "3923ce3e-c14d-4c0d-9d4c-69a4e31b9b49")
+	)
+	(wire
+		(pts
+			(xy 210.82 91.44) (xy 220.98 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 160 32 240 1)
+		)
+		(uuid "eaaf2ba7-6cfa-48a1-9a75-f83b7d23d38b")
+	)
+	(wire
+		(pts
+			(xy 210.82 102.87) (xy 210.82 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 128 77 0 1)
+		)
+		(uuid "87f33683-0d93-4596-b2fe-5d5bdcf4dc31")
+	)
+	(wire
+		(pts
+			(xy 223.52 93.98) (xy 223.52 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 128 77 0 1)
+		)
+		(uuid "fed746ed-94c6-4212-b8a6-581ad38a8a1c")
+	)
+	(wire
+		(pts
+			(xy 205.74 110.49) (xy 210.82 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 128 77 0 1)
+		)
+		(uuid "054f4319-1400-4f4d-beee-b51e0ede8d78")
+	)
+	(wire
+		(pts
+			(xy 210.82 110.49) (xy 223.52 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 128 77 0 1)
+		)
+		(uuid "712a987d-c1e3-4935-a85d-dc6ab9341aea")
+	)
+	(wire
+		(pts
+			(xy 223.52 110.49) (xy 233.68 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 128 77 0 1)
+		)
+		(uuid "2e520583-5787-4343-b6b8-dc1b3443a02f")
+	)
+	(junction
+		(at 210.82 72.39)
+		(diameter 0)
+		(color 194 0 0 1)
+		(uuid "23f2258b-ab54-4197-a995-527de7caec37")
+	)
+	(junction
+		(at 223.52 72.39)
+		(diameter 0)
+		(color 194 0 0 1)
+		(uuid "f2668aa8-96c7-415e-9113-9a038c1618db")
+	)
+	(junction
+		(at 210.82 91.44)
+		(diameter 0)
+		(color 160 32 240 1)
+		(uuid "cd2e75ed-8d86-4a27-9e75-5614f117fc2b")
+	)
+	(junction
+		(at 210.82 110.49)
+		(diameter 0)
+		(color 128 77 0 1)
+		(uuid "4d005f24-44d6-4af6-9885-cfdc070e77d1")
+	)
+	(junction
+		(at 223.52 110.49)
+		(diameter 0)
+		(color 128 77 0 1)
+		(uuid "05c7a2db-05d0-4ac0-a06b-25cf320e0f4e")
+	)
+	(text "+3.3VADC clamp. Each ADC input has a diode to AVDD, and U9 cannot\nsink current. Eight amplifier outputs at VAA = 10 V push 47 mA into\nthis rail through R1-R15 (1k). U10 takes it:\n2.495 V * (1 + R35 / R36) = 3.48 V, 3.58 V at most with tolerances\n(TI SLVS543S). AVDD: 3.6 V recommended, 3.9 V absolute maximum.\nU10 must stay off at U9's 3.30 V +2.5 %: keep R28-R30, R35 and R36 at 0.1 %.\nC39 and C14 (11 uF) keep it stable (SLVS543S Figure 6-18)."
+		(exclude_from_sim no)
+		(at 175.26 119.38 0)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "2311e64d-6136-49bc-84ac-ece22e6fdf7c")
 	)
 )

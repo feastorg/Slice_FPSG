@@ -1,0 +1,8 @@
+* Full bridge, four 350 ohm arms, on the M8 socket's pinout: 1 EXC+, 2 SIG+, 3 EXC-, 4 SIG-.
+* V(load) = 1 is full load: SIG+ - SIG- = sens x excitation (1.8 mV/V by default). Written for this bench.
+.SUBCKT BRIDGE excp sigp excn sign load r=350 sens=1.8m
+BR1 excp sigp I = V(excp, sigp) / ({r} * (1 - {sens} * V(load)))
+BR2 sigp excn I = V(sigp, excn) / ({r} * (1 + {sens} * V(load)))
+BR3 excp sign I = V(excp, sign) / ({r} * (1 + {sens} * V(load)))
+BR4 sign excn I = V(sign, excn) / ({r} * (1 - {sens} * V(load)))
+.ENDS

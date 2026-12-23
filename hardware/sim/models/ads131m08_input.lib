@@ -1,0 +1,15 @@
+* ADS131M08 ANALOG INPUT, ONE CHANNEL, FROM THE DATASHEET (SBAS950B) - NOT A VENDOR MODEL.
+* TI publishes an IBIS model only. This has, at gain 1:
+*   differential input impedance 330 kohm (section 6.5, at fMOD = 4.096 MHz; it scales as 1/fMOD)
+*   a clamp diode from each input to AVDD (section 8.3.1, Figure 8-1). The diode itself is
+*   generic: IS 1e-14, N 1, about 0.7 V at 6 mA
+* It does NOT model: the sampling, the PGA, negative-side clamping (the datasheet has no diode
+*   to AGND), the +/-1.2 V full scale, noise.
+* Pins: AINP AINN AVDD AGND
+.SUBCKT ADS131M08_IN ainp ainn avdd agnd
+Rin ainp ainn 330k
+Dp ainp avdd DCLAMP
+Dn ainn avdd DCLAMP
+Rl ainn agnd 1t
+.MODEL DCLAMP D(IS=1e-14 N=1)
+.ENDS

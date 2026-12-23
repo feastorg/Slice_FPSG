@@ -1,0 +1,18 @@
+* AD8426 INSTRUMENTATION AMPLIFIER, ONE CHANNEL, BEHAVIOURAL - NOT A VENDOR MODEL.
+* Analog Devices' site dropped the connection for both its SPICE model and the datasheet
+* (2026-12-23), so this has only what the schematic's note quotes from the datasheet:
+*   VOUT = G x (V+IN - V-IN) + VREF,  G = 1 + 49.4 kohm / RG
+* built as the usual three-amplifier circuit, 24.7 kohm on each side of RG, so the gain comes
+* from the resistor in the netlist. n1 and n2 are the first stage's outputs.
+* The output clips at the supply rails exactly, the worst case for what follows it.
+* It does NOT model: the real output swing, the input range, the internal-node limits
+*   (datasheet Table 12), bandwidth, offset, bias current, gain error, output current limit.
+* Pins: IN+ IN- RG(+) RG(-) VS+ VS- REF OUT
+.SUBCKT AD8426_BEH inp inn rgp rgn vsp vsn ref out
+Bp b1 0 V = V(inp)
+Vsp b1 rgp DC 0
+Bn rgn 0 V = V(inn)
+Bn1 n1 0 V = V(inp) + 24.7k * I(Vsp)
+Bn2 n2 0 V = V(inn) - 24.7k * I(Vsp)
+Bo out 0 V = min(max(V(n1) - V(n2) + V(ref), V(vsn)), V(vsp))
+.ENDS

@@ -754,7 +754,7 @@
 		)
 		(uuid "690fc728-8f6c-4493-a1a4-141f75188eb1")
 	)
-	(text "AD8426 transfer func.: 	VOUT = G * (VIN+ - VIN-) + VREF\nwhere: 					G = 1 + (49.4 kΩ / RG)\nwhich rearranges to: 	RG = 49.4 kΩ / (G - 1)\n\nDatasheet Table 11. Gains Achieved Using 1% Resistors\n\n|  1% Standard Table Value of RG  |    Calculated Gain     |\n---------------------------------------\n| 49.9 kΩ					| 1.990				|\n| 12.4 kΩ					| 4.984				|\n| 5.49 kΩ					| 9.998				|\n| 2.61 kΩ					| 19.93				|\n| 1.00 kΩ					| 50.40				|\n| 499 Ω						| 100.0				|\n| 249 Ω						| 199.4				|\n| 100 Ω						| 495.0				|\n| 49.9 Ω					| 991.0				|\n* AD8426 defaults to G = 1 without a gain resistor. \nTo determine total gain accuracy, include RG's tolerance \nand drift. Without RG, gain error and drift are minimal.\n"
+	(text "AD8426 transfer func.: 	VOUT = G * (VIN+ - VIN-) + VREF\nwhere: 					G = 1 + (49.4 kΩ / RG)\nwhich rearranges to: 	RG = 49.4 kΩ / (G - 1)\n\nDatasheet Table 11. Gains Achieved Using 1% Resistors\n\n|  1% Standard Table Value of RG  |    Calculated Gain     |\n---------------------------------------\n| 49.9 kΩ					| 1.990				|\n| 12.4 kΩ					| 4.984				|\n| 5.49 kΩ					| 9.998				|\n| 2.61 kΩ					| 19.93				|\n| 1.00 kΩ					| 50.40				|\n| 499 Ω						| 100.0				|\n| 249 Ω						| 199.4				|\n| 100 Ω						| 495.0				|\n| 49.9 Ω					| 991.0				|\n* AD8426 defaults to G = 1 without a gain resistor. \nTo determine total gain accuracy, include RG's tolerance \nand drift. Without RG, gain error and drift are minimal.\nRg1-Rg8 are not fitted (DNP): choose one per bridge.\nFor 1.8 mV/V at full load: 845 Ω at 10 V excitation\n(G = 59.5), 422 Ω at 5 V (G = 118).\n"
 		(exclude_from_sim no)
 		(at 125.222 121.666 0)
 		(effects
@@ -1523,8 +1523,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
-			(at 88.9 97.7899 0)
+		(property "Value" "1u 25V X7R"
+			(at 87.63 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1557,6 +1557,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 92.71 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCC0603X7R105K250CT"
+			(at 92.71 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C380328"
 			(at 92.71 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -1603,7 +1625,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6ee25da6-6413-40c1-9b3c-2c28cf1ded51")
 		(property "Reference" "Rg5"
 			(at 107.95 80.264 90)
@@ -1615,7 +1637,7 @@
 				)
 			)
 		)
-		(property "Value" "-"
+		(property "Value" "fit per bridge"
 			(at 107.95 82.804 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1706,7 +1728,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8426BCPZ-WP"
+		(property "Value" "AD8426BCPZ-R7"
 			(at 147.32 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1728,7 +1750,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "AD8426BCPZ-WP"
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/AD8426.pdf"
 			(at 127 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -1741,6 +1763,28 @@
 			)
 		)
 		(property "Description" ""
+			(at 127 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AD8426BCPZ-R7"
+			(at 127 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "hand"
 			(at 127 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -1830,7 +1874,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "858b40fc-5d58-4e4c-97f2-c3d2fbec8b4b")
 		(property "Reference" "Rg6"
 			(at 181.61 102.616 90)
@@ -1842,8 +1886,8 @@
 				)
 			)
 		)
-		(property "Value" "-"
-			(at 181.61 100.076 90)
+		(property "Value" "fit per bridge"
+			(at 182.88 100.076 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1924,25 +1968,25 @@
 		(dnp no)
 		(uuid "bc14e416-7760-4a96-a593-47a7ffd4ef24")
 		(property "Reference" "C26"
-			(at 210.82 86.36 0)
+			(at 205.74 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "1u"
-			(at 210.82 88.9 0)
+		(property "Value" "1u 25V X7R"
+			(at 205.74 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
@@ -1968,6 +2012,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 208.28 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TCC0603X7R105K250CT"
+			(at 208.28 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C380328"
 			(at 208.28 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2027,7 +2093,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 25V X5R"
 			(at 220.218 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2061,6 +2127,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 217.17 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 217.17 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 217.17 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2121,15 +2209,15 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
-			(at 101.6 97.7899 0)
+		(property "Value" "10u 25V X5R"
+			(at 107.442 93.345 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
@@ -2155,6 +2243,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 105.41 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A106MA8NRNC"
+			(at 105.41 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 105.41 96.52 0)
 			(hide yes)
 			(show_name no)

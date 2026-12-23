@@ -74,19 +74,60 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice /
   Full-Bridge / Strain Gauge / SLC_FPSG / G3 r3 12-2026".
-- Tested: no bench records.
-- Known issues:
-  [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (SPICE check of
-  the front end).
+- Assembly: solder by hand J1-J10, D1, the Nucleo (U2) and U3-U7. The
+  AD8426s (U4-U7, AD8426BCPZ-R7) are bought separately: JLC had 20 in stock
+  on 2026-12-23, and a board takes 4.
+  Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.
+  Snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits in front of D1.
+- Tested: no bench records. One channel is checked in simulation (see
+  [Use](#use)).
+- Known issues: [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (the
+  AD8426's output swing, its internal-node limits and its output with open
+  inputs are not checked against its datasheet yet; do not order the board
+  before that).
 
 ## Use
 
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
-  [architecture page](docs/architecture.md) has the table.
+  [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
+  845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.
 - JP6 sets the excitation: 1–2 bridged (the default) gives 10 V; cut it
   and bridge 2–3 for 5 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the
   STM32 through them.
+
+The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω
+bridge of 1.8 mV/V at ± full load:
+
+| Excitation | Rg | Gain | Amplifier output | At the ADC (±1.2 V range) |
+| --- | --- | --- | --- | --- |
+| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | ±1.064 V |
+| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | ±1.054 V |
+
+The filter's corner is 8.0 kHz, and the ADC's 330 kΩ input lowers the gain
+by 0.6 %. The amplifier model has ideal gain and does not cover the
+AD8426's own output and internal-node limits. Run
+`python3 hardware/sim/check.py` from the repo root with `kicad-cli` and
+`ngspice` on PATH.
+
+A broken or overloaded bridge can drive its amplifier's output to the
+excitation voltage. The ADC's input diodes then feed current into its 3.3 V
+supply. U10 keeps that supply at or below 3.6 V: by calculation 3.49 V with
+all eight outputs at 10 V, and 3.58 V with every tolerance at its limit.
+Each input's current stays under its 10 mA limit: 6 mA at 10 V excitation,
+1.0 mA at 5 V. In that fault the input pin still sits about 0.7 V above the
+supply, over the ADC's limit of 0.3 V (SBAS950B §6.1), so do not leave a
+faulty bridge connected at either excitation.
+
+Do not leave a socket open either. Nothing on the board biases the
+amplifier's inputs, so with no bridge its output is undefined and may sit at
+the excitation voltage. On an unused channel, plug in a terminator: join
+SIG+ (pin 2) and SIG− (pin 4), with 10 kΩ from them to EXC+ (pin 1) and
+10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
+AD8426's bias current and offset. Switching the channel off in the ADC
+(CHn_EN) stops its conversions, not the current into its pin.
+
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)

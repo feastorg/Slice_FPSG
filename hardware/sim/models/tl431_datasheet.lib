@@ -1,0 +1,12 @@
+* TL431B SHUNT REGULATOR FROM THE DATASHEET (TI SLVS543S, TL431BI) - NOT A VENDOR MODEL.
+* Cathode current = (V(REF) - VREF) / ZKA above VREF, none below it.
+*   VREF 2.495 V (2.483 to 2.507 at 25 C; 34 mV max deviation over -40 to 85 C), ZKA 0.2 ohm typ
+*   and 0.5 ohm max (1 to 100 mA), REF input current 2 uA typ
+* VREF and ZKA come in as voltages on two extra nodes (vr, and z at 1 V per ohm), so a case can set them.
+* It does NOT model: the few hundred microamps drawn just below VREF (Imin is 0.4 mA typ), the
+*   change of VREF with cathode voltage (-2.7 mV/V max), dynamics and stability, the 100 mA limit.
+* Pins: K REF A, then vr z
+.SUBCKT TL431_DS k ref a vr z
+Bk k a I = max(V(ref, a) - V(vr), 0) / V(z)
+Iref ref a DC 2u
+.ENDS

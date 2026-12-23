@@ -17,6 +17,11 @@ description: "Hardware and firmware revision history."
   excitation returns on GNDPWR (#4).
 - RST_ADC on D0 (PA10) and DRDY on D1 (PA9): no Nucleo solder-bridge
   change (#12).
+- U10 (TL431B) with R35 and R36 clamps +3.3VADC at 3.48 V, so overloaded
+  channels cannot lift the ADC's supply past 3.6 V at 10 V excitation.
+  R28-R30, R35 and R36 are 0.1 %, to keep U10 off in normal use.
+- C5, C6, C8-C12 and C42 (the ADC input filters) are C0G, as the ADS131M08
+  datasheet asks. Every fitted part has a part number.
 
 ### v0.2.0
 - The ADC inputs and supply are inside the ADS131M08's range: VMID is

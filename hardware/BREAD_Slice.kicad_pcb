@@ -22319,7 +22319,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22332,7 +22332,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26318,7 +26318,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26331,7 +26331,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35124,7 +35124,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B106K250CT"
+		(property "MPN" "CC1206KKX7R8BB106"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35137,7 +35137,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2443257"
+		(property "LCSC" "C70462"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

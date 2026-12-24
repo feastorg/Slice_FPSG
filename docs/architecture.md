@@ -78,9 +78,9 @@ At each socket 100 MΩ pulls SIG− to VAA and 100 MΩ pulls SIG+ to GNDA. With 
 they carry 50 nA each at 10 V, which its 175 Ω per side turns into −17.5 µV: a constant zero
 shift of 0.1 % of 18 mV, and the same share at 5 V. Leakage across the board or in the ESD
 parts matters no more than that: it also sees 175 Ω, and 10 % more of these 50 nA is 1.8 µV. So
-the inputs need no guard ring. With the plug pulled, the inputs open, the amplifier's output
-goes to 0 V and the ADC's pin stays inside its limits. The other way round the output would go
-to VAA and put the pin 0.7 V above AVDD, as in the overload above.
+the inputs need no guard ring. With the plug pulled the amplifier's output goes to 0 V, for a
+bias current under 50 nA at 5 V excitation or 100 nA at 10 V (not checked for the AD8426 yet, #7),
+and the ADC's pin stays inside its limits. The other way round the output would go to VAA and put the pin 0.7 V above AVDD, as in the overload above.
 
 The TL431B should be stable here, because +3.3VADC carries 11 µF (C39 and
 C14): in SLVS543S Figure 6-18 the unstable region ends near 6 µF at 2.5 V
@@ -108,8 +108,9 @@ current, the VMID divider) cross NT2.
 
 The Nucleo's USB end is at the bottom edge, so its SPI pins lie next to the ADC. From the Nucleo
 to the ADC, MISO is 38 mm, MOSI 40 mm, SCK 56 mm and the clock 47 mm long. The clock runs on the
-front over GNDD (In1). Its only neighbour is the chip select, 2.0 mm away and about ten times the
-distance to the plane: by the usual 1 / (1 + (s/h)²) estimate the coupling is about 1 %, or
+front over GNDD (In1). At the ADC's pins MOSI comes within 0.6 mm of it,
+for a few millimetres. Along its run the nearest line is the chip select, 2.0 mm away centre
+to centre, about ten times the distance to the plane: by the usual 1 / (1 + (s/h)²) estimate the coupling is about 1 %, or
 33 mV on a 3.3 V edge. SCK, MOSI and MISO run on the back over +3V3 (In2), with both inner planes
 between them and the clock where they cross. C46 joins +3V3 and GNDD beside the point where they
 change layer. None of these lines passes the ADC or enters the analog side.

@@ -47,7 +47,7 @@ the 1914A uses a breakout harness, one plug per channel.
 | J8 | 6 | 110 mm |
 | J9 | 7 | 125 mm |
 
-The board marks them `CH0` to `CH7`.
+The board marks them `J2 CH0` to `J9 CH7`.
 
 **The sockets take a static discharge, not a wrong supply.** Never put an outside voltage on
 EXC or SIG. Each SIG pin has an ESD part (D10-D17, ESD2CAN24) that starts to conduct at 25.5 V
@@ -134,7 +134,10 @@ shunt resistor before use.
 
 A pulled plug, or a socket left open, does show: 100 MΩ resistors (R43-R58) pull SIG− to VAA and
 SIG+ to GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. By calculation
-this holds for an amplifier bias current of up to about 50 nA; the AD8426's is not checked yet (#7).
+this holds for a bias current of up to 50 nA at 5 V excitation and 100 nA at 10 V. One broken
+signal wire shows as well, but its limit is half of that: 25 nA at 5 V, 50 nA at 10 V. Above it
+the output can go to the excitation voltage instead, which overstresses the ADC's pin. The
+AD8426's bias current is not checked yet (#7).
 Firmware must treat a reading beyond ±1.15 V at the ADC as "no valid signal", not as a load.
 
 The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω
@@ -160,10 +163,11 @@ Each input's current stays under its 10 mA limit: 6 mA at 10 V excitation,
 supply, over the ADC's limit of 0.3 V (SBAS950B §6.1), so do not leave a
 faulty bridge connected at either excitation.
 
-A socket may stay open: the 100 MΩ resistors then hold the amplifier's output at 0 V, inside
-the ADC's limits. To make an unused channel read zero instead, plug in a terminator: join
-SIG+ (pin 2) and SIG− (pin 4), with 10 kΩ from them to EXC+ (pin 1) and
-10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
+A socket may stay open once the AD8426's bias current is known to stay under 50 nA at 5 V
+excitation or 100 nA at 10 V (#7): the 100 MΩ resistors then hold the amplifier's output at
+0 V, inside the ADC's limits. **Until then, plug a terminator into every unused socket.** The
+terminator makes the channel read zero: join SIG+ (pin 2) and SIG− (pin 4), with
+10 kΩ from them to EXC+ (pin 1) and 10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
 AD8426's bias current and offset.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop

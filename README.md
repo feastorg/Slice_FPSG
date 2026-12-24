@@ -22,7 +22,8 @@ The eight bridge sockets J2–J9 are Amphenol LTW M8S-04PFFR-SF8001: M8
 A-coded, 4-pin female, right-angle, with a metal shield and ground strap.
 binder 86 6618 1121 00004 (series 718) has the same hole layout; check its
 shield legs against the footprint's slots before fitting it. The sockets sit
-on the front edge at 15.0 mm pitch, channel 0 nearest the USB edge, and
+on the front edge at 15.0 mm pitch, channel 0 nearest the bottom edge, the one
+with the status LED (D1), and
 reach 9.7 mm past it through notches in the front panel. A sensor plugs in
 with a shielded M8 A-coded 4-pin male cable; a multi-channel sensor such as
 the 1914A uses a breakout harness, one plug per channel.
@@ -35,7 +36,7 @@ the 1914A uses a breakout harness, one plug per channel.
 | 4 | SIG− | LCn_SIG− |
 | shell, both ground-strap legs | shield | GNDA |
 
-| Ref | Channel (ADC input) | Distance from the USB edge |
+| Ref | Channel (ADC input) | Distance from the bottom edge |
 | --- | --- | --- |
 | J2 | 0 | 20 mm |
 | J3 | 1 | 35 mm |
@@ -89,6 +90,8 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 ## Use
 
+- Program the Nucleo with the case open: its USB socket faces into the board, not
+  the bottom edge, and the case has no opening there.
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
   [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
   845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.

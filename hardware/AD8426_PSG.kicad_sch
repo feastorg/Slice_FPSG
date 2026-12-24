@@ -165,6 +165,286 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Power_Protection:NUP2105L"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 5.715 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "NUP2105L"
+				(at 5.715 0.635 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.715 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+				(at 3.175 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "can esd protection suppression transient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "NUP2105L_0_0"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "NUP2105L_0_1"
+				(rectangle
+					(start -4.445 2.54)
+					(end 4.445 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 1.27) (xy -3.175 0.635) (xy -1.905 0.635) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 2.54) (xy -2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0.635) (xy -2.54 -1.27) (xy 2.54 -1.27) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0.635) (xy -1.905 -0.635) (xy -3.175 -0.635) (xy -2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 0.635) (xy -3.175 1.905) (xy -1.905 1.905) (xy -2.54 0.635) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.905 0.635) (xy 2.54 0.635) (xy 3.175 0.635) (xy 3.81 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.635) (xy 1.905 -0.635) (xy 3.175 -0.635) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.635) (xy 3.175 1.905) (xy 1.905 1.905) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "NUP2105L_1_1"
+				(pin passive line
+					(at -2.54 5.08 270)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1499,6 +1779,1013 @@
 			(justify right)
 		)
 		(uuid "e51ffb3e-fade-4b10-809e-ed20dcab97e8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e9ef068c-9f2b-4600-b22e-ebe11b4c4cd0")
+		(property "Reference" "R43"
+			(at 238.76 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100M"
+			(at 238.76 85.08999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 237.998 83.82 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 236.22 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1006T5E"
+			(at 236.22 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C169373"
+			(at 236.22 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8eaf965f-4860-4ec7-bddf-0e0766b81735")
+		)
+		(pin "1"
+			(uuid "39f1a4a9-e46d-47e9-833c-b8344d1594b9")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "R43")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "R47")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "R51")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "R55")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "VAA"
+		(shape input)
+		(at 236.22 77.46999999999998 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "01a4a6e9-2097-49ad-ad6b-46cab9b823ca")
+	)
+	(wire
+		(pts
+			(xy 236.22 77.47) (xy 236.22 80.00999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2368634-22e8-4ef7-9b0c-6023187f3304")
+	)
+	(wire
+		(pts
+			(xy 236.22 87.63) (xy 236.22 90.16999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11d37ccd-0578-4bb7-8119-70b5aa083dd0")
+	)
+	(label "IN1-"
+		(at 236.22 90.16999999999999 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0357aaa4-b140-41c4-94d3-f0d47c71fb48")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 251.46 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "77e19de2-9804-455d-88f0-0b8aae92247e")
+		(property "Reference" "R44"
+			(at 254.0 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100M"
+			(at 254.0 85.08999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 253.238 83.82 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 251.46 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1006T5E"
+			(at 251.46 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C169373"
+			(at 251.46 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8a5a3575-23ce-46a1-8e00-ecdaed46f4c5")
+		)
+		(pin "1"
+			(uuid "ebc9c4a0-0d8a-4a63-a9dc-b2ec1f730470")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "R44")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "R48")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "R52")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "R56")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN1+"
+		(at 251.46 77.47 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3698835f-bc8f-4281-843d-eed332e07891")
+	)
+	(wire
+		(pts
+			(xy 251.46 77.47) (xy 251.46 80.00999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e98437f8-31f5-4abf-a1c3-779c95e72e19")
+	)
+	(wire
+		(pts
+			(xy 251.46 87.63) (xy 251.46 90.16999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14c5082d-71df-4551-8171-31504f1db845")
+	)
+	(hierarchical_label "GNDA"
+		(shape input)
+		(at 251.46 90.16999999999999 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e92c3558-2332-466b-9847-091544cce86a")
+	)
+	(symbol
+		(lib_id "Power_Protection:NUP2105L")
+		(at 270.51 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "183d9171-87af-400e-a03f-125fbd17bdde")
+		(property "Reference" "D10"
+			(at 276.86 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ESD2CAN24-Q1"
+			(at 276.86 85.08999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 273.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf"
+			(at 273.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 273.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 270.51 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD2CAN24DBZRQ1"
+			(at 270.51 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5736151"
+			(at 270.51 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3e14429-bc68-452a-95b6-fe063f75ed8c")
+		)
+		(pin "2"
+			(uuid "ba9fe2df-3078-441b-a445-ebab54a6c06d")
+		)
+		(pin "3"
+			(uuid "5e106956-25db-462e-822c-543378c8095f")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "D10")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "D12")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "D14")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "D16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 270.51 88.89999999999999) (xy 270.51 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdc535b5-6cc3-4537-bae0-fe32e45f6055")
+	)
+	(hierarchical_label "GNDA"
+		(shape input)
+		(at 270.51 91.44 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "80bdc49c-c5eb-4727-bc61-710b1b45186c")
+	)
+	(wire
+		(pts
+			(xy 267.97 78.74) (xy 267.97 76.19999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b4dd9db-333a-4964-8384-123a5c8a5e76")
+	)
+	(label "IN1-"
+		(at 267.97 76.19999999999999 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0f0693c-b1fa-4609-9148-b95cdeb4fb22")
+	)
+	(wire
+		(pts
+			(xy 273.05 78.74) (xy 273.05 76.19999999999999)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b84923f5-45fb-4dea-93aa-974dbea6289b")
+	)
+	(label "IN1+"
+		(at 273.05 76.19999999999999 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "189b6a08-e337-44c9-9317-ed3820e9fa7c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23ead2bd-d8a2-48ea-9ae8-93d86e84521b")
+		(property "Reference" "R45"
+			(at 238.76 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100M"
+			(at 238.76 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 237.998 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 236.22 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1006T5E"
+			(at 236.22 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C169373"
+			(at 236.22 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a0823b3f-ab1e-4a52-81c6-6e2809a3da34")
+		)
+		(pin "1"
+			(uuid "70b4fab5-3975-4834-9837-28be3a501ed3")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "R45")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "R49")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "R53")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "R57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "VAA"
+		(shape input)
+		(at 236.22 115.57 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6edbc070-23c8-413e-8843-3eedc8c74598")
+	)
+	(wire
+		(pts
+			(xy 236.22 115.57000000000001) (xy 236.22 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d4eba8e-74eb-4b7e-b86a-84a5249ea64a")
+	)
+	(wire
+		(pts
+			(xy 236.22 125.73) (xy 236.22 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "850d000f-48b9-4c07-8950-5b02a5541b76")
+	)
+	(label "IN2-"
+		(at 236.22 128.27 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "863fa734-69eb-4c24-afb3-09ee4fbff3c0")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 251.46 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "669574a0-16a8-49f6-b513-2d704a2859ea")
+		(property "Reference" "R46"
+			(at 254.0 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100M"
+			(at 254.0 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 253.238 121.92 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 251.46 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1006T5E"
+			(at 251.46 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C169373"
+			(at 251.46 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "7a27f21e-8b5c-487b-94f4-5ff3fadf23ba")
+		)
+		(pin "1"
+			(uuid "b3f0a56a-56bf-4517-b1c3-5ad06af08583")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "R46")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "R50")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "R54")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "R58")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "IN2+"
+		(at 251.46 115.57000000000001 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d6417b62-c3a2-4ec2-ab9c-928e617ec1ed")
+	)
+	(wire
+		(pts
+			(xy 251.46 115.57000000000001) (xy 251.46 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d16dc8d-8476-46a7-bd00-e3e2ef53ddea")
+	)
+	(wire
+		(pts
+			(xy 251.46 125.73) (xy 251.46 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8063fed6-e166-40e4-b1a2-dae275e9fc05")
+	)
+	(hierarchical_label "GNDA"
+		(shape input)
+		(at 251.46 128.27 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "213b8fd3-57ee-4de6-85e2-ad0dd76d4f0c")
+	)
+	(symbol
+		(lib_id "Power_Protection:NUP2105L")
+		(at 270.51 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8b1b0818-ee36-4316-9e93-fecdf8f0e1bb")
+		(property "Reference" "D11"
+			(at 276.86 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ESD2CAN24-Q1"
+			(at 276.86 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 273.05 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf"
+			(at 273.05 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 273.05 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 270.51 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESD2CAN24DBZRQ1"
+			(at 270.51 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5736151"
+			(at 270.51 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c565a02-513e-4104-b7c6-b6ae0f083853")
+		)
+		(pin "2"
+			(uuid "1be8ee90-671b-47db-8a2b-37e1111936d6")
+		)
+		(pin "3"
+			(uuid "d1600893-be0b-4eb0-a7ae-c5dd3ac14976")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a83c9d89-e357-4154-b822-20364cfcbb55"
+					(reference "D11")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/f9d511ac-c64f-419a-8aa5-fc4e0d2db040"
+					(reference "D13")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/3c33af0a-0acf-464f-861c-4f5bdfe2369c"
+					(reference "D15")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fc1b9b2a-6a1c-44f1-a543-ca83aebc2df0"
+					(reference "D17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 270.51 127.0) (xy 270.51 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99e9133e-6eb0-47bb-9f9f-ae1266efe0ad")
+	)
+	(hierarchical_label "GNDA"
+		(shape input)
+		(at 270.51 129.54 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "42faaa4d-c3f7-4180-8c6e-1c745e6722be")
+	)
+	(wire
+		(pts
+			(xy 267.97 116.84) (xy 267.97 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "583da35b-6ce3-4520-8067-f5bdbba2388a")
+	)
+	(label "IN2-"
+		(at 267.97 114.3 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "df625157-c1bb-4f62-a720-61c19a5b78eb")
+	)
+	(wire
+		(pts
+			(xy 273.05 116.84) (xy 273.05 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6bd21017-39a8-44d3-bbf3-7e4c4dd6bb0a")
+	)
+	(label "IN2+"
+		(at 273.05 114.3 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa542a0f-1be6-48f8-91ee-561089e36b82")
+	)
+	(text "At each socket. With the plug pulled the 100M\nput SIG- at VAA and SIG+ at GNDA: OUT goes to\n0 V, which the ADC takes. The other way round\nOUT would go to VAA. They add about -17 uV at\n10 V, constant (0.1 % of 18 mV). ESD parts: 24 V,\n50 nA at most: 9 uV at most across 175 ohm."
+		(exclude_from_sim no)
+		(at 224.79 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "15fc1a84-926c-493f-a836-57d36aabfb4b")
 	)
 	(symbol
 		(lib_id "Device:C")

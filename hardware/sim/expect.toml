@@ -10,10 +10,12 @@
 # Bridge at 1.8 mV/V: Vd = 18 mV at 10 V, 8.982 mV at 4.99 V.
 # AD8426: G = 1 + 49.4k / Rg (the schematic's note): 845 ohm 59.462; no Rg 1; and for the
 # doubled gain docs/architecture.md asks for at 5 V, 422 ohm (E96) 118.06.
-#   OUT0 = VMID + G x Vd: 1.6501 +/- 1.0703 V at 10 V, 1.6501 +/- 1.0604 V at 4.99 V
+# The 100M resistors at the socket (R43 SIG- to VAA, R44 SIG+ to GNDA) carry VAA / 2 / 100M each into
+# the bridge's 175 ohm per side: -17.5 uV at 10 V, -8.7 uV at 4.99 V, so OUT0 sits 1.0 mV lower.
+#   OUT0 = VMID + G x Vd: 1.6491 +/- 1.0703 V at 10 V, 1.6491 +/- 1.0604 V at 4.99 V
 # ADC: AIN0P - AIN0N = (OUT0 - VMID) x 330k / (330k + R1 + R2) = x 0.99398, a gain error of -0.60 %
 # at fMOD = 4.096 MHz (Zin is a typical figure, and scales as 1 / fMOD).
-#   +/-1.0639 V and +/-1.0540 V of the ADC's +/-1.2 V: 89 % and 88 % of full scale
+#   +/-1.0639 V and +/-1.0540 V, both 1.0 mV lower, of the ADC's +/-1.2 V: 89 % and 88 % of full scale
 #
 # The amplifier, reference buffer and regulators are ideal (heads of the models and the bench), so
 # the limits are tight: they check the board's values, not the parts' accuracy.
@@ -25,7 +27,7 @@
 # bridge output reads positive.
 
 mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5",
-           "R35", "R36", "R201=R1", "R202=R2"]
+           "R35", "R36", "R201=R1", "R202=R2", "R43", "R44", "R343=R43", "R344=R44", "R301=R1", "R302=R2"]
 # Left open on the board: only the nets are compared
 wiring = ["Rg1"]
 
@@ -92,7 +94,7 @@ rtol = 0.001
 case = "exc10"
 name = "out_pos"
 meas = "find v(out0) at=1"
-expect = 2.7204
+expect = 2.7194
 rtol = 0.001
 max = 2.850
 
@@ -100,7 +102,7 @@ max = 2.850
 case = "exc10"
 name = "out_neg"
 meas = "find v(out0) at=-1"
-expect = 0.5798
+expect = 0.5788
 rtol = 0.002
 min = 0.450
 
@@ -109,14 +111,14 @@ min = 0.450
 case = "exc10"
 name = "ain_pos"
 meas = "find ain at=1"
-expect = 1.06386
+expect = 1.06282
 rtol = 0.001
 
 [[measure]]
 case = "exc10"
 name = "ain_neg"
 meas = "find ain at=-1"
-expect = -1.06386
+expect = -1.06489
 rtol = 0.001
 
 # First-stage outputs: VAA / 2 +/- G x Vd / 2 = 5 +/- 0.535 V, 4.46 V from either rail
@@ -166,7 +168,7 @@ rtol = 0.001
 case = "exc5"
 name = "out_pos"
 meas = "find v(out0) at=1"
-expect = 2.7105
+expect = 2.7095
 rtol = 0.001
 max = 2.850
 
@@ -174,7 +176,7 @@ max = 2.850
 case = "exc5"
 name = "out_neg"
 meas = "find v(out0) at=-1"
-expect = 0.5897
+expect = 0.5887
 rtol = 0.002
 min = 0.450
 
@@ -182,7 +184,7 @@ min = 0.450
 case = "exc5"
 name = "ain_pos"
 meas = "find ain at=1"
-expect = 1.05404
+expect = 1.05302
 rtol = 0.001
 
 # First-stage outputs: 2.495 +/- 0.530 V, 1.96 V from either rail
@@ -456,3 +458,31 @@ meas = "find v(vadc) at=7"
 expect = 3.427
 rtol = 0.002
 max = 3.6
+
+# ---- A socket with nothing plugged in (the 300 copy): R344 holds SIG+ at GNDA and R343 SIG- at VAA, so
+# OUT clips at 0 V and the reading at -1.64 V, beyond the ADC's -1.2 V. The ADC's pin stays inside its
+# limits. The other way round OUT would go to VAA, and the pin 0.7 V above AVDD (case over10).
+# The model has no bias current: at 100M each nA moves an open input by 0.1 V.
+[[case]]
+name = "open"
+analysis = ".op"
+
+[[measure]]
+case = "open"
+name = "out"
+expr = "v(out300)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open"
+name = "pin"
+expr = "v(in0p300)"
+min = -0.3
+max = 3.3
+
+[[measure]]
+case = "open"
+name = "ain"
+expr = "v(in0p300) - v(in0n300)"
+max = -1.2

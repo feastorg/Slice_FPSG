@@ -47,6 +47,18 @@ the 1914A uses a breakout harness, one plug per channel.
 | J8 | 6 | 110 mm |
 | J9 | 7 | 125 mm |
 
+The board marks them `CH0` to `CH7`.
+
+**The sockets take a static discharge, not a wrong supply.** Never put an outside voltage on
+EXC or SIG. Each SIG pin has an ESD part (D10-D17, ESD2CAN24) that starts to conduct at 25.5 V
+and holds a surge at about 37 V, so it does not stop 24 V. On EXC+, 24 V raises VAA, and each amplifier
+then drives about 20 mA into the ADC, over its 10 mA limit. On SIG, whether the AD8426 takes
+24 V is not checked yet ([#7](https://github.com/feastorg/Slice_FPSG/issues/7)). The inputs
+have no RF filter: keep the cables shielded and away from motors and radios.
+
+**Take at most 400 mA from all EXC pins together at 10 V, and 200 mA at 5 V.** Eight 350 Ω
+bridges take 229 mA at 10 V. A short on one socket's EXC pins stops all eight channels.
+
 J10 is a microSD socket on the Nucleo's SPI bus: Molex 47219-2001, with
 Würth 693072010801 as the alternate, which fits the same footprint. Both
 are hinge-type, so the card can only be changed with the slice pulled.
@@ -56,7 +68,7 @@ are hinge-type, so the card can only be changed with the slice pulled.
 | Pin | Net | Purpose |
 | --- | --- | --- |
 | D2 (PA12) | ESTOP_MCU | E-stop input, LOW = stop. R31 (33k) and R34 (68k) divide the bus line for the 3.3 V MCU: 2.90 V at 4.3 V, 3.37 V at 5 V |
-| D3 (PB0) | INT | Bus interrupt |
+| D3 (PB0) | INT | Bus interrupt, through U12: drive it open-drain |
 | D6 (PB1) | ADC_CS | ADC chip select |
 | D0 (PA10) | RST_ADC | ADC SYNC/RESET |
 | D1 (PA9) | DRDY | ADC data ready |
@@ -66,10 +78,14 @@ are hinge-type, so the card can only be changed with the slice pulled.
 | A0 (PA0) | VMID_SENS | VMID |
 | A1 (PA1) | VADC_SENS | +3.3VADC, buffered by U3B |
 | A2 (PA3) | EXC_SENS | VAA × 10k / 40.1k (2.49 V at 10 V) |
-| A3 (PA4) | SYNC | Bus sync |
-| A4 (PA5) | I2C_DAT | Bus I²C data; the Nucleo's SB18 joins it to PB7 (I2C1_SDA), so keep PA5 a floating input |
-| A5 (PA6) | I2C_CLK | Bus I²C clock; the Nucleo's SB16 joins it to PB6 (I2C1_SCL), so keep PA6 a floating input |
+| A3 (PA4) | SYNC | Bus sync, through U12: an input |
+| A4 (PA5) | I2C_DAT | Bus I²C data, through U11; the Nucleo's SB18 joins it to PB7 (I2C1_SDA), so keep PA5 a floating input |
+| A5 (PA6) | I2C_CLK | Bus I²C clock, through U11; the Nucleo's SB16 joins it to PB6 (I2C1_SCL), so keep PA6 a floating input |
 | A6 (PA7) | LED | WS2812B status LED (D1) data |
+
+U11 and U12 (PCA9306) shift SDA, SCL, INT and SYNC between the 5 V bus and the Nucleo's 3.3 V.
+PA4 and PA5 take 4.0 V at most (DS11451, table 18). R38, R39, R41 and R42 (10k) pull the 3.3 V
+side up. The bus side has no pull-ups here.
 
 ## Status
 
@@ -90,23 +106,44 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 ## Use
 
-- Program the Nucleo with the case open: its USB socket faces into the board, not
-  the bottom edge, and the case has no opening there.
+- The Nucleo's USB socket faces the board's bottom edge, 0.45 mm inside it. The silkscreen
+  marks that end (`USB`) and both pin 1s (`CN3-1`, `CN4-1`): the other way round, the supplies
+  land on signal pins. The printed case has no opening for this socket yet, so use USB with the case open.
+- **Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the +5V rail and,
+  through U1, the bus +12V at about 4 V, and with it every Slice on the Loaf. Power the Loaf
+  first, or take this Slice off it.
+- Without USB the Nucleo stays in reset on the slice's 5 V until its solder bridge SB9 is
+  removed (UM1956, 7.4.2). Remove it.
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
   [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
   845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.
 - JP6 sets the excitation: 1–2 bridged (the default) gives 10 V; cut it
-  and bridge 2–3 for 5 V.
+  and bridge 2–3 for 5 V. **Change it only with the power off:** with JP6 open, VAA rises to
+  about 11.6 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the
   STM32 through them.
+- For absolute values, calibrate each channel with a known load. The gain follows Rg's
+  tolerance, and the 100 MΩ resistors at the sockets shift the zero by about −17 µV at 10 V, or
+  0.1 % of 18 mV.
+
+### Is the sensor connected?
+
+**A reading near zero does not prove that the sensor is connected.** An open EXC wire, or
+signal wires shorted together, read as zero load. Check each channel with a known load or a
+shunt resistor before use.
+
+A pulled plug, or a socket left open, does show: 100 MΩ resistors (R43-R58) pull SIG− to VAA and
+SIG+ to GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. By calculation
+this holds for an amplifier bias current of up to about 50 nA; the AD8426's is not checked yet (#7).
+Firmware must treat a reading beyond ±1.15 V at the ADC as "no valid signal", not as a load.
 
 The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω
 bridge of 1.8 mV/V at ± full load:
 
 | Excitation | Rg | Gain | Amplifier output | At the ADC (±1.2 V range) |
 | --- | --- | --- | --- | --- |
-| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | ±1.064 V |
-| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | ±1.054 V |
+| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | +1.063 / −1.065 V |
+| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | +1.053 / −1.055 V |
 
 The filter's corner is 8.0 kHz, and the ADC's 330 kΩ input lowers the gain
 by 0.6 %. The amplifier model has ideal gain and does not cover the
@@ -123,13 +160,11 @@ Each input's current stays under its 10 mA limit: 6 mA at 10 V excitation,
 supply, over the ADC's limit of 0.3 V (SBAS950B §6.1), so do not leave a
 faulty bridge connected at either excitation.
 
-Do not leave a socket open either. Nothing on the board biases the
-amplifier's inputs, so with no bridge its output is undefined and may sit at
-the excitation voltage. On an unused channel, plug in a terminator: join
+A socket may stay open: the 100 MΩ resistors then hold the amplifier's output at 0 V, inside
+the ADC's limits. To make an unused channel read zero instead, plug in a terminator: join
 SIG+ (pin 2) and SIG− (pin 4), with 10 kΩ from them to EXC+ (pin 1) and
 10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
-AD8426's bias current and offset. Switching the channel off in the ADC
-(CHn_EN) stops its conversions, not the current into its pin.
+AD8426's bias current and offset.
 
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as

@@ -1638,7 +1638,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7u 25V X7R"
+		(property "Value" "1u 50V X7R"
 			(at 124.46 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1681,7 +1681,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B475K500NT"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 121.92 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1692,7 +1692,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C29823"
+		(property "LCSC" "C1848"
 			(at 121.92 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1921,7 +1921,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 157.48 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1964,7 +1964,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "RT0805BRD07100KL"
 			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1975,7 +1975,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C122537"
 			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2062,7 +2062,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9k 1%"
+		(property "Value" "49.9k 0.1%"
 			(at 167.64 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2105,7 +2105,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4992T5E"
+		(property "MPN" "RT0805BRD0749K9L"
 			(at 165.1 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2116,7 +2116,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17719"
+		(property "LCSC" "C469661"
 			(at 165.1 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2275,7 +2275,7 @@
 		)
 		(uuid "ecb32a06-5806-48d4-92a3-1450983b759e")
 	)
-	(text "Excitation regulator (VAA): LT3045, 500 mA.\nVOUT = 100 uA x R_SET. JP6 1-2 bridged (default): R21 100k, 10.0 V.\nCut 1-2 and bridge 2-3: R24 49.9k, 4.99 V. With JP6 open, SET floats up and VAA rises to about VIN - dropout.\nEN/UV and PGFB tie to VIN (power good and fast start-up unused); ILIM to GND = internal current limit.\nC35 >= 10 uF effective at VAA, ESR < 20 mOhm. Kelvin OUTS and the R_SET ground to the load side of C35.\nEight 350 ohm bridges at 10 V draw 229 mA. LT3045 datasheet 3045fa, Pin Functions."
+	(text "Excitation regulator (VAA): LT3045, 500 mA.\nVOUT = 100 uA x R_SET. JP6 1-2 bridged (default): R21 100k, 10.0 V.\nCut 1-2 and bridge 2-3: R24 49.9k, 4.99 V. With JP6 open, SET floats up and VAA rises to about VIN - dropout.\nEN/UV and PGFB tie to VIN (power good and fast start-up unused); ILIM to GND = internal current limit.\nC35 >= 10 uF effective at VAA, ESR < 20 mOhm. Kelvin OUTS and the R_SET ground to the load side of C35.\nEight 350 ohm bridges at 10 V draw 229 mA. LT3045 datasheet 3045fa, Pin Functions.\nC33 and R_SET make the soft start, 0.1 s at 10 V: VAA is within 0.01 % after about 1 s.\nAny leakage of C33 takes from the 100 uA and lowers VAA: keep it small and X7R."
 		(exclude_from_sim no)
 		(at 88.9 45.72 0)
 		(effects

@@ -107,7 +107,7 @@ side up. The bus side has no pull-ups here.
 - Known issues: [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (the
   AD8426's output swing, its internal-node limits and its output with open
   inputs are not checked against its datasheet yet; do not order the board
-  before that).
+  before that). The LT3045's datasheet (U8) is still to be read too: pinout, noise and drift.
 
 ## Use
 
@@ -127,8 +127,18 @@ side up. The bus side has no pull-ups here.
   about 11.6 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the
   STM32 through them.
-- For absolute values, calibrate each channel with a known load. The gain follows Rg's
-  tolerance, and the 100 MΩ resistors at the sockets shift the zero by about −17 µV at 10 V, or
+- **After power-up, wait 1 s before a zero or a calibration.** The excitation rises slowly (C33
+  with R21) and comes within 0.01 % after about 1 s.
+- For absolute values, calibrate each channel with a known load, **through the cable it will use, and
+  again after any change of cable.** There are no sense wires, so the cable's resistance lowers the
+  voltage at the bridge. For example, the 9.1 m cable of a 1914A is about 3.9 Ω there and back if its wires
+  are AWG 28 (assumed), 1.1 % of 350 Ω.
+- The reading follows the excitation: a drift of VAA goes into it one for one. The resistor that sets
+  VAA (R21 at 10 V, R24 at 5 V, both 25 ppm/°C) adds up to 0.06 % over 25 °C. The
+  LT3045's own drift is not checked yet. Do not correct readings with EXC_SENS: its divider and the
+  STM32's ADC drift more than VAA. Use it to see that the excitation is there.
+- Fit Rg with 25 ppm/°C or better: a 100 ppm/°C part changes the gain by 0.25 % over 25 °C. The gain
+  also follows Rg's tolerance, and the 100 MΩ resistors at the sockets shift the zero by about −17 µV at 10 V, or
   0.1 % of 18 mV.
 
 ### Is the sensor connected?
@@ -178,4 +188,10 @@ AD8426's bias current and offset.
 Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 (PA12, the Nucleo's D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+requires of a G3 board. It must also:
+
+- wait 1 s after power-up before it takes a zero;
+- set PA8 (CLK_MCO) to medium speed, OSPEEDR 01: low speed is specified for 5 MHz into 50 pF and
+  10 MHz into 10 pF (DS11451, table 59), too little margin for an ADC clock near 8 MHz.
+
+R59 to R61 (100k) hold ADC_CS, SD_CS and RST_ADC high while the Nucleo is in reset.

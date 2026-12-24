@@ -22558,7 +22558,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7u 25V X7R"
+		(property "Value" "1u 50V X7R"
 			(at 0 1.85 270)
 			(layer "F.Fab")
 			(uuid "113799cc-45b5-49b9-9800-814f94d9d751")
@@ -22604,7 +22604,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206B475K500NT"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22617,7 +22617,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C29823"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27867,7 +27867,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 0 1.65 270)
 			(layer "F.Fab")
 			(uuid "f1d3a81a-ce43-4e2c-930b-bc3accf5b292")
@@ -27902,7 +27902,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1003T5E"
+		(property "MPN" "RT0805BRD07100KL"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27915,7 +27915,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C149504"
+		(property "LCSC" "C122537"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

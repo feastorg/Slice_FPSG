@@ -32791,7 +32791,7 @@
 		)
 		(uuid "0c6002aa-c81d-4883-8ef0-6da8df9e8331")
 	)
-	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C7 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nFirmware corrects bridge readings ratiometrically."
+	(text "E-stop: R31 (33k) and R34 (68k) divide the bus ESTOP line to PA12:\n2.9 V at the 4.3 V run level, 3.4 V at 5 V; an open line reads LOW.\nLED: C7 (100n) at the WS2812B VDD.\nExcitation sense: R32/R33 divide VAA by 4.01 to PA3 (A2),\nC41 filters it: 2.49 V at 10 V excitation, 1.25 V at 5 V.\nUse it to see that the excitation is there, not to correct readings:\nR32, R33 and the STM32 ADC reference drift more than VAA."
 		(exclude_from_sim no)
 		(at 290.83 68.58 0)
 		(effects

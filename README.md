@@ -59,6 +59,11 @@ have no RF filter: keep the cables shielded and away from motors and radios.
 **Take at most 400 mA from all EXC pins together at 10 V, and 200 mA at 5 V.** Eight 350 Ω
 bridges take 229 mA at 10 V. A short on one socket's EXC pins stops all eight channels.
 
+**The 10 V excitation needs about 10.4 V at the slice,** by my estimate of U8's dropout. A Loaf may run
+from 10.8 V, less what cables and connectors drop, and a starting motor pulls it lower. The
+excitation then sags. Firmware must read EXC_SENS (2.49 V at 10 V) and mark the readings when it
+is low. With a weak or shared supply, use 5 V excitation.
+
 J10 is a microSD socket on the Nucleo's SPI bus: Molex 47219-2001, with
 Würth 693072010801 as the alternate, which fits the same footprint. Both
 are hinge-type, so the card can only be changed with the slice pulled.

@@ -89,6 +89,8 @@ are hinge-type, so the card can only be changed with the slice pulled.
 
 ## Use
 
+- Program the Nucleo with the case open: its USB socket faces into the board, not
+  the bottom edge, and the case has no opening there.
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
   [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
   845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.

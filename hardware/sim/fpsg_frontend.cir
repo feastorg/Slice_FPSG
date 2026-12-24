@@ -48,6 +48,9 @@ Evmid vmid 0 vdiv 0 1
 
 * Bridge, amplifier, filter, ADC input. Rg1 is left open on the board (value "-"); 845 ohm is
 * the docs/architecture.md value for 1.8 mV/V at 10 V.
+* The 100M resistors at the socket: SIG- to VAA, SIG+ to GNDA
+R43 vaa sign 100meg
+R44 sigp gnda 100meg
 Vload load 0 DC 0 AC 1
 XJ2 vaa sigp gndpwr sign load BRIDGE
 Rg1 rga rgb 845
@@ -71,3 +74,12 @@ XU204 term200 term200 rga200 rgb200 vaa gnda vmid out200 AD8426_BEH
 R201 in0p200 out200 1k
 R202 in0n200 vmid 1k
 XIC200 in0p200 in0n200 vadc gnda ADS131M08_IN
+
+* A socket with nothing plugged in (the 300 copy): only its two 100M resistors
+R343 vaa sign300 100meg
+R344 sigp300 gnda 100meg
+Rg300 rga300 rgb300 845
+XU304 sigp300 sign300 rga300 rgb300 vaa gnda vmid out300 AD8426_BEH
+R301 in0p300 out300 1k
+R302 in0n300 vmid 1k
+XIC300 in0p300 in0n300 vadc gnda ADS131M08_IN

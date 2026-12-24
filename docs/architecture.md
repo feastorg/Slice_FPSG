@@ -19,6 +19,8 @@ logs to a microSD card and talks to the bus over I²C.
 |---|---|---|
 | Bridge connector | J2–J9, Amphenol LTW M8S-04PFFR-SF8001 (M8 A-coded, 4-pin female, shielded) | 1 EXC+ (VAA), 2 SIG+, 3 EXC− (GNDPWR), 4 SIG−; shell and ground strap GNDA. J2 is channel 0, J9 channel 7 |
 | Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default) or 4.99 V (JP6 2–3); 500 mA |
+| Input protection | D10–D17, ESD2CAN24, to GNDA | 24 V stand-off; 50 nA at most at 24 V, so at most 9 µV across a 350 Ω bridge's 175 Ω; 3 pF. No RF filter yet |
+| Open-input bias | R43–R58, 100 MΩ | SIG− to VAA, SIG+ to GNDA |
 | Amplifier | U4–U7, AD8426 (two per package) | G = 1 + 49.4 kΩ / Rg; REF = VMID |
 | Anti-alias filter | R1–R16, C5–C12 | 1 kΩ per leg, 10 nF differential |
 | ADC | IC1, ADS131M08 | ±1.2 V full scale at gain 1; AINxN returns to VMID |
@@ -49,7 +51,7 @@ outputs then sit 4.5 V from either rail at 10 V, and 1.96 V at 5 V
 |---|---|---|
 | +12V | Bus J1 pins 2 and 9 | U1, U8, U9 |
 | +5VD | U1, AP63205 buck | Nucleo +5V, U3, LED |
-| +3V3 | Nucleo regulator | ADC DVDD, microSD |
+| +3V3 | Nucleo regulator | ADC DVDD, microSD, the 3.3 V side of U11 and U12 |
 | +3.3VADC | U9, TPS7A4901, 3.30 V | ADC AVDD, VMID divider |
 | VAA | U8, LT3045 | Bridges and amplifiers |
 
@@ -72,9 +74,13 @@ does not hold the input pin's voltage: in the fault the pin sits about 0.7 V
 above AVDD (0.65 V at 5 V), over the AVDD + 0.3 V absolute maximum
 (SBAS950B §6.1).
 
-The amplifier's inputs have no bias resistors, so the output of a channel with
-nothing plugged in is undefined and may sit at VAA. The README says how to
-terminate an unused socket.
+At each socket 100 MΩ pulls SIG− to VAA and 100 MΩ pulls SIG+ to GNDA. With a bridge fitted
+they carry 50 nA each at 10 V, which its 175 Ω per side turns into −17.5 µV: a constant zero
+shift of 0.1 % of 18 mV, and the same share at 5 V. Leakage across the board or in the ESD
+parts matters no more than that: it also sees 175 Ω, and 10 % more of these 50 nA is 1.8 µV. So
+the inputs need no guard ring. With the plug pulled the amplifier's output goes to 0 V, for a
+bias current under 50 nA at 5 V excitation or 100 nA at 10 V (not checked for the AD8426 yet, #7),
+and the ADC's pin stays inside its limits. The other way round the output would go to VAA and put the pin 0.7 V above AVDD, as in the overload above.
 
 The TL431B should be stable here, because +3.3VADC carries 11 µF (C39 and
 C14): in SLVS543S Figure 6-18 the unstable region ends near 6 µF at 2.5 V
@@ -98,6 +104,19 @@ touching GNDA or GNDD. The buck's return reaches J1 through NT1. Only the
 small supply currents of the analog side (amplifier and ADC quiescent
 current, the VMID divider) cross NT2.
 
+#### Digital lines
+
+The Nucleo's USB end is at the bottom edge, so its SPI pins lie next to the ADC. From the Nucleo
+to the ADC, MISO is 38 mm, MOSI 40 mm, SCK 56 mm and the clock 47 mm long. The clock runs on the
+front over GNDD (In1). At the ADC's pins MOSI comes within 0.6 mm of it,
+for a few millimetres. Along its run the nearest line is the chip select, 2.0 mm away centre
+to centre, about ten times the distance to the plane: by the usual 1 / (1 + (s/h)²) estimate the coupling is about 1 %, or
+33 mV on a 3.3 V edge. SCK, MOSI and MISO run on the back over +3V3 (In2), with both inner planes
+between them and the clock where they cross. C46 joins +3V3 and GNDD beside the point where they
+change layer. None of these lines passes the ADC or enters the analog side.
+
+#### Planes
+
 On the board, In1.Cu is GNDA under the analog side and GNDD under the
 Nucleo, the microSD card and the ADC's digital pins, split under the ADC;
 NT2 joins them at the ADC. GNDPWR is a B.Cu band: a strip under the eight
@@ -107,10 +126,10 @@ sockets, along the top edge and down the bus edge to J1 pin 1.
 
 | Pin | Net | Use |
 |---|---|---|
-| A4, A5 (PA5, PA6) | I2C_DAT, I2C_CLK | Bus I²C. SB18/SB16 (on by default) join them to PB7/PB6, the STM32's I2C1 pins; keep PA5/PA6 floating inputs |
+| A4, A5 (PA5, PA6) | I2C_DAT, I2C_CLK | Bus I²C, shifted to 3.3 V by U11. SB18/SB16 (on by default) join them to PB7/PB6, the STM32's I2C1 pins; keep PA5/PA6 floating inputs |
 | PA12 (D2) | ESTOP_MCU | Bus e-stop, LOW = stop. R31 (33 kΩ) and R34 (68 kΩ) divide the line: 2.90 V at 4.3 V, 3.37 V at 5 V |
-| PB0 (D3) | INT | Bus interrupt |
-| PA4 (A3) | SYNC | Bus sync |
+| PB0 (D3) | INT | Bus interrupt, shifted by U12; open-drain |
+| PA4 (A3) | SYNC | Bus sync, shifted by U12; input |
 | PA7 (A6) | LED | WS2812B data |
 | PB3, PB4, PB5 | SCK, MISO, MOSI | SPI1: ADC and microSD |
 | PB1 (D6) | ADC_CS | ADC chip select |

@@ -45,9 +45,6 @@ hardware:
   - item: zones.front_edge:J9
     reason: M8 bridge socket (channel 7) through the front panel; the case notches it and the plug mates outside
     issue: 10
-  - item: core.mcu
-    reason: the Nucleo's USB socket faces into the board, not the bottom edge; turning it moves 17 signals of the finished layout, so it is programmed with the case open
-    retire_by: a new layout with U2 turned as in Slice_TEMP_NUCL_L4L
 interfaces:
   host:
     address_default: null

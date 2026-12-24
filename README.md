@@ -113,7 +113,7 @@ side up. The bus side has no pull-ups here.
   through U1, the bus +12V at about 4 V, and with it every Slice on the Loaf. Power the Loaf
   first, or take this Slice off it.
 - Without USB the Nucleo stays in reset on the slice's 5 V until its solder bridge SB9 is
-  removed (UM1956, 7.4.2). Remove it.
+  removed (UM1956, 7.4.2). Remove it, and leave SB1 open as it is delivered.
 - Fit Rg1–Rg8 for each bridge's sensitivity; the
   [architecture page](docs/architecture.md) has the table. For 1.8 mV/V:
   845 Ω at 10 V excitation, 422 Ω at 5 V. With no Rg the gain is 1.

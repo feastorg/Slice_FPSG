@@ -114,9 +114,10 @@ side up. The bus side has no pull-ups here.
 - The Nucleo's USB socket faces the board's bottom edge, 0.45 mm inside it. The silkscreen
   marks that end (`USB`) and both pin 1s (`CN3-1`, `CN4-1`): the other way round, the supplies
   land on signal pins. The printed case has no opening for this socket yet, so use USB with the case open.
-- **Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the +5V rail and,
-  through U1, the bus +12V at about 4 V, and with it every Slice on the Loaf. Power the Loaf
-  first, or take this Slice off it.
+- The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+  most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+  unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+  Slices may lack this protection.
 - Without USB the Nucleo stays in reset on the slice's 5 V until its solder bridge SB9 is
   removed (UM1956, 7.4.2). Remove it, and leave SB1 open as it is delivered.
 - Fit Rg1–Rg8 for each bridge's sensitivity; the

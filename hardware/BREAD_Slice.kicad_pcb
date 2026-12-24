@@ -1396,7 +1396,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9k 1%"
+		(property "Value" "49.9k 0.1%"
 			(at 0 1.65 270)
 			(layer "F.Fab")
 			(uuid "622170ff-2365-45d6-8b91-7426f84478f3")
@@ -1431,7 +1431,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F4992T5E"
+		(property "MPN" "RT0805BRD0749K9L"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1444,7 +1444,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17719"
+		(property "LCSC" "C469661"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -18,7 +18,7 @@ logs to a microSD card and talks to the bus over I²C.
 | Stage | Part | Notes |
 |---|---|---|
 | Bridge connector | J2–J9, Amphenol LTW M8S-04PFFR-SF8001 (M8 A-coded, 4-pin female, shielded) | 1 EXC+ (VAA), 2 SIG+, 3 EXC− (GNDPWR), 4 SIG−; shell and ground strap GNDA. J2 is channel 0, J9 channel 7 |
-| Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default, R21 0.1 %) or 4.99 V (JP6 2–3, R24 1 %); 500 mA. C33 (1 µF) sets the soft start: within 0.01 % after about 1 s |
+| Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default, R21 0.1 %) or 4.99 V (JP6 2–3, R24 0.1 %); 500 mA. C33 (1 µF) sets the soft start: within 0.01 % after about 1 s |
 | Input protection | D10–D17, ESD2CAN24, to GNDA | 24 V stand-off; 50 nA at most at 24 V, so at most 9 µV across a 350 Ω bridge's 175 Ω; 3 pF. No RF filter yet |
 | Open-input bias | R43–R58, 100 MΩ | SIG− to VAA, SIG+ to GNDA |
 | Amplifier | U4–U7, AD8426 (two per package) | G = 1 + 49.4 kΩ / Rg; REF = VMID |

@@ -134,7 +134,7 @@ side up. The bus side has no pull-ups here.
   voltage at the bridge. For example, the 9.1 m cable of a 1914A is about 3.9 Ω there and back if its wires
   are AWG 28 (assumed), 1.1 % of 350 Ω.
 - The reading follows the excitation: a drift of VAA goes into it one for one. The resistor that sets
-  VAA adds up to 0.06 % over 25 °C at 10 V (R21, 25 ppm/°C) and 0.25 % at 5 V (R24, 100 ppm/°C). The
+  VAA (R21 at 10 V, R24 at 5 V, both 25 ppm/°C) adds up to 0.06 % over 25 °C. The
   LT3045's own drift is not checked yet. Do not correct readings with EXC_SENS: its divider and the
   STM32's ADC drift more than VAA. Use it to see that the excitation is there.
 - Fit Rg with 25 ppm/°C or better: a 100 ppm/°C part changes the gain by 0.25 % over 25 °C. The gain

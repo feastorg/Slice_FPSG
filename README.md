@@ -52,14 +52,17 @@ The board marks them `J2 CH0` to `J9 CH7`.
 **The sockets take a static discharge, not a wrong supply.** Never put an outside voltage on
 EXC or SIG. Each SIG pin has an ESD part (D10-D17, ESD2CAN24) that starts to conduct at 25.5 V
 and holds a surge at about 37 V, so it does not stop 24 V. On EXC+, 24 V raises VAA, and each amplifier
-then drives about 20 mA into the ADC, over its 10 mA limit. On SIG, whether the AD8426 takes
-24 V is not checked yet ([#7](https://github.com/feastorg/Slice_FPSG/issues/7)). The inputs
-have no RF filter: keep the cables shielded and away from motors and radios.
+then drives about 13 mA into the ADC, over its 10 mA limit. On SIG the AD8426 itself takes 24 V: its inputs
+stand 40 V from the opposite rail, −30 to +40 V at 10 V excitation, also with the board off. Its output
+then goes to VAA or 0 V, an overload as described below, and the voltage also reaches the bridge.
+The inputs have no RF filter: keep the cables shielded and away from motors and radios.
 
 **Take at most 400 mA from all EXC pins together at 10 V, and 200 mA at 5 V.** Eight 350 Ω
-bridges take 229 mA at 10 V. A short on one socket's EXC pins stops all eight channels.
+bridges take 229 mA at 10 V. A short on one socket's EXC pins stops all eight channels; R64 and D18
+then keep the amplifiers' REF pins within 0.3 V of their supply, by simulation.
 
-**The 10 V excitation needs about 10.4 V at the slice,** by my estimate of U8's dropout. A Loaf may run
+**The 10 V excitation needs 10.25 V at the slice (typical), and 10.65 V to be certain at 400 mA:** U8 drops
+0.45 V at most up to 500 mA, and VAA may be 10.2 V. A Loaf may run
 from 10.8 V, less what cables and connectors drop, and a starting motor pulls it lower. The
 excitation then sags. Firmware must read EXC_SENS (2.49 V at 10 V) and mark the readings when it
 is low. With a weak or shared supply, use 5 V excitation.
@@ -99,15 +102,16 @@ side up. The bus side has no pull-ups here.
 - Assembly: solder by hand J1-J10, D1, the Nucleo (U2) and U3-U7. The
   AD8426s (U4-U7, AD8426BCPZ-R7) are bought separately: JLC had 20 in stock
   on 2026-12-23, and a board takes 4.
-  Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list.
+  Fit Rg1-Rg8 yourself for your bridges; they are not in the parts list. Clean the flux off U8, C33, JP6,
+  R21 and R24: 100 nA of leakage at U8's SET pin changes VAA by 0.1 %.
   Snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits in front of D1.
 - Tested: no bench records. One channel is checked in simulation (see
   [Use](#use)).
-- Known issues: [#7](https://github.com/feastorg/Slice_FPSG/issues/7) (the
-  AD8426's output swing, its internal-node limits and its output with open
-  inputs are not checked against its datasheet yet; do not order the board
-  before that). The LT3045's datasheet (U8) is still to be read too: pinout, noise and drift.
+- Known issues: no open fault. Pinouts, limits, bias current and start-up are checked against the datasheets
+  of the AD8426 (Rev. 0) and the LT3045 (Rev. D). The first board must still prove what a datasheet
+  cannot: VMID never more than 0.3 V above VAA at power-up and power-down, and 0 V from a channel with its plug pulled. The
+  steps are in [Testing](docs/testing.md).
 
 ## Use
 
@@ -128,19 +132,21 @@ side up. The bus side has no pull-ups here.
   about 11.6 V.
 - Leave the Nucleo's SB16 and SB18 on (the default): bus I²C reaches the
   STM32 through them.
-- **After power-up, wait 1 s before a zero or a calibration.** The excitation rises slowly (C33
-  with R21) and comes within 0.01 % after about 1 s.
+- **After power-up, wait 0.5 s before a zero or a calibration.** The excitation rises slowly (C33
+  with R21) and comes within 0.01 % after about 0.1 s, by calculation.
 - For absolute values, calibrate each channel with a known load, **through the cable it will use, and
   again after any change of cable.** There are no sense wires, so the cable's resistance lowers the
   voltage at the bridge. For example, the 9.1 m cable of a 1914A is about 3.9 Ω there and back if its wires
   are AWG 28 (assumed), 1.1 % of 350 Ω.
 - The reading follows the excitation: a drift of VAA goes into it one for one. The resistor that sets
-  VAA (R21 at 10 V, R24 at 5 V, both 25 ppm/°C) adds up to 0.06 % over 25 °C. The
-  LT3045's own drift is not checked yet. Do not correct readings with EXC_SENS: its divider and the
+  VAA (R21 at 10 V, R24 at 5 V, both 25 ppm/°C) adds up to 0.06 % over 25 °C. U8's
+  100 µA has no drift figure in its datasheet, only a total: ±2 % over load, input and
+  −40 to 125 °C. Do not correct readings with EXC_SENS: its divider and the
   STM32's ADC drift more than VAA. Use it to see that the excitation is there.
-- Fit Rg with 25 ppm/°C or better: a 100 ppm/°C part changes the gain by 0.25 % over 25 °C. The gain
-  also follows Rg's tolerance, and the 100 MΩ resistors at the sockets shift the zero by about −17 µV at 10 V, or
-  0.1 % of 18 mV.
+- Fit Rg with 25 ppm/°C or better: a 100 ppm/°C part changes the gain by 0.25 % over 25 °C. The AD8426 itself
+  adds as much, −100 ppm/°C at most at any gain above 1. The gain
+  also follows Rg's tolerance, and the 47 MΩ resistors at the sockets shift the zero by about −37 µV at 10 V, or
+  0.2 % of 18 mV.
 
 ### Is the sensor connected?
 
@@ -148,12 +154,12 @@ side up. The bus side has no pull-ups here.
 signal wires shorted together, read as zero load. Check each channel with a known load or a
 shunt resistor before use.
 
-A pulled plug, or a socket left open, does show: 100 MΩ resistors (R43-R58) pull SIG− to VAA and
-SIG+ to GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. By calculation
-this holds for a bias current of up to 50 nA at 5 V excitation and 100 nA at 10 V. One broken
-signal wire shows as well, but its limit is half of that: 25 nA at 5 V, 50 nA at 10 V. Above it
-the output can go to the excitation voltage instead, which overstresses the ADC's pin. The
-AD8426's bias current is not checked yet (#7).
+A pulled plug, or a socket left open, does show: 47 MΩ resistors (R43-R58) pull SIG− to VAA and
+SIG+ to GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. One broken signal wire
+shows the same way. The bias current works against this at SIG−: with a broken SIG− wire the output
+would go to the excitation voltage above 53 nA at 5 V excitation (106 nA at 10 V), and overstress the ADC's pin.
+The AD8426 takes 38 nA at most, at −40 °C. With the plug pulled SIG− stands near VAA, above the
+amplifier's input range (VAA − 0.7 V), so there the 0 V is still to be measured on the first board.
 Firmware must treat a reading beyond ±1.15 V at the ADC as "no valid signal", not as a load.
 
 The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω
@@ -161,12 +167,13 @@ bridge of 1.8 mV/V at ± full load:
 
 | Excitation | Rg | Gain | Amplifier output | At the ADC (±1.2 V range) |
 | --- | --- | --- | --- | --- |
-| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | +1.063 / −1.065 V |
-| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | +1.053 / −1.055 V |
+| 10.0 V | 845 Ω | 59.5 | 0.58 to 2.72 V | +1.062 / −1.066 V |
+| 4.99 V | 422 Ω | 118 | 0.59 to 2.71 V | +1.052 / −1.056 V |
 
 The filter's corner is 8.0 kHz, and the ADC's 330 kΩ input lowers the gain
-by 0.6 %. The amplifier model has ideal gain and does not cover the
-AD8426's own output and internal-node limits. Run
+by 0.6 %. The check compares the voltages with the AD8426's output swing and its
+internal-node limits (Equations 1 to 3 of its datasheet): at least 1.1 V to spare. A second bench
+covers power-up, power-down, a shorted EXC pin and the stability of VMID's buffer. Run
 `python3 hardware/sim/check.py` from the repo root with `kicad-cli` and
 `ngspice` on PATH.
 
@@ -179,10 +186,9 @@ Each input's current stays under its 10 mA limit: 6 mA at 10 V excitation,
 supply, over the ADC's limit of 0.3 V (SBAS950B §6.1), so do not leave a
 faulty bridge connected at either excitation.
 
-A socket may stay open once the AD8426's bias current is known to stay under 50 nA at 5 V
-excitation or 100 nA at 10 V (#7): the 100 MΩ resistors then hold the amplifier's output at
-0 V, inside the ADC's limits. **Until then, plug a terminator into every unused socket.** The
-terminator makes the channel read zero: join SIG+ (pin 2) and SIG− (pin 4), with
+A socket may stay open: the 47 MΩ resistors hold the amplifier's output at
+0 V, inside the ADC's limits. **Until the first board has shown that 0 V, plug a terminator into every unused
+socket.** The terminator makes the channel read zero: join SIG+ (pin 2) and SIG− (pin 4), with
 10 kΩ from them to EXC+ (pin 1) and 10 kΩ to EXC− (pin 3). The output then stays at VMID, 1.65 V, ignoring the
 AD8426's bias current and offset.
 
@@ -191,7 +197,7 @@ Firmware: none yet (`firmware/` is a placeholder). It must read the e-stop
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
 requires of a G3 board. It must also:
 
-- wait 1 s after power-up before it takes a zero;
+- wait 0.5 s after power-up before it takes a zero;
 - set PA8 (CLK_MCO) to medium speed, OSPEEDR 01: low speed is specified for 5 MHz into 50 pF and
   10 MHz into 10 pF (DS11451, table 59), too little margin for an ADC clock near 8 MHz.
 

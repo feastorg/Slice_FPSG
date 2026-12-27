@@ -59,7 +59,7 @@ The inputs have no RF filter: keep the cables shielded and away from motors and 
 
 **Take at most 400 mA from all EXC pins together at 10 V, and 200 mA at 5 V.** Eight 350 Ω
 bridges take 229 mA at 10 V. A short on one socket's EXC pins stops all eight channels; R64 and D18
-then keep the amplifiers' REF pins within 0.3 V of their supply, by simulation.
+then keep the amplifiers' REF pins within 0.3 V of their supply, by simulation at room temperature.
 
 **The 10 V excitation needs 10.25 V at the slice (typical), and 10.65 V to be certain at 400 mA:** U8 drops
 0.45 V at most up to 500 mA, and VAA may be 10.2 V. A Loaf may run
@@ -151,15 +151,16 @@ side up. The bus side has no pull-ups here.
 ### Is the sensor connected?
 
 **A reading near zero does not prove that the sensor is connected.** An open EXC wire, or
-signal wires shorted together, read as zero load. Check each channel with a known load or a
+signal wires shorted together, can read as zero load. Check each channel with a known load or a
 shunt resistor before use.
 
-A pulled plug, or a socket left open, does show: 47 MΩ resistors (R43-R58) pull SIG− to VAA and
-SIG+ to GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. One broken signal wire
-shows the same way. The bias current works against this at SIG−: with a broken SIG− wire the output
-would go to the excitation voltage above 53 nA at 5 V excitation (106 nA at 10 V), and overstress the ADC's pin.
-The AD8426 takes 38 nA at most, at −40 °C. With the plug pulled SIG− stands near VAA, above the
-amplifier's input range (VAA − 0.7 V), so there the 0 V is still to be measured on the first board.
+A pulled plug, or a socket left open, does show: 47 MΩ resistors (R43-R58) pull SIG− to VAA and SIG+ to
+GNDA, so the amplifier goes to 0 V and the ADC reads its negative limit. One broken signal wire shows the
+same way, with Rg fitted: at a gain of 1 it need not. The bias current works against this at SIG−: with a
+broken SIG− wire the output would go to the excitation voltage above 53 nA at 5 V excitation (106 nA at 10
+V), and overstress the ADC's pin. The AD8426 takes 38 nA at most, at −40 °C. With the plug pulled SIG−
+stands near VAA, above the amplifier's input range (VAA − 0.7 V), so there the 0 V is still to be measured
+on the first board.
 Firmware must treat a reading beyond ±1.15 V at the ADC as "no valid signal", not as a load.
 
 The SPICE check in `hardware/sim/` confirms, for channel 0 and a 350 Ω

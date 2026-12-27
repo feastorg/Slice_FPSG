@@ -9,13 +9,39 @@ No board is built yet, so there are no bench results.
 
 ## First power-up
 
-1. With this Slice alone on the Loaf and nothing on its outputs: USB in, then switch the 12 V on, with
-   an oscilloscope on +5V. The peak stays under 5.5 V. This once: normally switch the Loaf on first.
-   +5V is the net +5VD here. ST asks for the opposite order (UM1956, 7.4.2).
-2. VAA and VMID together on the oscilloscope, bridges or 350 Ω resistors on the sockets: switch the 12 V on, off, and off and
-   on again within a second, at 10 V and at 5 V excitation. VMID never stands more than 0.3 V above VAA.
-   Probe VAA at C35 and VMID at R19, on the side of R64.
-3. VMID on the oscilloscope at full bandwidth: 1.65 V without oscillation.
-4. One channel with its socket open, then with only SIG− or only SIG+ of a bridge disconnected: the amplifier's output
-   (OUT0 at R1) is at 0 V, not at VAA. Until that is seen, keep a terminator in every unused socket.
-5. VAA with the eight bridges fitted: 10.0 V within 2 %, and no oscillation at C35.
+No step needs a sketch. Fit Rg1 to Rg8 first ([README](../README.md#use)): at a gain of 1 a broken wire need
+not send the output to 0 V. GNDA is on the shells of J2 to J9 and joins the minus of the 12 V, so an earthed
+oscilloscope earths that minus. Switch the 12 V off before you plug, unplug or solder anything; USB in step
+3 is the exception.
+
+1. Before power: D18's stripe points away from R64, and JP6 has one side bridged, the one marked `10V`.
+   Measure from GNDA to +12V (C32, the end nearer U8), +5V (C43, the end nearer the sockets), +3.3VADC (C39,
+   the end away from C14) and VAA (C35, the end away from C33): over 100 Ω each once the reading settles.
+   Near 0 is a short: find it first.
+2. With no sensor plugged in and a terminator in every socket (README, Use), and USB out: switch the 12 V on
+   and measure against GNDA: VAA at C35, the end away from C33, 9.8 to 10.2 V; +5V 4.9 to 5.2 V; +3.3VADC
+   3.2 to 3.4 V; VMID at R19, the end nearer D18, 1.6 to 1.7 V. Anything else: switch off and look for the
+   fault. Plug nothing in until these are right.
+3. With this Slice alone on the Loaf and the terminators still in: 12 V off, USB in, then switch the 12 V
+   on, with an oscilloscope on +5V at C43, the end nearer the sockets. The peak stays under 5.5 V. This
+   once: normally switch the Loaf on first. +5V is the net +5VD here. ST asks for the opposite order
+   (UM1956, 7.4.2). Switch the 12 V off only after you have taken the USB plug out. Leave USB out for steps
+   4 to 7.
+4. VAA at C35 and VMID at R19, at the same ends as in step 2, together on the oscilloscope: both channels at
+   0.5 V/div, ground clips on GNDA. On the sockets bridges, or on each socket a terminator plus 350 Ω, 0.5 W
+   or more, from EXC+ (pin 1) to EXC− (pin 3). Switch the 12 V on, off, and off and on again within a
+   second. VMID never stands more than 0.3 V above VAA. If it does, switch off, plug no sensor in, and look
+   at D18, R64 and C33. Do all of it at 10 V first. Then switch the 12 V off, wait until VAA is below 0.5 V,
+   cut JP6 1–2 and bridge 2–3, look that exactly one side is bridged, and repeat at 5 V. Switch off again
+   before you set JP6 back to 10 V.
+5. VMID on the oscilloscope at full bandwidth: 1.65 V without oscillation.
+6. Channel 0 with J2 open, then with only SIG− or only SIG+ of a bridge disconnected, and a terminator in
+   every other socket: the amplifier's output (OUT0) is below 0.3 V, not at VAA. Probe only OUT0, at the end
+   of R1 nearer the sockets. Never touch SIG+ or SIG− with a probe or meter: its 10 MΩ outweighs the 47 MΩ
+   and can send the output to VAA. Switch off before you change the wiring. If OUT0 stands at VAA, switch
+   off at once. Do it at 10 V and at 5 V; 5 V has the smaller margin. Change JP6 as in step 4. Until OUT0
+   has passed, keep a terminator in every unused socket.
+7. VAA with the eight bridges fitted, or the resistors of step 4: at 10 V excitation (JP6 as in step 4) 9.8
+   to 10.2 V, and no oscillation at C35. Then switch off and take the resistors off again.
+
+Write the values, the date and the board's number here.

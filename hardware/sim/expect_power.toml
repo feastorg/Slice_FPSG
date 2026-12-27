@@ -36,8 +36,9 @@ pins = ["3", "2", "1", "8", "4"]
 value = "1N5819HW-7-F"
 pins = ["1", "2"]
 
-# ---- Power-up without D18, with eight 350 ohm bridges: C33 alone must keep the order. The bus rises in 0.1 ms
-# (a Slice pushed into a live Loaf) or in 100 ms (a slow supply).
+# ---- Power-up without D18, with eight 350 ohm bridges: C33 alone must keep the order when the bus rises in
+# 0.1 ms (a Slice pushed into a live Loaf). In 100 ms (a slow supply) the order was never at risk: with C33 at 1 uF the two
+# slow cases still pass "over" and "vaa_at", and fail only on VAA's end value.
 [[case]]
 name = "up10_fast"
 alter = ["altermod D1N5819 IS=1e-30"]
@@ -436,6 +437,7 @@ meas = "find pm when mag=1 fall=1"
 min = 60
 
 # ---- What the REF pins see: the sheet asks for less than 2 ohm (closed loop, 1 A of probe current).
+# Typical figures of the MCP6022: 1000 ohm of output resistance would give 2.3 ohm at 8 kHz.
 [[case]]
 name = "zref"
 alter = ["alter @iprobe[acmag] = 1"]

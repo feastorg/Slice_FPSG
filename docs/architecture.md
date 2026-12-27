@@ -33,7 +33,8 @@ the ADC reads the amplifier output relative to its reference.
 #### VMID and VAA
 
 The AD8426's REF pins may stand at most 0.3 V above its +VS pin, which is VAA (datasheet, "Reference
-Terminal"). VAA and VMID come from different supplies, so three things keep the order:
+Terminal"; its absolute maximum ratings, Table 8, give ±VS with no margin at all). VAA and VMID come from
+different supplies, so three things keep the order:
 
 - **C33 is 100 nF.** VAA rises by 1.0 V/ms and passes 1.35 V after 1.5 ms (1.6 ms at 5 V excitation). VMID follows
   +3.3VADC, whose soft start (C37) lets it rise by 0.5 V/ms, and U3A has no supply before the bus passes
@@ -41,12 +42,13 @@ Terminal"). VAA and VMID come from different supplies, so three things keep the 
   up to 0.6 V above it, and more than 0.3 V for 12 ms. The LT3045 needs only
   10 nF there.
 - **D18 (1N5819HW) ties VMID to VAA** for what C33 cannot cover: at power-down eight bridges empty VAA in a
-  millisecond while +3.3VADC and +5VD still hold U3A up, and a short of the EXC pins holds VAA at 0 V. By simulation VMID
-  then stands 0.25 V above VAA at most; without D18 it would be 0.5 V and 0.66 V.
+  millisecond while +3.3VADC and +5VD still hold U3A up, and a short of the EXC pins holds VAA at 0 V. By
+  simulation VMID then stands 0.25 V above VAA at most at 25 °C, and about 0.36 V at −40 °C with a lasting
+  short; without D18 it would be 0.5 V and 0.66 V.
 - **R64 (470 Ω) limits the current:** U3A's output goes to +5VD when VMID is held down, and at most
   10 mA flow, into D18 and not into the REF pins. U3A can give 22 mA, and R64 takes 48 mW. This may last.
 
-R64 is inside U3A's loop, so the REF pins see 2 mΩ at DC and 1.6 Ω at 8 kHz (the AD8426 asks for less than 2 Ω).
+R64 is inside U3A's loop, so the REF pins see 2 mΩ at DC and 1.6 Ω at 8 kHz, typical (the AD8426 asks for less than 2 Ω).
 R65 and C47 give U3A its own output back above 3 MHz: the loop has 87° of phase margin by simulation, and at least 86° in
 the corners of `hardware/sim/`. Without them it has 46°, and 18° in the worst corner. D18 leaks 2 mA at most at 85 °C with
 8.35 V across it. U3A takes it through R64, 0.94 V, and VMID does not move.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Simulate the FPSG bridge front end and check it against expect.toml.
+"""Simulate the FPSG bridge front end and its supplies, and check them against the expected values.
 
-The bench is a hand-written netlist, fpsg_frontend.cir, with the analyses, the expected
-values and their sources in expect.toml. Before simulating, the script exports the real
-schematic's netlist with kicad-cli and compares the bench with it:
+There are two hand-written benches: fpsg_frontend.cir with expect.toml, and fpsg_power.cir (power-up,
+power-down, the VMID buffer) with expect_power.toml. The toml files hold the analyses, the expected
+values and their sources. Before simulating, the script exports the real schematic's netlist with
+kicad-cli and compares each bench with it:
 
 - `mirrors`: each R and C has the board's value and sits between the same nets
   ("R204=R4" is a second copy of R4, compared with R4);
@@ -19,7 +20,8 @@ Models (hardware/sim/models/), all written here; the head of each says what it m
 - ad8426_behavioural.lib: gain and rail clipping only, not Analog Devices' model;
 - ads131m08_input.lib: the ADC's input impedance and clamp diodes, from TI's datasheet;
 - tl431_datasheet.lib: the +3.3VADC clamp's threshold and impedance, from TI's datasheet;
-- bridge.lib: a 350 ohm full bridge.
+- bridge.lib: a 350 ohm full bridge;
+- supply_startup.lib: how U1, U8 and U9 start and stop, U3A and D18, from their datasheets.
 
 Usage: python3 hardware/sim/check.py   (needs kicad-cli and ngspice on PATH)
 """
@@ -37,7 +39,7 @@ from pathlib import Path
 SIM = Path(__file__).resolve().parent
 REPO = SIM.parents[1]
 BUILD = REPO / "build"
-BENCH = SIM / "fpsg_frontend.cir"
+BENCHES = [("fpsg_frontend.cir", "expect.toml"), ("fpsg_power.cir", "expect_power.toml")]
 REAL = REPO / "hardware" / "BREAD_Slice.kicad_sch"
 
 SUFFIX = {"t": 1e12, "g": 1e9, "meg": 1e6, "k": 1e3, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "f": 1e-15}
@@ -98,7 +100,7 @@ def check_board(spec: dict, bench: str, xml: Path) -> list[str]:
     return failures
 
 
-def run(bench: str, case: dict, measures: list[dict]) -> str:
+def run(stem: str, bench: str, case: dict, measures: list[dict]) -> str:
     control = [*case.get("alter", []), "run", *case.get("vectors", [])]
     for m in measures:
         if "meas" in m:
@@ -106,7 +108,7 @@ def run(bench: str, case: dict, measures: list[dict]) -> str:
         else:
             control += [f"let {m['name']} = {m['expr']}", f"print {m['name']}"]
     text = bench.replace('"models/', f'"{SIM}/models/')
-    path = BUILD / f"{BENCH.stem}_{case['name']}.cir"
+    path = BUILD / f"{stem}_{case['name']}.cir"
     path.write_text("\n".join([text, case["analysis"], ".control", *control, ".endc", ".end", ""]), encoding="utf-8")
     # KiCad's default LT_PSPICE compatibility mode.
     proc = subprocess.run(["ngspice", "-D", "ngbehavior=ltpsa", "-b", str(path)], cwd=BUILD, capture_output=True, text=True)
@@ -130,25 +132,11 @@ def judge(m: dict, value: float) -> tuple[bool, str]:
     return ok, ", ".join(bounds) or "informational"
 
 
-def main() -> int:
-    missing = [t for t in ("kicad-cli", "ngspice") if shutil.which(t) is None]
-    if missing:
-        print(f"error: not found on PATH: {', '.join(missing)}", file=sys.stderr)
-        return 1
-    bench = BENCH.read_text(encoding="utf-8")
-    absent = [f for f in re.findall(r'^\.include "(models/[^"]+)"', bench, re.MULTILINE) if not (SIM / f).exists()]
-    if absent:
-        print(f"error: hardware/sim/{', '.join(absent)} missing; the head of check.py says where to get it", file=sys.stderr)
-        return 1
-    BUILD.mkdir(exist_ok=True)
-    spec = tomllib.loads((SIM / "expect.toml").read_text(encoding="utf-8"))
-    real = BUILD / "real.xml"
-    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", str(real), str(REAL)], check=True)
+def check_bench(name: str, bench: str, spec: dict, real: Path) -> list[str]:
     failures = check_board(spec, bench, real)
-
     for case in spec["case"]:
         measures = [m for m in spec["measure"] if m["case"] == case["name"]]
-        output = run(bench, case, measures)
+        output = run(Path(name).stem, bench, case, measures)
         for m in measures:
             found = re.search(rf"^\s*{re.escape(m['name'])}\s*=\s*([-+0-9.eE]+)", output, re.MULTILINE | re.IGNORECASE)
             if not found:
@@ -159,6 +147,25 @@ def main() -> int:
             print(f"{case['name']}/{m['name']} = {value:.5g} ({bounds}) {'ok' if ok else 'FAIL'}")
             if not ok:
                 failures.append(f"{case['name']}/{m['name']} = {value:.5g}, {bounds}")
+    return failures
+
+
+def main() -> int:
+    missing = [t for t in ("kicad-cli", "ngspice") if shutil.which(t) is None]
+    if missing:
+        print(f"error: not found on PATH: {', '.join(missing)}", file=sys.stderr)
+        return 1
+    benches = {b: (SIM / b).read_text(encoding="utf-8") for b, _ in BENCHES}
+    absent = [f for t in benches.values() for f in re.findall(r'^\.include "(models/[^"]+)"', t, re.MULTILINE) if not (SIM / f).exists()]
+    if absent:
+        print(f"error: hardware/sim/{', '.join(absent)} missing; the head of check.py says where to get it", file=sys.stderr)
+        return 1
+    BUILD.mkdir(exist_ok=True)
+    real = BUILD / "real.xml"
+    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", str(real), str(REAL)], check=True)
+    failures: list[str] = []
+    for name, expected in BENCHES:
+        failures += check_bench(name, benches[name], tomllib.loads((SIM / expected).read_text(encoding="utf-8")), real)
     for f in failures:
         print(f"error: {f}", file=sys.stderr)
     return 1 if failures else 0

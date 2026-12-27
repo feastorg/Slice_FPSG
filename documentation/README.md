@@ -48,7 +48,10 @@ These notes keep the reasons and the part references.
 
 ### Analog Midsupply Reference (VMID)
 
-- R17/R18 halve +3.3VADC to 1.65 V; U3A (MCP6022) buffers it.
+- R17/R18 halve +3.3VADC to 1.65 V; U3A (MCP6022) buffers it through R64.
+- D18 keeps it within 0.3 V of VAA; the [architecture page](../docs/architecture.md#vmid-and-vaa) has the reasons.
+  - Datasheets: [MCP6022](https://ww1.microchip.com/downloads/en/DeviceDoc/20001685E.pdf),
+    [1N5819HW](https://www.diodes.com/assets/Datasheets/1N5819HW.pdf)
 - VMID drives every AD8426 REF pin and is the return for every ADC negative
   input, so the amplifier outputs swing 1.65 V ± 1.2 V inside the ADC's range.
 

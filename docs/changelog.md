@@ -20,6 +20,11 @@ description: "Hardware and firmware revision history."
 - U10 (TL431B) with R35 and R36 clamps +3.3VADC at 3.48 V, so overloaded
   channels cannot lift the ADC's supply past 3.6 V at 10 V excitation.
   R28-R30, R35 and R36 are 0.1 %, to keep U10 off in normal use.
+- VMID stays within 0.3 V of VAA, as the AD8426 asks: C33 is 100 nF (it was 1 µF), R64 and D18 hold VMID when
+  VAA is shorted or falls first, R65 and C47 keep U3A stable.
+- R43-R58 are 47 MΩ (they were 100 MΩ), so a broken signal wire also shows at 5 V excitation with the AD8426's
+  highest bias current.
+- U8's output reaches C35 through a pour, and OUTS and the SET ground go to C35 on their own.
 - C5, C6, C8-C12 and C42 (the ADC input filters) are C0G, as the ADS131M08
   datasheet asks. Every fitted part has a part number.
 

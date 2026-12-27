@@ -18,9 +18,9 @@ logs to a microSD card and talks to the bus over I²C.
 | Stage | Part | Notes |
 |---|---|---|
 | Bridge connector | J2–J9, Amphenol LTW M8S-04PFFR-SF8001 (M8 A-coded, 4-pin female, shielded) | 1 EXC+ (VAA), 2 SIG+, 3 EXC− (GNDPWR), 4 SIG−; shell and ground strap GNDA. J2 is channel 0, J9 channel 7 |
-| Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default, R21 0.1 %) or 4.99 V (JP6 2–3, R24 0.1 %); 500 mA. C33 (1 µF) sets the soft start: within 0.01 % after about 1 s |
+| Excitation | U8, LT3045 | VAA = 10.0 V (JP6 1–2, default, R21 0.1 %) or 4.99 V (JP6 2–3, R24 0.1 %); 500 mA. C33 (100 nF) sets the soft start: within 0.01 % after about 0.1 s |
 | Input protection | D10–D17, ESD2CAN24, to GNDA | 24 V stand-off; 50 nA at most at 24 V, so at most 9 µV across a 350 Ω bridge's 175 Ω; 3 pF. No RF filter yet |
-| Open-input bias | R43–R58, 100 MΩ | SIG− to VAA, SIG+ to GNDA |
+| Open-input bias | R43–R58, 47 MΩ | SIG− to VAA, SIG+ to GNDA |
 | Amplifier | U4–U7, AD8426 (two per package) | G = 1 + 49.4 kΩ / Rg; REF = VMID |
 | Anti-alias filter | R1–R16, C5–C12 | 1 kΩ per leg, 10 nF differential |
 | ADC | IC1, ADS131M08 | ±1.2 V full scale at gain 1; AINxN returns to VMID |
@@ -29,6 +29,29 @@ VMID is 1.65 V: +3.3VADC halved by R17/R18 and buffered by U3A (MCP6022).
 Each amplifier output sits at VMID ± 1.2 V, inside the ADC's input range,
 and each ADC negative input returns to VMID through its filter resistor, so
 the ADC reads the amplifier output relative to its reference.
+
+#### VMID and VAA
+
+The AD8426's REF pins may stand at most 0.3 V above its +VS pin, which is VAA (datasheet, "Reference
+Terminal"; its absolute maximum ratings, Table 8, give ±VS with no margin at all). VAA and VMID come from
+different supplies, so three things keep the order:
+
+- **C33 is 100 nF.** VAA rises by 1.0 V/ms and passes 1.35 V after 1.5 ms (1.6 ms at 5 V excitation). VMID follows
+  +3.3VADC, whose soft start (C37) lets it rise by 0.5 V/ms, and U3A has no supply before the bus passes
+  7.6 V. With 1 µF VAA came 5 to 1 slower than VMID, which then stood
+  up to 0.6 V above it, and more than 0.3 V for 12 ms. The LT3045 needs only
+  10 nF there.
+- **D18 (1N5819HW) ties VMID to VAA** for what C33 cannot cover: at power-down eight bridges empty VAA in a
+  millisecond while +3.3VADC and +5VD still hold U3A up, and a short of the EXC pins holds VAA at 0 V. By
+  simulation VMID then stands 0.25 V above VAA at most at 25 °C, and about 0.36 V at −40 °C with a lasting
+  short; without D18 it would be 0.5 V and 0.66 V.
+- **R64 (470 Ω) limits the current:** U3A's output goes to +5VD when VMID is held down, and at most
+  10 mA flow, into D18 and not into the REF pins. U3A can give 22 mA, and R64 takes 48 mW. This may last.
+
+R64 is inside U3A's loop, so the REF pins see 2 mΩ at DC and 1.6 Ω at 8 kHz, typical (the AD8426 asks for less than 2 Ω).
+R65 and C47 give U3A its own output back above 3 MHz: the loop has 87° of phase margin by simulation, and at least 86° in
+the corners of `hardware/sim/`. Without them it has 46°, and 18° in the worst corner. D18 leaks 2 mA at most at 85 °C with
+8.35 V across it. U3A takes it through R64, 0.94 V, and VMID does not move.
 
 Rg is left to the build. At 10 V excitation, about 1.08 V at full load:
 
@@ -39,11 +62,16 @@ Rg is left to the build. At 10 V excitation, about 1.08 V at full load:
 | 1.8 mV/V | 18 mV | 59.5 | 845 Ω |
 | 2.6 mV/V | 26 mV | 41.8 | 1.21 kΩ |
 
-At 5 V excitation the signal halves; double the gain. The first stage's
-outputs then sit 4.5 V from either rail at 10 V, and 1.96 V at 5 V
-(`hardware/sim/`). Checking them against the AD8426's internal-node limits
-(datasheet Table 12, Equations 1–3) is still open
-([#7](https://github.com/feastorg/Slice_FPSG/issues/7)).
+At 5 V excitation the signal halves; double the gain. The AD8426's internal nodes stay inside its limits
+(datasheet, "Input Voltage Range", Equations 1–3 with the worst temperature of Table 12), with this to spare at full load:
+
+| Equation | 10 V, 845 Ω | 5 V, 422 Ω |
+|---|---|---|
+| 1: V<sub>CM</sub> − V<sub>DIFF</sub> × G / 2 > −V<sub>S</sub> + V<sub>−LIMIT</sub> | 4.5 V | 2.0 V |
+| 2: V<sub>CM</sub> + V<sub>DIFF</sub> × G / 2 < +V<sub>S</sub> − V<sub>+LIMIT</sub> | 3.7 V | 1.2 V |
+| 3: (V<sub>DIFF</sub> × G / 2 + V<sub>CM</sub> + V<sub>REF</sub>) / 2 < +V<sub>S</sub> − V<sub>REF_LIMIT</sub> | 5.1 V | 1.4 V |
+
+The output swings to 0.2 V from each rail with 10 kΩ, and needs 0.58 V to 2.72 V. `hardware/sim/` checks all of this.
 
 ### Power
 
@@ -74,13 +102,19 @@ does not hold the input pin's voltage: in the fault the pin sits about 0.7 V
 above AVDD (0.65 V at 5 V), over the AVDD + 0.3 V absolute maximum
 (SBAS950B §6.1).
 
-At each socket 100 MΩ pulls SIG− to VAA and 100 MΩ pulls SIG+ to GNDA. With a bridge fitted
-they carry 50 nA each at 10 V, which its 175 Ω per side turns into −17.5 µV: a constant zero
-shift of 0.1 % of 18 mV, and the same share at 5 V. Leakage across the board or in the ESD
-parts matters no more than that: it also sees 175 Ω, and 10 % more of these 50 nA is 1.8 µV. So
-the inputs need no guard ring. With the plug pulled the amplifier's output goes to 0 V, for a
-bias current under 50 nA at 5 V excitation or 100 nA at 10 V (not checked for the AD8426 yet, #7),
+At each socket 47 MΩ pulls SIG− to VAA and 47 MΩ pulls SIG+ to GNDA. With a bridge fitted
+they carry 106 nA each at 10 V, which its 175 Ω per side turns into −37 µV: a constant zero
+shift of 0.2 % of 18 mV, and the same share at 5 V. Leakage across the board or in the ESD
+parts matters no more than that: it also sees 175 Ω, and 10 % more of these 106 nA is 3.7 µV. So
+the inputs need no guard ring. The AD8426's bias current always flows into the part, 38 nA at most (Table 5, −40 °C):
+it pulls SIG− down by 1.8 V and SIG+ towards 0 V. A broken SIG− wire therefore still reads as 0 V at the output, up to
+53 nA at 5 V excitation (VAA / 2 / 47 MΩ) and 106 nA at 10 V; with 100 MΩ the limit was 25 nA at 5 V. With the plug
+pulled both inputs are far apart and the output goes to 0 V,
 and the ADC's pin stays inside its limits. The other way round the output would go to VAA and put the pin 0.7 V above AVDD, as in the overload above.
+
+U8's output capacitor C35 must keep 10 µF at 10 V (LT3045 datasheet, "Stability and Output Capacitance"). It is 22 µF, 25 V, X7R
+in 1210; I have no curve of its capacitance against voltage, and the sixteen 1 µF at the amplifiers stand on the same rail but
+farther away. U8's OUT pins reach C35 through a pour, OUTS has its own track to it, and C33, R21 and R24 return to its ground.
 
 The TL431B should be stable here, because +3.3VADC carries 11 µF (C39 and
 C14): in SLVS543S Figure 6-18 the unstable region ends near 6 µF at 2.5 V

@@ -1,0 +1,72 @@
+* HOW THE SUPPLIES COME UP AND GO DOWN, FROM THE DATASHEETS - NOT VENDOR MODELS.
+* All are averaged: no switching, no loop dynamics. What each one leaves out is on its own lines.
+
+* LT3045 (Rev. D): 100 uA into SET; OUT follows SET, at most VIN - 0.26 V (dropout, typ), sourcing
+* 0.71 A at most and never sinking into IN. SET and OUTS are clamped to each other (Applications
+* Information, Protection Features), here at about 0.8 V. With OUT above SET the overshoot recovery
+* pulls 15 mA out of OUT. Left out: current foldback, thermal shutdown.
+* Pins: IN SET OUT GND
+.SUBCKT LT3045_UP in set out gnd
+Bset gnd set I = V(in, gnd) > 1.78 ? 100u : 0
+Bout in out I = V(in, gnd) > 1.78 ? min(max(100 * (min(V(set, gnd), V(in, gnd) - 0.26) - V(out, gnd)), 0), 0.71) : 0
+Brec out gnd I = min(max(V(out, set) - 0.05, 0) * 1, 15m)
+D1 set out DCL
+D2 out set DCL
+.MODEL DCL D(IS=1e-14 N=1 RS=5)
+.ENDS
+
+* TPS7A49 (SBVS121E): FB is held at the NR/SS pin's voltage, 1.185 V, which C(NR/SS) lets rise. The sheet
+* gives tSS = 1.4 ms per nF (Equation 1), and Figure 20 shows an exponential: 4 time constants, so
+* 350 kohm into the pin. EN is on above 2.1 V. OUT is at most VIN - 0.26 V and sources 0.309 A at
+* most. Left out: a path from OUT back to IN, so OUT falls by its load alone at power-down.
+* V(fast) = 1 drops the soft start, a worst case that the sheet does not give.
+* Pins: IN OUT FB NR GND, then fast
+.SUBCKT TPS7A49_UP in out fb nr gnd fast
+Bref r gnd V = V(in, gnd) > 2.1 ? 1.185 : 0
+Rnr r nr 350k
+Bout in out I = min(max(50 * (min((V(fast) > 0.5 ? V(r, gnd) : V(nr, gnd)) - V(fb, gnd), (V(in, gnd) - 0.26 - V(out, gnd)))), 0), 0.309)
+.ENDS
+
+* AP63205 with its EN divider (R62, R63): on at 7.6 V on the bus, off at 6.7 V. The output follows a 4 ms
+* ramp (tSS, typ) to 5 V. It sources 2 A at most and never sinks. Left out: the path from +5VD back
+* to the bus through the coil and the upper switch, so +5VD falls by its load alone at power-down.
+* Pins: IN OUT GND
+.SUBCKT AP63205_UP in out gnd
+Vh h gnd DC 1
+S1 h on in gnd SEN
+Ron on gnd 1meg
+Bup gnd ss I = min(max(((V(on, gnd) > 0.5 ? 5 : 0) - V(ss, gnd)) * 1m, -1m), 1.25u)
+Css ss gnd 1n
+Bout in out I = V(on, gnd) > 0.5 ? min(max(50 * (V(ss, gnd) - V(out, gnd)), 0), 2) : 0
+.MODEL SEN SW(VT=7.15 VH=0.45 RON=1 ROFF=1e9)
+.ENDS
+
+* MCP6022, ONE AMPLIFIER (DS20001685E): 110 dB, 10 MHz, and a second pole at 21 MHz for the sheet's 65
+* degrees at G = 1. The output stays between the rails and has 150 ohm, which gives the sheet's
+* 22 mA of short-circuit current at 5 V (my choice: the sheet gives no output resistance; the
+* loop cases also run 20 and 1000 ohm through V(ro)). It is taken to work at any supply, though the
+* sheet starts at 2.5 V: the worst case for a VMID that must not come first.
+* To see the loop gain, a case sets Lloop to 1 GH, which opens the feedback for AC, and Cloop to 1 F, which
+* drives the input from V(loop): the loop gain is then -V(inn) / V(fb).
+* Pins: IN+ IN- OUT VDD VSS, then ro (1 V per ohm) and loop
+.SUBCKT MCP6022_UP inp inn out vdd vss ro loop
+Lloop inn fb 1p
+Cloop loop fb 1f
+Gm vss a VALUE = {min(max(V(inp, fb) * 1m, -111u), 111u)}
+Ra a vss 316meg
+Ca a vss 15.915p
+D1 a vdd DLIM
+D2 vss a DLIM
+Eb c vss a vss 1
+R2 c d 1k
+C2 d vss 7.4p
+Bo out vss I = (V(out, vss) - min(max(V(d, vss), 0), max(V(vdd, vss), 0))) / max(V(ro), 1)
+.MODEL DLIM D(IS=1e-12 N=0.05)
+.ENDS
+
+* 1N5819HW (DS30217): 0.32 V at 0.1 A, the sheet's maximum at 25 C. Reverse current is not modelled:
+* the leakage case adds it. Pins: K A
+.SUBCKT S1N5819HW k a
+D1 a k D1N5819
+.ENDS
+.MODEL D1N5819 D(IS=7.8e-7 N=1.05 RS=0.1)

@@ -48,17 +48,20 @@ Evmid vmid 0 vdiv 0 1
 
 * Bridge, amplifier, filter, ADC input. Rg1 is left open on the board (value "-"); 845 ohm is
 * the docs/architecture.md value for 1.8 mV/V at 10 V.
-* The 100M resistors at the socket: SIG- to VAA, SIG+ to GNDA
-R43 vaa sign 100meg
-R44 sigp gnda 100meg
+* The 47M resistors at the socket: SIG- to VAA, SIG+ to GNDA
+R43 vaa sign 47meg
+R44 sigp gnda 47meg
 Vload load 0 DC 0 AC 1
 XJ2 vaa sigp gndpwr sign load BRIDGE
 Rg1 rga rgb 845
-XU4 sigp sign rga rgb vaa gnda vmid out0 AD8426_BEH
+XU4 sigp sign rga rgb vaa gnda vmid out0 ib AD8426_BEH
 R1 in0p out0 1k
 R2 in0n vmid 1k
 C5 in0n in0p 10n
 XIC1 in0p in0n vadc gnda ADS131M08_IN
+
+* The AD8426s' input bias current, V(ib) in amperes: 0 except in the cases for open wires
+Vib ib 0 DC 0
 
 * More channels overloaded like channel 0: V(nov) times the current through R1, from OUT0
 * into the same supply. 0 except in the overload cases.
@@ -70,16 +73,38 @@ Bov out0 vadc I = V(nov) * V(out0, in0p) / 1k
 Rterm1 vaa term200 10k
 Rterm2 term200 gndpwr 10k
 Rg200 rga200 rgb200 845
-XU204 term200 term200 rga200 rgb200 vaa gnda vmid out200 AD8426_BEH
+XU204 term200 term200 rga200 rgb200 vaa gnda vmid out200 ib AD8426_BEH
 R201 in0p200 out200 1k
 R202 in0n200 vmid 1k
 XIC200 in0p200 in0n200 vadc gnda ADS131M08_IN
 
-* A socket with nothing plugged in (the 300 copy): only its two 100M resistors
-R343 vaa sign300 100meg
-R344 sigp300 gnda 100meg
+* A socket with nothing plugged in (the 300 copy): only its two 47M resistors
+R343 vaa sign300 47meg
+R344 sigp300 gnda 47meg
 Rg300 rga300 rgb300 845
-XU304 sigp300 sign300 rga300 rgb300 vaa gnda vmid out300 AD8426_BEH
+XU304 sigp300 sign300 rga300 rgb300 vaa gnda vmid out300 ib AD8426_BEH
 R301 in0p300 out300 1k
 R302 in0n300 vmid 1k
 XIC300 in0p300 in0n300 vadc gnda ADS131M08_IN
+
+* A broken SIG- wire (the 400 copy): the other one stands at the bridge's half, 175 ohm from VAA / 2
+Rha400 vaa mid400 350
+Rhb400 mid400 gndpwr 350
+R443 vaa sign400 47meg
+R444 mid400 gnda 47meg
+Rg400 rga400 rgb400 845
+XU404 mid400 sign400 rga400 rgb400 vaa gnda vmid out400 ib AD8426_BEH
+R401 in0p400 out400 1k
+R402 in0n400 vmid 1k
+XIC400 in0p400 in0n400 vadc gnda ADS131M08_IN
+
+* A broken SIG+ wire (the 500 copy): the other one stands at the bridge's half, 175 ohm from VAA / 2
+Rha500 vaa mid500 350
+Rhb500 mid500 gndpwr 350
+R543 vaa mid500 47meg
+R544 sigp500 gnda 47meg
+Rg500 rga500 rgb500 845
+XU504 sigp500 mid500 rga500 rgb500 vaa gnda vmid out500 ib AD8426_BEH
+R501 in0p500 out500 1k
+R502 in0n500 vmid 1k
+XIC500 in0p500 in0n500 vadc gnda ADS131M08_IN

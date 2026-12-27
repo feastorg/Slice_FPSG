@@ -10,24 +10,31 @@
 # Bridge at 1.8 mV/V: Vd = 18 mV at 10 V, 8.982 mV at 4.99 V.
 # AD8426: G = 1 + 49.4k / Rg (the schematic's note): 845 ohm 59.462; no Rg 1; and for the
 # doubled gain docs/architecture.md asks for at 5 V, 422 ohm (E96) 118.06.
-# The 100M resistors at the socket (R43 SIG- to VAA, R44 SIG+ to GNDA) carry VAA / 2 / 100M each into
-# the bridge's 175 ohm per side: -17.5 uV at 10 V, -8.7 uV at 4.99 V, so OUT0 sits 1.0 mV lower.
-#   OUT0 = VMID + G x Vd: 1.6491 +/- 1.0703 V at 10 V, 1.6491 +/- 1.0604 V at 4.99 V
+# The 47M resistors at the socket (R43 SIG- to VAA, R44 SIG+ to GNDA) carry VAA / 2 / 47M each into
+# the bridge's 175 ohm per side: -37.2 uV at 10 V, -18.6 uV at 4.99 V, so OUT0 sits 2.2 mV lower.
+#   OUT0 = VMID + G x Vd: 1.6479 +/- 1.0703 V at 10 V, 1.6479 +/- 1.0604 V at 4.99 V
 # ADC: AIN0P - AIN0N = (OUT0 - VMID) x 330k / (330k + R1 + R2) = x 0.99398, a gain error of -0.60 %
 # at fMOD = 4.096 MHz (Zin is a typical figure, and scales as 1 / fMOD).
-#   +/-1.0639 V and +/-1.0540 V, both 1.0 mV lower, of the ADC's +/-1.2 V: 89 % and 88 % of full scale
+#   +/-1.0639 V and +/-1.0540 V, both 2.2 mV lower, of the ADC's +/-1.2 V: 89 % and 88 % of full scale
 #
 # The amplifier, reference buffer and regulators are ideal (heads of the models and the bench), so
 # the limits are tight: they check the board's values, not the parts' accuracy.
-# NOT checked, for want of the AD8426 datasheet (its site dropped the connection): its output
-# swing and the internal-node limits of its Table 12. The voltages they apply to are printed
-# below as measured margins.
+#
+# The AD8426's own limits (datasheet Rev. 0), checked at full load as margins:
+#   output swing: 0.2 V from each rail at 10 kohm (Table 5; 0.3 V at 125 C)
+#   internal nodes, Equations 1 to 3 with Table 12's worst temperature, VCM the inputs' mean:
+#     eq1 = VCM - Vd x G / 2 + 0.05 V > 0                            (125 C; -VS is 0 V)
+#     eq2 = VAA - 0.8 V - (VCM + Vd x G / 2) > 0                     (-40 C)
+#     eq3 = VAA - 1.3 V - (Vd x G / 2 + VCM + VREF) / 2 > 0          (-40 C)
+#   The sheet asks for a few hundred millivolts more than 0: 0.3 V here.
+# Its bias current, 38 nA at most at -40 C (30 nA at 25 C), always flows into the part.
 #
 # Wiring: the M8 socket J2 has SIG+ on pin 2, which goes to the amplifier's +IN, so a positive
 # bridge output reads positive.
 
 mirrors = ["R21", "R24", "R32", "R33", "C41", "R28", "R29", "R30", "R17", "R18", "R1", "R2", "C5",
-           "R35", "R36", "R201=R1", "R202=R2", "R43", "R44", "R343=R43", "R344=R44", "R301=R1", "R302=R2"]
+           "R35", "R36", "R201=R1", "R202=R2", "R43", "R44", "R343=R43", "R344=R44", "R301=R1", "R302=R2",
+           "R443=R43", "R444=R44", "R401=R1", "R402=R2", "R543=R43", "R544=R44", "R501=R1", "R502=R2"]
 # Left open on the board: only the nets are compared
 wiring = ["Rg1"]
 
@@ -52,7 +59,10 @@ pins = ["1", "2", "3"]
 [[case]]
 name = "exc10"
 analysis = ".dc Vload -1 1 0.4"
-vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)"]
+vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)",
+           "let vcm = (v(sigp) + v(sign)) / 2", "let half = g * (v(sigp) - v(sign)) / 2",
+           "let eq1 = vcm - half + 0.05", "let eq2 = v(vaa) - 0.8 - vcm - half",
+           "let eq3 = v(vaa) - 1.3 - (half + vcm + v(vmid)) / 2", "let swing = v(vaa) - 0.2 - v(out0)"]
 
 [[measure]]
 case = "exc10"
@@ -94,7 +104,7 @@ rtol = 0.001
 case = "exc10"
 name = "out_pos"
 meas = "find v(out0) at=1"
-expect = 2.7194
+expect = 2.7182
 rtol = 0.001
 max = 2.850
 
@@ -102,7 +112,7 @@ max = 2.850
 case = "exc10"
 name = "out_neg"
 meas = "find v(out0) at=-1"
-expect = 0.5788
+expect = 0.5776
 rtol = 0.002
 min = 0.450
 
@@ -111,14 +121,14 @@ min = 0.450
 case = "exc10"
 name = "ain_pos"
 meas = "find ain at=1"
-expect = 1.06282
+expect = 1.06165
 rtol = 0.001
 
 [[measure]]
 case = "exc10"
 name = "ain_neg"
 meas = "find ain at=-1"
-expect = -1.06489
+expect = -1.06605
 rtol = 0.001
 
 # First-stage outputs: VAA / 2 +/- G x Vd / 2 = 5 +/- 0.535 V, 4.46 V from either rail
@@ -136,12 +146,48 @@ meas = "find v(xu4.n2) at=1"
 expect = 4.465
 rtol = 0.001
 
+# The AD8426's internal nodes and output swing (head of this file)
+[[measure]]
+case = "exc10"
+name = "eq1"
+meas = "find eq1 at=1"
+expect = 4.515
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc10"
+name = "eq2"
+meas = "find eq2 at=1"
+expect = 3.665
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc10"
+name = "eq3"
+meas = "find eq3 at=1"
+expect = 5.107
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc10"
+name = "swing_high"
+meas = "find swing at=1"
+expect = 7.082
+rtol = 0.01
+min = 0.3
+
 # ---- 5 V excitation (JP6 2-3) with the gain doubled, Rg1 422 ohm.
 [[case]]
 name = "exc5"
 alter = ["alter rjp12 = 1e12", "alter rjp23 = 1m", "alter rg1 = 422"]
 analysis = ".dc Vload -1 1 0.4"
-vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)"]
+vectors = ["let g = (v(out0) - v(vmid)) / (v(sigp) - v(sign))", "let ain = v(in0p) - v(in0n)",
+           "let vcm = (v(sigp) + v(sign)) / 2", "let half = g * (v(sigp) - v(sign)) / 2",
+           "let eq1 = vcm - half + 0.05", "let eq2 = v(vaa) - 0.8 - vcm - half",
+           "let eq3 = v(vaa) - 1.3 - (half + vcm + v(vmid)) / 2", "let swing = v(vaa) - 0.2 - v(out0)"]
 
 [[measure]]
 case = "exc5"
@@ -168,7 +214,7 @@ rtol = 0.001
 case = "exc5"
 name = "out_pos"
 meas = "find v(out0) at=1"
-expect = 2.7095
+expect = 2.7083
 rtol = 0.001
 max = 2.850
 
@@ -176,7 +222,7 @@ max = 2.850
 case = "exc5"
 name = "out_neg"
 meas = "find v(out0) at=-1"
-expect = 0.5887
+expect = 0.5875
 rtol = 0.002
 min = 0.450
 
@@ -184,7 +230,7 @@ min = 0.450
 case = "exc5"
 name = "ain_pos"
 meas = "find ain at=1"
-expect = 1.05302
+expect = 1.05184
 rtol = 0.001
 
 # First-stage outputs: 2.495 +/- 0.530 V, 1.96 V from either rail
@@ -201,6 +247,39 @@ name = "node_low"
 meas = "find v(xu4.n2) at=1"
 expect = 1.9648
 rtol = 0.001
+
+# The AD8426's internal nodes and output swing (head of this file)
+[[measure]]
+case = "exc5"
+name = "eq1"
+meas = "find eq1 at=1"
+expect = 2.015
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc5"
+name = "eq2"
+meas = "find eq2 at=1"
+expect = 1.165
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc5"
+name = "eq3"
+meas = "find eq3 at=1"
+expect = 1.352
+rtol = 0.01
+min = 0.3
+
+[[measure]]
+case = "exc5"
+name = "swing_high"
+meas = "find swing at=1"
+expect = 2.082
+rtol = 0.01
+min = 0.3
 
 # ---- As drawn, Rg1 open: G = 1, so full load moves OUT0 by 18 mV only.
 [[case]]
@@ -462,27 +541,100 @@ max = 3.6
 # ---- A socket with nothing plugged in (the 300 copy): R344 holds SIG+ at GNDA and R343 SIG- at VAA, so
 # OUT clips at 0 V and the reading at -1.64 V, beyond the ADC's -1.2 V. The ADC's pin stays inside its
 # limits. The other way round OUT would go to VAA, and the pin 0.7 V above AVDD (case over10).
-# The model has no bias current: at 100M each nA moves an open input by 0.1 V.
+# The bias current is at its 38 nA here. It pulls both inputs down, 1.79 V across 47M: SIG- stays high until
+# VAA / 47M = 213 nA at 10 V and 106 nA at 4.99 V. SIG- is above the input range (VAA - 0.7 V) at a small
+# bias current, where the sheet does not say what OUT does: to be proved on the first board.
+#
+# One broken wire, same bias: a broken SIG- (the 400 copy) must stay above SIG+ at VAA / 2, so VAA / 2 / 47M =
+# 53 nA is the limit at 4.99 V, 106 nA at 10 V. A broken SIG+ (the 500 copy) falls to 0 V at any bias.
 [[case]]
-name = "open"
+name = "open10"
+alter = ["alter vib dc = 38n"]
 analysis = ".op"
 
 [[measure]]
-case = "open"
+case = "open10"
+name = "sign"
+expr = "v(sign300)"
+expect = 8.214
+rtol = 0.001
+
+[[measure]]
+case = "open10"
 name = "out"
 expr = "v(out300)"
 expect = 0.0
 atol = 1e-3
 
 [[measure]]
-case = "open"
+case = "open10"
+name = "out_no_sign"
+expr = "v(out400)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open10"
+name = "out_no_sigp"
+expr = "v(out500)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open10"
 name = "pin"
 expr = "v(in0p300)"
 min = -0.3
 max = 3.3
 
 [[measure]]
-case = "open"
+case = "open10"
+name = "ain"
+expr = "v(in0p300) - v(in0n300)"
+max = -1.2
+
+[[case]]
+name = "open5"
+alter = ["alter vib dc = 38n", "alter rjp12 = 1e12", "alter rjp23 = 1m"]
+analysis = ".op"
+
+[[measure]]
+case = "open5"
+name = "sign"
+expr = "v(sign300)"
+expect = 3.204
+rtol = 0.001
+
+[[measure]]
+case = "open5"
+name = "out"
+expr = "v(out300)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open5"
+name = "out_no_sign"
+expr = "v(out400)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open5"
+name = "out_no_sigp"
+expr = "v(out500)"
+expect = 0.0
+atol = 1e-3
+
+[[measure]]
+case = "open5"
+name = "pin"
+expr = "v(in0p300)"
+min = -0.3
+max = 3.3
+
+[[measure]]
+case = "open5"
 name = "ain"
 expr = "v(in0p300) - v(in0n300)"
 max = -1.2

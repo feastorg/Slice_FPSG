@@ -1,0 +1,91 @@
+* FPSG supplies at power-up and power-down, and the VMID buffer: the AD8426's REF pins may stand at most
+* 0.3 V above VAA (datasheet, Reference Terminal). Read by check.py with expect_power.toml.
+* R and C lines give their nodes in the order of the part's pins 1 and 2.
+.include "models/supply_startup.lib"
+
+* Grounds: joined at NT1 and NT2 on the board
+Vnt1 gndpwr 0 DC 0
+Vnt2 gnda 0 DC 0
+Vnt3 gndd 0 DC 0
+
+* The bus: a stiff supply behind a switch. V(plug) = 0 pulls the Slice out of a live bus.
+Vbus bus 0 DC 12 PWL(0 0 1m 0 1.1m 12)
+Vplug plug 0 DC 1
+Splug bus p12 plug 0 SPLUG
+.MODEL SPLUG SW(VT=0.5 VH=0 RON=20m ROFF=1e9)
+C1 gndd p12 22u
+C32 p12 gndpwr 10u
+C36 gnda p12 10u
+
+* Excitation: U8 with JP6 as two resistors. 16 x 1 uF stand at the amplifiers (C16-C31).
+XU8 p12 set vaa gndpwr LT3045_UP
+C33 set gndpwr 100n
+Rjp12 set set10 1m
+Rjp23 set set5 1t
+R21 set10 gndpwr 100k
+R24 set5 gndpwr 49.9k
+C35 vaa gndpwr 22u
+Camp vaa gnda 16u
+* Eight 350 ohm bridges; the amplifiers' own 5.6 mA is left out
+Rbr vaa gndpwr 43.75
+* A shorted EXC: V(short) = 1
+Vshort short 0 DC 0
+Sshort vaa gndpwr short 0 SSHORT
+.MODEL SSHORT SW(VT=0.5 VH=0 RON=0.1 ROFF=1e12)
+
+* +5VD: U1, with 50 mA of Nucleo and LED (assumed); V(usb) = 1 feeds 4.75 V from the Nucleo's USB
+XU1 p12 p5 gndd AP63205_UP
+C3 gndd p5 22u
+C4 gndd p5 22u
+Rnuc p5 gndd 100
+Vusb usb 0 DC 0
+Vhost host 0 DC 4.75
+Susb host p5 usb 0 SPLUG
+
+* +3.3VADC: U9, with IC1's 6.5 mA as a resistor
+* V(fast) = 1 takes U9's soft start away
+Vfast fast 0 DC 0
+XU9 p12 vadc fb nr gnda fast TPS7A49_UP
+C37 gnda nr 10n
+R28 r28a vadc 107k
+R29 fb r28a 71.5k
+R30 gnda fb 100k
+C38 fb vadc 10n
+C39 gnda vadc 10u
+C14 gnda vadc 1u
+Riavdd vadc gnda 508
+
+* VMID: U3A drives R64 and takes its feedback behind it, through R65; above 3 MHz C47 takes it before R64. D18 holds VMID to VAA.
+R17 vadc vdiv 50k
+R18 vdiv gnda 50k
+Vro ro 0 DC 150
+R65 vmid u3n 470
+C47 u3o u3n 100p
+XU3 vdiv u3n u3o p5 gnda ro loop MCP6022_UP
+Vloop loop 0 DC 0 AC 0
+R64 u3o vmid 470
+XD18 vaa vmid S1N5819HW
+* VMID's 208 mm of track, 8 REF pins, D18: about 150 pF by my estimate
+Cvmid vmid gnda 150p
+R19 vmid sens 1k
+Csens sens gnda 20p
+* One channel's filter, and seven more as one: OUT follows REF with the AD8426's 1 MHz
+R2 in0n vmid 1k
+C5 in0n in0p 10n
+R1 in0p out0 1k
+R702 in7n vmid 142.86
+C705 in7n in7p 70n
+R701 in7p out0 142.86
+Eout outi 0 vmid 0 1
+Rout outi out0 1
+Cout out0 0 159n
+* The eight REF pins: 100 kohm each to a node near VAA / 2, and their ESD diodes to +VS
+Rref vmid refx 12.5k
+Erefx refx 0 vaa 0 0.5
+Dref vmid vaad DESD
+Vdref vaad vaa DC 0
+.MODEL DESD D(IS=8e-14 N=1 RS=2)
+
+* The leakage of D18, and the current that probes VMID's impedance
+Ileak vaa vmid DC 0
+Iprobe 0 vmid DC 0 AC 0

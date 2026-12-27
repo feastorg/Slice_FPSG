@@ -1,0 +1,475 @@
+# Power-up, power-down and the VMID buffer of the FPSG, worked by hand from the datasheets: AD8426 (Rev. 0),
+# LT3045 (Rev. D), TPS7A49 (SBVS121E), AP63205 (DS41326), MCP6022 (DS20001685E), 1N5819HW (DS30217).
+#
+# The rule is the AD8426's, "Reference Terminal": the REF pins may not exceed +VS (VAA) by more than 0.3 V.
+# VMID comes from +3.3VADC and +5VD, VAA from the bus, so the order is not given by the wiring:
+#   VAA    100 uA into C33 and R21: 1.0 V/ms at first, 10 ms of time constant at 10 V, 5.0 ms at 4.99 V.
+#          It passes 1.35 V 1.45 ms after the bus is there (1.57 ms at 4.99 V).
+#   VMID   half of +3.3VADC, whose soft start is C37 x 350 kohm = 3.5 ms: 0.47 V/ms at first.
+#   +5VD   4 ms from 0 to 5 V, and it starts at 7.6 V on the bus: U3A cannot come before it.
+# So VAA is ahead by 2.1 to 1 in slope at both excitations. With C33 at 1 uF it was about 5 to 1 behind.
+# Neither sheet gives a slowest or fastest start, so D18 stands behind it: it holds VMID to VAA.
+#
+# "over" is the highest VMID - VAA. "vaa_at" is VAA when VMID passes 1 V.
+
+mirrors = ["C33", "R21", "R24", "C35", "C1", "C32", "C36", "C3", "C4", "C37", "R28", "R29", "R30", "C38", "C39", "C14",
+           "R17", "R18", "R64", "R65", "C47", "R19", "R2", "C5", "R1"]
+
+# Pins in the order of the X line's nodes.
+[ic.U8]
+value = "LT3045EMSE"
+pins = ["1", "8", "12", "9"]
+
+[ic.U1]
+value = "AP63205"
+pins = ["3", "1", "4"]
+
+[ic.U9]
+value = "TPS7A4901DGNR"
+pins = ["8", "1", "2", "6", "4"]
+
+[ic.U3]
+value = "MCP6022"
+pins = ["3", "2", "1", "8", "4"]
+
+[ic.D18]
+value = "1N5819HW-7-F"
+pins = ["1", "2"]
+
+# ---- Power-up without D18, with eight 350 ohm bridges: C33 alone must keep the order. The bus rises in 0.1 ms
+# (a Slice pushed into a live Loaf) or in 100 ms (a slow supply).
+[[case]]
+name = "up10_fast"
+alter = ["altermod D1N5819 IS=1e-30"]
+analysis = ".tran 20u 60m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up10_fast"
+name = "over"
+meas = "max d"
+max = 0.3
+
+[[measure]]
+case = "up10_fast"
+name = "vaa_at"
+meas = "find v(vaa) when v(vmid)=1 rise=1"
+min = 2.0
+
+[[measure]]
+case = "up10_fast"
+name = "vaa"
+meas = "max v(vaa)"
+expect = 9.97
+rtol = 0.005
+
+[[measure]]
+case = "up10_fast"
+name = "vmid"
+meas = "max v(vmid)"
+expect = 1.65
+rtol = 0.002
+
+[[case]]
+name = "up10_slow"
+alter = ["altermod D1N5819 IS=1e-30", "alter @vbus[pwl] = [ 0 0 1m 0 101m 12 ]"]
+analysis = ".tran 20u 200m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up10_slow"
+name = "over"
+meas = "max d"
+max = 0.3
+
+[[measure]]
+case = "up10_slow"
+name = "vaa_at"
+meas = "find v(vaa) when v(vmid)=1 rise=1"
+min = 2.0
+
+[[measure]]
+case = "up10_slow"
+name = "vaa"
+meas = "max v(vaa)"
+expect = 9.97
+rtol = 0.005
+
+[[measure]]
+case = "up10_slow"
+name = "vmid"
+meas = "max v(vmid)"
+expect = 1.65
+rtol = 0.002
+
+[[case]]
+name = "up5_fast"
+alter = ["altermod D1N5819 IS=1e-30", "alter rjp12 = 1e12", "alter rjp23 = 1m"]
+analysis = ".tran 20u 60m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up5_fast"
+name = "over"
+meas = "max d"
+max = 0.3
+
+[[measure]]
+case = "up5_fast"
+name = "vaa_at"
+meas = "find v(vaa) when v(vmid)=1 rise=1"
+min = 2.0
+
+[[measure]]
+case = "up5_fast"
+name = "vaa"
+meas = "max v(vaa)"
+expect = 4.99
+rtol = 0.005
+
+[[measure]]
+case = "up5_fast"
+name = "vmid"
+meas = "max v(vmid)"
+expect = 1.65
+rtol = 0.002
+
+[[case]]
+name = "up5_slow"
+alter = ["altermod D1N5819 IS=1e-30", "alter rjp12 = 1e12", "alter rjp23 = 1m", "alter @vbus[pwl] = [ 0 0 1m 0 101m 12 ]"]
+analysis = ".tran 20u 200m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up5_slow"
+name = "over"
+meas = "max d"
+max = 0.3
+
+[[measure]]
+case = "up5_slow"
+name = "vaa_at"
+meas = "find v(vaa) when v(vmid)=1 rise=1"
+min = 2.0
+
+[[measure]]
+case = "up5_slow"
+name = "vaa"
+meas = "max v(vaa)"
+expect = 4.99
+rtol = 0.005
+
+[[measure]]
+case = "up5_slow"
+name = "vmid"
+meas = "max v(vmid)"
+expect = 1.65
+rtol = 0.002
+
+# ---- USB first, so U3A already has its supply, then the bus. Without D18 again.
+[[case]]
+name = "up10_usb"
+alter = ["altermod D1N5819 IS=1e-30", "alter vusb dc = 1"]
+analysis = ".tran 20u 60m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up10_usb"
+name = "over"
+meas = "max d"
+max = 0.3
+
+[[measure]]
+case = "up10_usb"
+name = "vaa_at"
+meas = "find v(vaa) when v(vmid)=1 rise=1"
+min = 2.0
+
+# ---- U9 with no soft start at all, faster than its sheet says: VMID then follows +5VD. Without D18 again.
+[[case]]
+name = "up10_nosoft"
+alter = ["altermod D1N5819 IS=1e-30", "alter vfast dc = 1"]
+analysis = ".tran 20u 60m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "up10_nosoft"
+name = "over"
+meas = "max d"
+max = 0.3
+
+# ---- Power-down. C33 does not help here: with bridges fitted VAA empties in a millisecond, while +3.3VADC and
+# +5VD hold U3A up. D18 pulls VMID down with it. The bus falls in 5 ms, or the Slice is pulled out.
+# iref is the current of one REF pin's ESD diode.
+[[case]]
+name = "down10"
+alter = ["alter @vbus[pwl] = [ 0 0 1m 0 1.1m 12 200m 12 205m 0 ]"]
+analysis = ".tran 20u 260m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8"]
+
+[[measure]]
+case = "down10"
+name = "over"
+meas = "max d from=190m"
+max = 0.3
+
+[[measure]]
+case = "down10"
+name = "iref"
+meas = "max iref from=190m"
+max = 1e-3
+
+[[case]]
+name = "down10_pulled"
+alter = ["alter @vplug[pwl] = [ 0 1 200m 1 200.01m 0 ]"]
+analysis = ".tran 20u 260m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8"]
+
+[[measure]]
+case = "down10_pulled"
+name = "over"
+meas = "max d from=190m"
+max = 0.3
+
+[[measure]]
+case = "down10_pulled"
+name = "iref"
+meas = "max iref from=190m"
+max = 1e-3
+
+[[case]]
+name = "down5"
+alter = ["alter @vbus[pwl] = [ 0 0 1m 0 1.1m 12 200m 12 205m 0 ]", "alter rjp12 = 1e12", "alter rjp23 = 1m"]
+analysis = ".tran 20u 260m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8"]
+
+[[measure]]
+case = "down5"
+name = "over"
+meas = "max d from=190m"
+max = 0.3
+
+[[measure]]
+case = "down5"
+name = "iref"
+meas = "max iref from=190m"
+max = 1e-3
+
+[[case]]
+name = "down5_pulled"
+alter = ["alter @vplug[pwl] = [ 0 1 200m 1 200.01m 0 ]", "alter rjp12 = 1e12", "alter rjp23 = 1m"]
+analysis = ".tran 20u 260m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8"]
+
+[[measure]]
+case = "down5_pulled"
+name = "over"
+meas = "max d from=190m"
+max = 0.3
+
+[[measure]]
+case = "down5_pulled"
+name = "iref"
+meas = "max iref from=190m"
+max = 1e-3
+
+# ---- A 10 ms dip of the bus: +3.3VADC and C37 are still charged when it comes back, so VMID leads and D18 holds it.
+[[case]]
+name = "dip"
+alter = ["alter @vbus[pwl] = [ 0 0 1m 0 1.1m 12 200m 12 200.1m 0 210m 0 210.1m 12 ]"]
+analysis = ".tran 20u 300m uic"
+vectors = ["let d = v(vmid) - v(vaa)"]
+
+[[measure]]
+case = "dip"
+name = "over"
+meas = "max d from=190m"
+max = 0.3
+
+# ---- A lasting short of one socket's EXC pins: U3A's loop is open and its output goes to +5VD, so R64 carries
+# at most (5 - 0.26) / 470 = 10 mA, all of it through D18 and not through the REF pins; with U3A's 150 ohm
+# 7.6 mA. That is under U3A's 22 mA short-circuit current, and at most 48 mW in R64 (0.125 W).
+[[case]]
+name = "short"
+alter = ["alter @vshort[pwl] = [ 0 0 100m 0 100.01m 1 ]"]
+analysis = ".tran 20u 200m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8", "let i64 = (v(u3o) - v(vmid)) / @r64[resistance]"]
+
+[[measure]]
+case = "short"
+name = "over"
+meas = "find d at=199m"
+max = 0.3
+
+[[measure]]
+case = "short"
+name = "iref"
+meas = "find iref at=199m"
+max = 1e-3
+
+[[measure]]
+case = "short"
+name = "i64"
+meas = "find i64 at=199m"
+expect = 7.6e-3
+rtol = 0.03
+max = 10.1e-3
+
+# The same with D18 missing: R64 alone still keeps each of the eight REF pins at about 1 mA.
+[[case]]
+name = "short_nod18"
+alter = ["altermod D1N5819 IS=1e-30", "alter @vshort[pwl] = [ 0 0 100m 0 100.01m 1 ]"]
+analysis = ".tran 20u 200m uic"
+vectors = ["let d = v(vmid) - v(vaa)", "let iref = i(vdref) / 8"]
+
+[[measure]]
+case = "short_nod18"
+name = "iref"
+meas = "find iref at=199m"
+max = 1.2e-3
+
+# ---- The loop of U3A with R64 inside it: 10 MHz, 65 degrees of the sheet's own. The load is the eight filters
+# (about 200 ohm above 8 kHz) and 150 pF of track, pins and D18. "pm" is the phase margin, "fc" the crossover. The
+# corners: U3A's output resistance, which its sheet does not give (20 and 1000 ohm); twice the capacitance;
+# the AD8426s' outputs following REF at 10 MHz (their sheet: 1 MHz at G = 1) or not at all.
+# Without R65 and C47 it had 46 degrees, and 18 with the outputs at 10 MHz.
+[[case]]
+name = "loop"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+[[case]]
+name = "loop_ro20"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1", "alter vro dc = 20"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop_ro20"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop_ro20"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+[[case]]
+name = "loop_ro1000"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1", "alter vro dc = 1000"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop_ro1000"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop_ro1000"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+[[case]]
+name = "loop_300p"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1", "alter cvmid = 300p"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop_300p"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop_300p"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+[[case]]
+name = "loop_out10m"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1", "alter cout = 15.9n"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop_out10m"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop_out10m"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+[[case]]
+name = "loop_out0"
+alter = ["alter l.xu3.lloop = 1e9", "alter c.xu3.cloop = 1", "alter @vloop[acmag] = 1", "alter cout = 1"]
+analysis = ".ac dec 100 1 100meg"
+vectors = ["let t = -v(u3n) / v(xu3.fb)", "let mag = abs(t)", "let pm = 180 + cph(t) * 180 / pi"]
+
+[[measure]]
+case = "loop_out0"
+name = "fc"
+meas = "when mag=1 fall=1"
+
+[[measure]]
+case = "loop_out0"
+name = "pm"
+meas = "find pm when mag=1 fall=1"
+min = 60
+
+# ---- What the REF pins see: the sheet asks for less than 2 ohm (closed loop, 1 A of probe current).
+[[case]]
+name = "zref"
+alter = ["alter @iprobe[acmag] = 1"]
+analysis = ".ac dec 100 1 1meg"
+vectors = ["let z = abs(v(vmid))"]
+
+[[measure]]
+case = "zref"
+name = "z_1hz"
+meas = "find z at=1"
+max = 2
+
+[[measure]]
+case = "zref"
+name = "z_8khz"
+meas = "find z at=8000"
+max = 2
+
+# ---- D18 leaks from VAA into VMID with 8.35 V across it: 2 mA at most at 85 C, 0.7 mA at 60 C, from the sheet's 75 uA
+# at 25 C and 3 mA at 100 C (6 V). U3A sinks it through R64, inside the loop, so VMID does not move.
+[[case]]
+name = "leak85"
+alter = ["alter ileak dc = 2m"]
+analysis = ".tran 20u 60m uic"
+
+[[measure]]
+case = "leak85"
+name = "vmid"
+meas = "find v(vmid) at=59m"
+expect = 1.650
+atol = 2e-3
+
+[[measure]]
+case = "leak85"
+name = "u3a_out"
+meas = "find v(u3o) at=59m"
+min = 0.3

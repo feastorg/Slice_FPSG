@@ -1801,7 +1801,7 @@
 				)
 			)
 		)
-		(property "Value" "100M"
+		(property "Value" "47M"
 			(at 238.76 85.08999999999999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1844,7 +1844,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1006T5E"
+		(property "MPN" "0805W8F4705T5E"
 			(at 236.22 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1855,7 +1855,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C169373"
+		(property "LCSC" "C407394"
 			(at 236.22 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1955,7 +1955,7 @@
 				)
 			)
 		)
-		(property "Value" "100M"
+		(property "Value" "47M"
 			(at 254.0 85.08999999999999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1998,7 +1998,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1006T5E"
+		(property "MPN" "0805W8F4705T5E"
 			(at 251.46 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2009,7 +2009,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C169373"
+		(property "LCSC" "C407394"
 			(at 251.46 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2299,7 +2299,7 @@
 				)
 			)
 		)
-		(property "Value" "100M"
+		(property "Value" "47M"
 			(at 238.76 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2342,7 +2342,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1006T5E"
+		(property "MPN" "0805W8F4705T5E"
 			(at 236.22 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2353,7 +2353,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C169373"
+		(property "LCSC" "C407394"
 			(at 236.22 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2453,7 +2453,7 @@
 				)
 			)
 		)
-		(property "Value" "100M"
+		(property "Value" "47M"
 			(at 254.0 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2496,7 +2496,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1006T5E"
+		(property "MPN" "0805W8F4705T5E"
 			(at 251.46 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2507,7 +2507,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C169373"
+		(property "LCSC" "C407394"
 			(at 251.46 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2776,7 +2776,7 @@
 		)
 		(uuid "fa542a0f-1be6-48f8-91ee-561089e36b82")
 	)
-	(text "At each socket. With the plug pulled the 100M\nput SIG- at VAA and SIG+ at GNDA: OUT goes to\n0 V, which the ADC takes. The other way round\nOUT would go to VAA. They add about -17 uV at\n10 V, constant (0.1 % of 18 mV). ESD parts: 24 V,\n50 nA at most: 9 uV at most across 175 ohm."
+	(text "At each socket. With the plug pulled the 47M\nput SIG- at VAA and SIG+ at GNDA: OUT goes to\n0 V, which the ADC takes. The other way round\nOUT would go to VAA. One broken signal wire: good to\n53 nA of bias at 5 V (AD8426: 38 nA at most).\nThey add about -37 uV at 10 V, constant (0.2 % of 18 mV). ESD parts: 24 V,\n50 nA at most: 9 uV at most across 175 ohm."
 		(exclude_from_sim no)
 		(at 224.79 147.32 0)
 		(effects
